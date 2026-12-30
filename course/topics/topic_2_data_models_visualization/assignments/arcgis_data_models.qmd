@@ -1,6 +1,6 @@
 ---
 title: "Data models"
-aliases: 
+aliases:
   - "/arcgis/data_models.html"
 ---
 

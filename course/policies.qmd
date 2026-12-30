@@ -1,6 +1,6 @@
 ---
 title: "Course Policies and Logistics"
-aliases: 
+aliases:
   - "/policies.html"
   - "/intro.html"
   - "/logistics.html"

@@ -1,6 +1,6 @@
 ---
 title: "Assignments: in class practice and homework"
-aliases: 
+aliases:
   - "/assignments.html"
   - "/grass/index.html"
 ---

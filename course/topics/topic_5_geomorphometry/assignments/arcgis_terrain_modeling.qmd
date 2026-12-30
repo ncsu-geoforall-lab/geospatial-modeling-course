@@ -1,6 +1,6 @@
 ---
 title: "Geomorphometry I: Terrain Modeling"
-aliases: 
+aliases:
   - "/arcgis/terrain_modeling.html"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Projects Fall 2012"
-aliases: 
+aliases:
   - "/project_titles/fall2012.html"
 ---
 

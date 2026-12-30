@@ -1,6 +1,6 @@
 ---
 title: "Geomorphometry II: Spatial and Temporal Terrain Analysis"
-aliases: 
+aliases:
   - "/grass/terrain_analysis.html"
 ---
 

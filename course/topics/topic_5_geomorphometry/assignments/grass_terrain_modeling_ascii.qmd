@@ -1,6 +1,6 @@
 ---
 title: "Geomorphometry I: Terrain Modeling (data in ASCII files)"
-aliases: 
+aliases:
   - "/grass/terrain_modeling_ascii.html"
 ---
 

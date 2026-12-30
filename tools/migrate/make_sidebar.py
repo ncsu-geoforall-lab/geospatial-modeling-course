@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from manifest import SOFTWARE, TOPICS, topic_path  # noqa: E402
+from manifest import SOFTWARE, TOPICS, topic_path
 
 ROOT = Path(__file__).resolve().parents[2]
 LABEL = {"grass": "GRASS", "arcpro": "ArcGIS Pro", "arcgis": "ArcGIS"}
@@ -49,7 +49,9 @@ for number, topic in TOPICS.items():
             if (ROOT / path).exists():
                 pages.append(item(title_of(path), path, 20))
         if pages:
-            out.append(f"                - section: {LABEL[software]}\n                  contents:")
+            out.append(
+                f"                - section: {LABEL[software]}\n                  contents:"
+            )
             out.extend(pages)
     path = f"{base}/assignments/notebooks.qmd"
     if (ROOT / path).exists():

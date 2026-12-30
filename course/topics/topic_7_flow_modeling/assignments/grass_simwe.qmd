@@ -1,6 +1,6 @@
 ---
 title: "Surface water flow and erosion simulation"
-aliases: 
+aliases:
   - "/grass/simwe.html"
 ---
 

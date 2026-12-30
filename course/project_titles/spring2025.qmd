@@ -1,6 +1,6 @@
 ---
 title: "Projects Spring 2025"
-aliases: 
+aliases:
   - "/project_titles/spring2025.html"
 ---
 

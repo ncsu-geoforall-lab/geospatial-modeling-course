@@ -1,6 +1,6 @@
 ---
 title: "Spatial interpolation and approximation II"
-aliases: 
+aliases:
   - "/arcgis/interpolation_2.html"
 ---
 

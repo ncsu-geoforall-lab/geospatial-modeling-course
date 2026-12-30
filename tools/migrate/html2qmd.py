@@ -21,7 +21,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from manifest import (  # noqa: E402
+from manifest import (
     EXTRA_ALIASES,
     GENERATED,
     PAGES,
@@ -128,7 +128,9 @@ def preprocess(html):
     html = html.replace("<h2<h2>", "<h2>")  # typo in arcpro/terrain_analysis.html
     # An id cannot contain a space in Markdown (projects.html has one).
     html = re.sub(
-        r'id="([^"]* [^"]*)"', lambda m: 'id="' + m.group(1).replace(" ", "_") + '"', html
+        r'id="([^"]* [^"]*)"',
+        lambda m: 'id="' + m.group(1).replace(" ", "_") + '"',
+        html,
     )
     html = COMMENT_RE.sub(stash, html)
     # A comment sitting between list items would become an empty bullet;
@@ -200,7 +202,7 @@ def restore_comments(markdown, comments):
             lines.extend(indent + part if part.strip() else "" for part in body[1:])
             continue
 
-        def inline(match):
+        def inline(match, indent=indent):
             body = [p for p in comments[int(match.group(1))].split("\n") if p.strip()]
             return ("\n" + indent).join(body)
 
@@ -372,7 +374,9 @@ def convert_topics(pages, anchors):
                 written.append((dst, title))
 
         hw_dst = topic_path(number, "assignments", f"assignment_{number}.qmd")
-        hw_html = re.sub(r"<h3>(.*?)</h3>", r"<h2>\1</h2>", homework, count=1, flags=re.DOTALL)
+        hw_html = re.sub(
+            r"<h3>(.*?)</h3>", r"<h2>\1</h2>", homework, count=1, flags=re.DOTALL
+        )
         hw_title, hw_body = convert(hw_html, src, hw_dst, pages, anchors)
         write_page(
             hw_dst,
@@ -436,8 +440,12 @@ def write_topic_indexes(info, pages, anchors):
                     )
         notebook_page = ROOT / base / "assignments" / "notebooks.qmd"
         if notebook_page.exists():
-            match = re.search(r'^title: (".*")$', notebook_page.read_text(), re.MULTILINE)
-            lines.append(f"  - [Jupyter Notebook: {json.loads(match.group(1))}](assignments/notebooks.qmd)")
+            match = re.search(
+                r'^title: (".*")$', notebook_page.read_text(), re.MULTILINE
+            )
+            lines.append(
+                f"  - [Jupyter Notebook: {json.loads(match.group(1))}](assignments/notebooks.qmd)"
+            )
             for notebook in sorted((ROOT / base / "assignments").glob("*.ipynb")):
                 lines.append(f"    - [{notebook.name}](assignments/{notebook.name})")
         meta = {

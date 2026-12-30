@@ -1,6 +1,6 @@
 ---
 title: "Geospatial Data Introduction"
-aliases: 
+aliases:
   - "/arcgis/data_acquisition.html"
 ---
 

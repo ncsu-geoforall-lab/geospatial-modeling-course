@@ -1,6 +1,6 @@
 ---
 title: "Buffers, cost surfaces, least cost path"
-aliases: 
+aliases:
   - "/arcpro/buffers_cost.html"
 ---
 

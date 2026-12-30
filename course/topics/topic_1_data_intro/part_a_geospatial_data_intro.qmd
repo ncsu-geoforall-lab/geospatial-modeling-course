@@ -4,7 +4,7 @@ title: "1. Geospatial Data Introduction"
 date: "1/11/2027"
 activity: "Lecture & Lab"
 assignment-due-date: "1/20/2027"
-aliases: 
+aliases:
   - "/topics/data_intro.html"
 ---
 

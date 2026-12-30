@@ -4,7 +4,7 @@ title: "6. Viewshed, solar energy potential analysis"
 date: "3/8/2027"
 activity: "Lecture & Lab"
 assignment-due-date: "3/24/2027"
-aliases: 
+aliases:
   - "/topics/viewsheds_solar.html"
 ---
 

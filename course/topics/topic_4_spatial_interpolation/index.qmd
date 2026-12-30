@@ -2,7 +2,7 @@
 title: "4. Spatial Interpolation"
 description: "4.A Spatial interpolation: methods; 4.B Spatial interpolation: splines"
 order: 4
-aliases: 
+aliases:
   - "/topics/spatial_interpolation.html"
 ---
 

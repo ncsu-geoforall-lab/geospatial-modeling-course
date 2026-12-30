@@ -2,7 +2,7 @@
 title: "3. Geospatial Analysis"
 description: "3.A Global, zonal and neighborhood operations, map algebra; 3.B Buffers, cost surfaces, least cost path"
 order: 3
-aliases: 
+aliases:
   - "/topics/raster_analysis.html"
 ---
 

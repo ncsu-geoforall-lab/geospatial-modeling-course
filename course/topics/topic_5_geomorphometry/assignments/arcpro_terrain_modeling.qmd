@@ -1,6 +1,6 @@
 ---
 title: "Geomorphometry I: Terrain Modeling"
-aliases: 
+aliases:
   - "/arcpro/terrain_modeling.html"
 ---
 

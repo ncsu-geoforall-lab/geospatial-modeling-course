@@ -1,6 +1,6 @@
 ---
 title: "Viewshed and solar radiation analysis"
-aliases: 
+aliases:
   - "/arcgis/viewshed_solar.html"
 ---
 

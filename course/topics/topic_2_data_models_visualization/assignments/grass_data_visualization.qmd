@@ -1,6 +1,6 @@
 ---
 title: "Data display and visualization"
-aliases: 
+aliases:
   - "/grass/data_visualization.html"
 ---
 
@@ -276,7 +276,7 @@ and set region to the raster "elevation".
 
 ``` bash
 d.erase
-g.region raster=elevation -p 
+g.region raster=elevation -p
 ```
 
 Then add raster "elevation", and vector "streams", and "usgsgages".\

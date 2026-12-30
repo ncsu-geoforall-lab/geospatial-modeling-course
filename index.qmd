@@ -1,6 +1,6 @@
 ---
 title: "Geospatial Modeling – NCSU GIS/MEA 582"
-aliases: 
+aliases:
   - "/index.html"
   - "/syllabus.html"
 ---

@@ -2,7 +2,7 @@
 title: "5. Geomorphometry"
 description: "5.A Terrain modeling; 5.B Spatial and temporal terrain analysis"
 order: 5
-aliases: 
+aliases:
   - "/topics/geomorphometry_basics.html"
 ---
 

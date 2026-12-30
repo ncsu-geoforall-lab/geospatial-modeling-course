@@ -26,8 +26,8 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
-import html2qmd  # noqa: E402
-from manifest import TOPICS, topic_path  # noqa: E402
+import html2qmd
+from manifest import TOPICS, topic_path
 
 ROOT = html2qmd.ROOT
 SRC = html2qmd.SRC
@@ -83,12 +83,14 @@ def restore_math(markdown, formulas):
 
 def image_target(src, number, taken):
     """Return the new repo path for a lecture image, converting to webp."""
-    rel = src[len("img/") :] if src.startswith("img/") else src
+    rel = src.removeprefix("img/")
     stem, ext = posixpath.splitext(rel)
     new_ext = ".webp" if ext.lower() in RASTER else ext
     target = topic_path(number, "images", stem + new_ext)
     if taken.get(target, src) != src:
-        target = topic_path(number, "images", f"{stem}_{ext.lower().lstrip('.')}{new_ext}")
+        target = topic_path(
+            number, "images", f"{stem}_{ext.lower().lstrip('.')}{new_ext}"
+        )
     taken[target] = src
     return target
 
@@ -151,11 +153,17 @@ def transform_slide(soup, section, number, links, taken, jobs):
         fragments_in_list(soup, lst)
 
     for para in section.find_all("p"):
-        kept = [c for c in classes(para) if c in ("fragment", "credit", "small", "title-foot")]
+        kept = [
+            c
+            for c in classes(para)
+            if c in ("fragment", "credit", "small", "title-foot")
+        ]
         for attr in ("class", "style"):
             if attr in para.attrs:
                 del para[attr]
-        if kept and para.get_text(strip=True) + "".join(t.name for t in para.find_all()):
+        if kept and para.get_text(strip=True) + "".join(
+            t.name for t in para.find_all()
+        ):
             wrap(soup, para, **{"class": " ".join(kept)})
     for small in section.find_all("small"):
         small.name = "span"
@@ -214,7 +222,9 @@ def transform_slide(soup, section, number, links, taken, jobs):
             right.attrs = {"class": "column", "width": column_width(right)}
             wrap(soup, right, **{"class": "columns"})
         else:
-            right["class"] = ["float-right" if c == "right" else c for c in classes(right)]
+            right["class"] = [
+                "float-right" if c == "right" else c for c in classes(right)
+            ]
             right.attrs.pop("style", None)
     return title
 
@@ -241,7 +251,9 @@ def to_markdown(html, links, comments, formulas):
     with tempfile.TemporaryDirectory() as tmp:
         links_file = Path(tmp) / "links.json"
         links_file.write_text(json.dumps(links), encoding="utf-8")
-        env = dict(os.environ, MIG_LINKS=str(links_file), MIG_TAKE_TITLE="0", MIG_SLIDES="1")
+        env = dict(
+            os.environ, MIG_LINKS=str(links_file), MIG_TAKE_TITLE="0", MIG_SLIDES="1"
+        )
         result = subprocess.run(
             [
                 "quarto",
@@ -311,7 +323,9 @@ def convert_deck(number, code, deck, pages, anchors):
                 key: inline_markdown(value, links, comments, formulas)
                 for key, value in title_slide(node).items()
             }
-            if not node.get_text(strip=True) and not node.find(["img", "iframe", "video"]):
+            if not node.get_text(strip=True) and not node.find(
+                ["img", "iframe", "video"]
+            ):
                 continue
         title = transform_slide(soup, node, number, links, taken, jobs)
         head = f"<h2>{title.decode_contents()}</h2>" if title is not None else "<hr>"
@@ -364,7 +378,11 @@ def convert_image(job):
                 image.save(target, "WEBP", save_all=True, quality=80)
             else:
                 if image.mode not in ("RGB", "RGBA"):
-                    image = image.convert("RGBA" if "A" in image.mode or "transparency" in image.info else "RGB")
+                    image = image.convert(
+                        "RGBA"
+                        if "A" in image.mode or "transparency" in image.info
+                        else "RGB"
+                    )
                 image.save(target, "WEBP", quality=80)
     except Exception as error:  # noqa: BLE001 - report and keep going
         return f"{source}: {error}"

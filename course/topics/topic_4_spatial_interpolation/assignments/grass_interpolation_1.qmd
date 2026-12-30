@@ -1,6 +1,6 @@
 ---
 title: "Spatial interpolation and approximation I: methods"
-aliases: 
+aliases:
   - "/grass/interpolation_1.html"
 ---
 

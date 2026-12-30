@@ -1,6 +1,6 @@
 ---
 title: "Spatial interpolation and approximation II: splines"
-aliases: 
+aliases:
   - "/grass/interpolation_2.html"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Lectures"
-aliases: 
+aliases:
   - "/lectures.html"
 ---
 

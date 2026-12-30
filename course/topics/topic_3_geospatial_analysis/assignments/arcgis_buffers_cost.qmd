@@ -1,6 +1,6 @@
 ---
 title: "Buffers, cost surfaces, least cost path"
-aliases: 
+aliases:
   - "/arcgis/buffers_cost.html"
 ---
 

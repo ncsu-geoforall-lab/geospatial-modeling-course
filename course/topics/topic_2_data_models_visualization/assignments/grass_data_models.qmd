@@ -1,6 +1,6 @@
 ---
 title: "Geospatial data models"
-aliases: 
+aliases:
   - "/grass/data_models.html"
 ---
 

@@ -20,6 +20,8 @@ repos:
         # legacy CRLF LaTeX notes, avoid whole-file churn
         exclude: '^course/resources/(erosion_notes|interpolation_notes)\.tex$'
       - id: check-yaml
+        # fragments that are concatenated into _quarto.yml
+        exclude: '^tools/migrate/quarto_(head|tail)\.yml$'
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: check-executables-have-shebangs

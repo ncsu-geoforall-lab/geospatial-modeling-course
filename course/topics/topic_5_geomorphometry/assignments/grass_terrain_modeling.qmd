@@ -1,6 +1,6 @@
 ---
 title: "Geomorphometry I: Terrain Modeling"
-aliases: 
+aliases:
   - "/grass/terrain_modeling.html"
   - "/grass/terrain_modeling_survey_2013.html"
 ---

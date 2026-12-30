@@ -1,6 +1,6 @@
 ---
 title: "GRASS GIS 7 GUI intro"
-aliases: 
+aliases:
   - "/grass/grass_intro.html"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Data display and visualization"
-aliases: 
+aliases:
   - "/arcpro/data_visualization.html"
 ---
 

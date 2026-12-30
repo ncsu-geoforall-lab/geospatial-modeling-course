@@ -125,7 +125,9 @@ def main():
         file_name = re.search(r'file="([^"]+)"', attributes)
         if file_name:
             text = "\n".join(body)
-            out.append(f"cat > '{file_name.group(1)}' <<'GENERATED_EOF'\n{text}\nGENERATED_EOF")
+            out.append(
+                f"cat > '{file_name.group(1)}' <<'GENERATED_EOF'\n{text}\nGENERATED_EOF"
+            )
             continue
         if "bash" not in attributes or 'run="no"' in attributes:
             continue
@@ -138,9 +140,13 @@ def main():
             reason = next((why for rule, why in SKIP if rule.match(stripped)), None)
             if reason:
                 first = stripped.splitlines()[0]
-                out.append(f"skip {number} {first!r} {reason!r}".replace("\\'", "'\"'\"'"))
+                out.append(
+                    f"skip {number} {first!r} {reason!r}".replace("\\'", "'\"'\"'")
+                )
                 continue
-            saved = re.match(r"^d\.out\.file\s+(?:output=)?(\S+?)(\.png)?(\s.*)?$", stripped)
+            saved = re.match(
+                r"^d\.out\.file\s+(?:output=)?(\S+?)(\.png)?(\s.*)?$", stripped
+            )
             if saved:
                 command = f"cp map.png {saved.group(1)}.png"
             out.append(emit(number, command))

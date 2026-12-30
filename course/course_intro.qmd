@@ -1,6 +1,6 @@
 ---
 title: "Introduction to the Course"
-aliases: 
+aliases:
   - "/topics/course_intro.html"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Projects Spring 2022 (subset)"
-aliases: 
+aliases:
   - "/project_titles/spring2022.html"
 ---
 

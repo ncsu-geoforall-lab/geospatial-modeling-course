@@ -1,6 +1,6 @@
 ---
 title: "Data display and visualization"
-aliases: 
+aliases:
   - "/arcgis/data_visualization.html"
 ---
 

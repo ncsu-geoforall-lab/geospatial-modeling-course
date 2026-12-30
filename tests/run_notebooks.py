@@ -41,9 +41,14 @@ GRASSDATA = Path(os.environ.get("GRASSDATA", Path.home() / "grassdata"))
 DATA_URL = "https://grass.osgeo.org/sampledata/north_carolina/{}.tar.gz"
 CELL_TIMEOUT = int(os.environ.get("CELL_TIMEOUT", "1800"))
 
-INSTALL = re.compile(r"^\s*[!%]?\s*(sudo\s+)?(apt|apt-get|add-apt-repository|lsb_release|pip|mamba|conda)\b|condacolab", re.M)
+INSTALL = re.compile(
+    r"^\s*[!%]?\s*(sudo\s+)?(apt|apt-get|add-apt-repository|lsb_release|pip|mamba|conda)\b|condacolab",
+    re.MULTILINE,
+)
 DOWNLOAD = re.compile(r"g\.download\.project\s+url=\S*/(\w+)\.tar\.gz")
-SHELL_ERROR = re.compile(r"^(ERROR: .*|.*command not found.*|.*No such file or directory.*)$", re.M)
+SHELL_ERROR = re.compile(
+    r"^(ERROR: .*|.*command not found.*|.*No such file or directory.*)$", re.MULTILINE
+)
 SKIPPED = "# skipped by tests/run_notebooks.py: {}\n"
 
 
@@ -53,8 +58,15 @@ def dataset(name):
     if not path.is_dir():
         GRASSDATA.mkdir(parents=True, exist_ok=True)
         subprocess.run(
-            ["grass", "--tmp-project", "XY", "--exec", "g.download.project",
-             f"url={DATA_URL.format(name)}", f"path={GRASSDATA}"],
+            [
+                "grass",
+                "--tmp-project",
+                "XY",
+                "--exec",
+                "g.download.project",
+                f"url={DATA_URL.format(name)}",
+                f"path={GRASSDATA}",
+            ],
             check=True,
         )
     return path
@@ -102,13 +114,16 @@ def run(source):
     work = OUT / source.stem
     notebook = prepare(source, work)
     client = NotebookClient(
-        notebook, timeout=CELL_TIMEOUT, kernel_name="python3", allow_errors=True,
+        notebook,
+        timeout=CELL_TIMEOUT,
+        kernel_name="python3",
+        allow_errors=True,
         resources={"metadata": {"path": str(work)}},
     )
     crashed = None
     try:
         client.execute()
-    except Exception as error:  # kernel died or a cell timed out
+    except Exception as error:  # noqa: BLE001 - kernel died or a cell timed out
         crashed = f"{type(error).__name__}: {error}"
     nbformat.write(notebook, work / source.name)
     cells = []
@@ -125,17 +140,24 @@ def run(source):
             status = "error"
         else:
             status = "ok"
-        cells.append({
-            "cell": index,
-            "status": status,
-            "source": cell.source,
-            "output": output,
-            "error": (
-                f"{errors[0].ename}: {errors[0].evalue}" if errors
-                else shell_error.group(0).strip() if shell_error else ""
-            ),
-        })
-    (work / "results.json").write_text(json.dumps({"crashed": crashed, "cells": cells}, indent=1))
+        cells.append(
+            {
+                "cell": index,
+                "status": status,
+                "source": cell.source,
+                "output": output,
+                "error": (
+                    f"{errors[0].ename}: {errors[0].evalue}"
+                    if errors
+                    else shell_error.group(0).strip()
+                    if shell_error
+                    else ""
+                ),
+            }
+        )
+    (work / "results.json").write_text(
+        json.dumps({"crashed": crashed, "cells": cells}, indent=1)
+    )
     return cells, crashed
 
 
@@ -145,14 +167,24 @@ def main():
     if names:
         selected = [path for path in available if path.stem in names]
     else:
-        selected = [path for path in available if re.search(r"_(Tutorial|Assignment)$", path.stem)]
+        selected = [
+            path
+            for path in available
+            if re.search(r"_(Tutorial|Assignment)$", path.stem)
+        ]
     failed = False
     print(f"{'notebook':<24}{'ok':>6}{'error':>7}{'skip':>6}")
     for source in selected:
         cells, crashed = run(source)
-        count = {key: sum(cell["status"] == key for cell in cells) for key in ("ok", "error", "skip")}
-        print(f"{source.stem:<24}{count['ok']:>6}{count['error']:>7}{count['skip']:>6}"
-              + (f"  {crashed[:80]}" if crashed else ""), flush=True)
+        count = {
+            key: sum(cell["status"] == key for cell in cells)
+            for key in ("ok", "error", "skip")
+        }
+        print(
+            f"{source.stem:<24}{count['ok']:>6}{count['error']:>7}{count['skip']:>6}"
+            + (f"  {crashed[:80]}" if crashed else ""),
+            flush=True,
+        )
         failed = failed or bool(count["error"]) or bool(crashed)
     return 1 if failed else 0
 

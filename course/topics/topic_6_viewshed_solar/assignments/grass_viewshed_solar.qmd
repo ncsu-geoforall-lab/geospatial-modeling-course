@@ -1,6 +1,6 @@
 ---
 title: "Viewshed and solar energy potential analysis"
-aliases: 
+aliases:
   - "/grass/viewshed_solar.html"
 ---
 
@@ -191,7 +191,7 @@ for generating sufficient energy throughout the year?
 Optionally display the irradiation maps draped over elevation elevfacility_1m in 3D view
 to see relation between terrain geometry and solar irradiation.
 
-## Optional: Calculate direct solar irradiation and insolation time for a larger region. 
+## Optional: Calculate direct solar irradiation and insolation time for a larger region.
 
 Try to find good color tables (custom, hist. equalized, to see the pattern).
 

@@ -1,6 +1,6 @@
 ---
 title: "FAQs"
-aliases: 
+aliases:
   - "/faq.html"
 ---
 

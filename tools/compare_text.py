@@ -18,7 +18,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).parent / "migrate"))
-from manifest import GENERATED, TOPICS, topic_path  # noqa: E402
+from manifest import GENERATED, TOPICS, topic_path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_NEW = [
@@ -93,7 +93,9 @@ def main():
         ]
         head = [topic_path(number, "index.qmd")] if len(parts) > 1 else []
         targets[topic["src"]] = (
-            head + parts + [topic_path(number, "assignments", f"assignment_{number}.qmd")]
+            head
+            + parts
+            + [topic_path(number, "assignments", f"assignment_{number}.qmd")]
         )
 
     failures = 0
@@ -106,13 +108,21 @@ def main():
             before = slide_words(old_file, [".parent-page", "script", "style"])
             after = slide_words(
                 html_path(docs, new_pages[0]),
-                [".footer", ".slide-number", "script", "style", ".quarto-auto-generated-content"],
+                [
+                    ".footer",
+                    ".slide-number",
+                    "script",
+                    "style",
+                    ".quarto-auto-generated-content",
+                ],
             )
             new_pages = new_pages[:1]
         else:
             before = old_words(old_file)
             after = []
-        for index, page in enumerate(new_pages if not old.startswith("lectures/") else []):
+        for index, page in enumerate(
+            new_pages if not old.startswith("lectures/") else []
+        ):
             page_words = new_words(html_path(docs, page))
             if index == 0 and len(new_pages) > 1 and page.endswith("index.qmd"):
                 # A topic landing page contributes its title only; the rest

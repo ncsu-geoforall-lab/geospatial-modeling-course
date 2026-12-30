@@ -1,6 +1,6 @@
 ---
 title: "Free on-line geospatial data and web GIS"
-aliases: 
+aliases:
   - "/resources/data_providers.html"
 ---
 

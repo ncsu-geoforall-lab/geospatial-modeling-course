@@ -1,6 +1,6 @@
 ---
 title: "K factor for erosion modeling"
-aliases: 
+aliases:
   - "/resources/kfactor.html"
 ---
 

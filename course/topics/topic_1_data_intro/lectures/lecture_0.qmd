@@ -170,7 +170,7 @@ Anna Petrasova and Vaclav Petras
 
 ## Final Portfolio
 
-- 
+-
 - Assignment papers with insightful 2D and 3D graphics that represent the course foundation topics
 - Independent project paper : some evolve into papers for conferences or scientific journals
 
@@ -178,7 +178,7 @@ Anna Petrasova and Vaclav Petras
 
 ## Resources
 
-- 
+-
 - [Course website](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/index.html)\
   https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/index.html
 - [NCSU GeoForAll laboratory](https://geospatial.ncsu.edu/geoforall/)\

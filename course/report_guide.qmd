@@ -1,6 +1,6 @@
 ---
 title: "Report guide"
-aliases: 
+aliases:
   - "/report_guide.html"
 ---
 
@@ -21,7 +21,7 @@ If you have questions, do ask and post to the forums.
 
 Introduction
 : The Introduction should be a single paragraph describing, in general terms, the objectives for the assignment.
-: 
+:
 
 Methods
 : The Methods section should mention the more salient steps taken to

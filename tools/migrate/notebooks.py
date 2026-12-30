@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from manifest import TOPICS, topic_path  # noqa: E402
+from manifest import TOPICS, topic_path
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(os.environ["NOTEBOOKS_SRC"])
@@ -41,7 +41,11 @@ for number, topic in TOPICS.items():
     heading = re.match(r"# (.*)\n", readme)
     body = readme[heading.end() :].lstrip("\n")
     resources = notebooks + (["inputs/**"] if (source / "inputs").is_dir() else [])
-    front = ["---", f"title: {json.dumps(heading.group(1), ensure_ascii=False)}", "resources:"]
+    front = [
+        "---",
+        f"title: {json.dumps(heading.group(1), ensure_ascii=False)}",
+        "resources:",
+    ]
     front += [f"  - {json.dumps(item)}" for item in resources]
     front += ["---", "", ""]
     (target / "notebooks.qmd").write_text("\n".join(front) + body, encoding="utf-8")

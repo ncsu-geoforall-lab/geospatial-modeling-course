@@ -1,6 +1,6 @@
 ---
 title: "Geospatial Analysis I: global, zonal and focal operations, map algebra"
-aliases: 
+aliases:
   - "/arcgis/map_algebra.html"
 ---
 

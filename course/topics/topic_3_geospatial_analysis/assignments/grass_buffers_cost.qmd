@@ -1,6 +1,6 @@
 ---
 title: "Geospatial Analysis II: buffers, cost surfaces, least cost path"
-aliases: 
+aliases:
   - "/grass/buffers_cost.html"
 ---
 

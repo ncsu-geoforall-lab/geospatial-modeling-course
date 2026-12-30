@@ -1,6 +1,6 @@
 ---
 title: "Geospatial Data Introduction"
-aliases: 
+aliases:
   - "/grass/data_acquisition.html"
 ---
 

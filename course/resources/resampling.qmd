@@ -1,6 +1,6 @@
 ---
 title: "More about bilinear and bicubic interpolation"
-aliases: 
+aliases:
   - "/resources/resampling.html"
 ---
 

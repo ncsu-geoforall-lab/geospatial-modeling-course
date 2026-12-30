@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-aliases: 
+aliases:
   - "/projects.html"
 ---
 

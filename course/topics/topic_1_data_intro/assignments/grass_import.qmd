@@ -1,6 +1,6 @@
 ---
 title: "Import and export of data from different sources in GRASS"
-aliases: 
+aliases:
   - "/grass/import.html"
 ---
 

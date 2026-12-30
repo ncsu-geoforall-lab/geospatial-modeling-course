@@ -1,6 +1,6 @@
 ---
 title: "Projects Fall 2022"
-aliases: 
+aliases:
   - "/project_titles/fall2022.html"
 ---
 

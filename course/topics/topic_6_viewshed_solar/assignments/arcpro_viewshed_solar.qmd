@@ -1,6 +1,6 @@
 ---
 title: "Viewshed and solar radiation analysis"
-aliases: 
+aliases:
   - "/arcpro/viewshed_solar.html"
 ---
 

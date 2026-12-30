@@ -29,7 +29,7 @@ aliases:
 - Geospatial models have evolved:
 
   ::: incremental
-  - 
+  -
   - from: empirical, spatially averaged, static
   - to: process-based, spatially explicit and dynamic with
     the aim to predict modeled quantity at any point in space and time
