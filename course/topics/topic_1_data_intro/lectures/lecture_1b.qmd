@@ -1,0 +1,516 @@
+---
+title: "Introduction to\\ GRASS"
+author: "Helena Mitasova\\ and Vaclav Petras"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_geospatial_data_intro.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/grass.html
+---
+
+## Learning Objectives
+
+This lecture is a brief introduction to GRASS software
+and overview of its features in the context of this course and
+open source software in general.
+
+## Open Source and Licensing
+
+- According to Stallman (2002),
+  there are four freedoms that as a *user* you should have:
+
+  ::: incremental
+  - the freedom to use the software for any purpose,
+  - the freedom to change the software to suit your needs,
+  - the freedom to share the software, and
+  - the freedom to share the changes you make.
+  :::
+
+![[Logo of GNU GPL license, version 3]{.small}](../images/gpl_logo.svg){width="30%"}
+
+[
+Stallman, R. M. (2002). Free software, free society: selected essays. Ed. by J. Gay. 1st. ed. OCLC:
+253840339. Boston, Mass: Free Software Foundation. 220 pp. ISBN 978-1-882114-98-6.
+]{.small}
+
+<!--
+<section>
+<h3>Free, Libre, and Open Source</h3>
+
+<ul>
+<li>
+    free software (FS),
+    open source software (OSS),
+    free and open source software (FOSS),
+    free, libre and open source software (FLOSS)
+<li>the term <em>open source</em> is often used for simplicity
+    <ul>
+        <li>often used by developers as it refers to a development model
+    </ul>
+<li>the term <em>FOSS</em> is often used in geospatial community
+    <ul>
+        <li><em>free</em> refers to user's freedom
+        <li><em>open source</em> refers to open development model
+        <li><em>FOSS4G</em> (free and open source software for geospatial)
+    </ul>
+</ul>
+</section>
+-->
+
+## Commercial and FOSS
+
+::: incremental
+- FOSS can be used commercially
+- FOSS can be commercial but not proprietary
+- FOSS can be used to build closed platforms
+- Widely used FOSS examples:
+  - [Red Hat Enterprise Linux/CentOS
+    ]{.fragment}
+  - [Android/Android Open Source Project
+    ]{.fragment}
+  - [Chrome/Chromium, Firefox
+    ]{.fragment}
+  - [WordPress, Drupal
+    ]{.fragment}
+  - [Moodle
+    ]{.fragment}
+  - [Python, R
+    ]{.fragment}
+  - [Apple](https://opensource.apple.com/),
+    [Google](https://opensource.google.com/),
+    [Facebook](https://code.facebook.com/projects/),
+    [Amazon](https://www.linux.com/news/featured-blogs/200-libby-clark/787161-how-amazon-web-services-uses-linux-and-open-source),
+    [Netflix](https://netflix.github.io/)
+:::
+
+<!--
+<section>
+<h3>FOSS Ecosystem: Example of a Scientific Desktop Setup</h3>
+<dl>
+<dt>QGIS, GRASS</dt>
+<dd>
+GIS, remote sensing, cartography
+</dd>
+<dt>R, Octave, Python</dt>
+<dd>
+statistics, linear algebra, scripting, automation
+</dd>
+<dt>SQLite, PostgreSQL with PostGIS, LibreOffice</dt>
+<dd>
+database, tabular data
+</dd>
+<dt>Inkscape, Gimp, ImageMagic</dt>
+<dd>
+vector graphics, raster graphics
+</dd>
+</dl>
+<ul class="small">
+    <li>Portability: works on Mac, Linux, Windows
+    <li>Interoperability: programs designed to work with others
+</ul>
+</section>
+
+<section>
+<h3>FOSS Ecosystem: Example of a Service Setup</h3>
+
+<dl>
+<dt>GRASS, R, SAGA GIS, GDAL</dt>
+<dd>
+backend processing
+</dd>
+<dt>OpenLayers or Leaflet, Django or Flask</dt>
+<dd>
+front end
+</dd>
+<dt>PostgreSQL with PostGIS</dt>
+<dd>
+database (spatial and non-spatial data storage)
+</dd>
+<dt>ZOO-Project, PyWPS, GeoServer, or QGIS Server</dt>
+<dd>
+processing server and spatial data publishing server
+</dd>
+</dl>
+
+<ul class="small">
+    <li>Flexibility: standards and open formats allows to switch different components
+    <li>Scalability: can be copied to more machines at no cost
+</ul>
+</section>
+-->
+
+## GRASS
+
+GRASS (Geographic Resources Analysis Support System) is a Free and Open Source Software suite
+for geospatial data management and analysis, image processing, spatial modeling, and visualization.
+
+[grass.osgeo.org](https://grass.osgeo.org/)
+
+[Source code in github](https://github.com/OSGeo/grass/)
+
+## GRASS
+
+Timeline:
+
+- 1983 started at US Army CERL
+  [
+  as land management system
+  ]{.small}
+- evolved into general purpose GIS
+- 1999 GNU GPL, international team of developers
+- 2008 OSGeo Project
+- 40+ years of GRASS development
+
+![](../images/grass_logo_development.webp){.r-stretch}
+
+## Historical Video
+
+::: small
+Historical promotional video from 1987 narrated by William Shatner
+:::
+
+<iframe allowfullscreen frameborder="0" height="315" scrolling="no" src="https://av.tib.eu/player/12963" width="560">
+</iframe>
+
+::: small
+watching 1 minute is sufficient to get the idea,
+optionally you can watch the whole 15 minutes
+and see metadata and transcript at
+[doi.org/10.5446/12963](https://doi.org/10.5446/12963)
+:::
+
+## Software Implementation
+
+- portable:
+  - many operating systems: MS Windows, Mac OS, Linux, ...
+  - high-end desktops, low-end laptops,
+    Raspberry Pi,
+    High-Performance Computing clusters, ...
+- single integrated software
+- functionality implemented as 500+ tools (modules)
+- written in C and Python
+
+![](../images/grass_hexagons_3d_white_outlier.webp){height="200"}
+![](../images/grass_modeler_skyview.webp){height="200"}
+
+## Processing Capabilities
+
+raster and 3D raster
+: map algebra, DEM, interpolation, flow, neighborhood, solar, cost surfaces, ...
+
+imagery (remote sensing)
+: rectification, multispectral, classification, segmentation, PCA, FFT, ML, ...
+
+vector and database
+: buffers, overlays, networks, topology, attribute management, SQL, ...
+
+spatio-temporal data (time series)
+: sampling, statistics, aggregation, temporal topology, algebra, ...
+
+![](../images/assign_composit.webp){.r-stretch}
+
+## General Capabilities
+
+visualization
+: 2D display, 3D visualization, temporal visualization, PNG, PS and PDF maps, ...
+
+interoperability
+: import from and export to different formats, WMS, ...
+
+extensibility
+: scriptable (e.g. Python), custom tools (typically Python or C), ...
+
+![](../images/drone_3d.webp){.r-stretch}\
+[Visualization of a planned drone flight over digital surface model with ortho]{.small}
+
+## Naming Convention for Tools (Modules)
+
+|  |  |  |
+|----|----|----|
+| Prefix | Functionality | Example |
+| r\. | raster processing | r.mapcalc: raster map algebra |
+| v\. | vector processing | v.surf.rst: interpolation from points to raster |
+| g\. | general management | g.remove: removes maps |
+| d\. | display, rendering | d.rast: display raster map |
+| i\. | imagery processing | i.segment: image segmentation |
+| r3. | 3D raster processing | r3.stats: 3D raster statistics |
+| t\. | temporal data processing | t.rast.aggregate: temporal aggregation |
+
+<!--
+<br> <img src="img/grass_cli.png" class="stretch">
+-->
+
+## User Interfaces
+
+Tools (modules) can be accessed using:
+
+- Graphical User Interface (GUI)
+- Command Line Interface (CLI)
+- Python
+- Third party interfaces (QGIS, R, ...)
+
+<!--<img src="img/grass_count_and_modules.png" class="stretch">-->
+
+## Graphical User Interface
+
+- The interface for a desktop
+
+\
+![](../images/GRASS8_4GUI.webp){.r-stretch}
+<!--<img src="img/grass_gui.png" class="stretch">-->
+
+## GUI for tools (modules)
+
+- All tools have standardized, unified interface layout.
+
+\
+![](../images/r_neighbors_dialog.webp){.r-stretch}
+
+[
+Standard dialog (form) for the r.neighbors tool (module) generates also the command line version
+]{.small}
+
+## Command Line
+
+- The baseline interface for efficiency and reproducibility
+
+- Available in GUI as Console with autocomplete functions
+
+      r.fill.dir input=elev output=fill direction=dir
+
+- and in terminal in Linux or Mac
+
+![](../images/grass_cli.webp){.r-stretch}
+
+## Python
+
+- grass package part of GRASS
+- access to tools (modules), but also to internal C functions
+- integrated Python editor
+- integrates with Jupyter Notebooks
+
+<!-- -->
+
+    import grass.script as gs
+    gs.run_command('r.fill.dir', input='elev',
+                   output='fill', direction='dir')
+
+![](../images/pyedit.webp){.r-stretch}
+
+## Duality between GUI and commands
+
+:::: columns
+::: {.column width="47%"}
+![](../images/r_in_lidar_dialog.webp){width="100%"}
+:::
+::::
+
+:::: columns
+::: {.column width="47%"}
+[Command line (Bash):]{.small}\
+![](../images/r_in_lidar_command_in_bash.webp){width="100%"}
+[Python:]{.small}\
+![](../images/r_in_lidar_command_in_python.webp){width="100%"}
+:::
+::::
+
+Examples in documentation and class instructions are
+provided as commands which can be used to fill-in GUI, write Python
+code, or run directly.
+
+## 3rd Party Interfaces
+
+- QGIS [(Processing Plugin and GRASS Plugin)]{.small}
+- R [(rgrass package)]{.small}
+- ...
+
+\
+![](../images/qgis_processing.webp){.r-stretch}
+
+## 3rd Party Interfaces
+
+- Tangible Landscape
+  - tangible user interface to GRASS and Blender
+  - by NC State University, Center for Geospatial Analytics
+
+<iframe allowfullscreen frameborder="0" height="315" src="https://www.youtube.com/embed/Cd3cCQTGer4" width="560">
+</iframe>
+
+<!--
+<iframe data-autoplay width="700" height="350" src="https://www.youtube.com/embed/Uje8ORyhBaQ?rel=0&amp;showinfo=0&amp;loop=1&amp;playlist=Uje8ORyhBaQ" frameborder="0" allowfullscreen></iframe>
+-->
+
+[
+Tools running: v.surf.rst, r.contour, r.fill.dir, r.sim.water\
+see also [Petrasova et al., 2018, Tangible Modeling with Open Source GIS, 2nd edition, Springer](https://link.springer.com/book/10.1007%2F978-3-319-89303-7)
+]{.small}
+
+## Documentation: Users manual
+
+Each tool (module) has a standardized manual page
+![](../images/grass_manpage.webp){.r-stretch}
+
+## Public Author & Accessible Code
+
+Manual page includes the author's name(s) and a link to source code
+
+![](../images/grass_module_author_source.webp){.r-stretch}
+
+## Link to Research Papers
+
+If available, the manual page also includes references to papers describing
+the methods and algorithms in the tool
+
+![](../images/grass_module_references.webp){.r-stretch}
+
+## Continuing development
+
+- Used as a research platform and code repository
+- Example: Solar radiation model
+  [r.sun](https://grass.osgeo.org/grass-stable/manuals/r.sun.html)
+  - available since 1993
+  - major changes in 1996, 1999, 2002, 2003, 2006, 2008, 2017
+  - parallelized version in 7.4
+  - [[Hofierka, J., Suri, M. (2002): The solar radiation model for Open source GIS: implementation and applications. International GRASS users conference in Trento, Italy, September 2002.](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.19.9831&rep=rep1&type=pdf)]{.small}
+
+\
+![](../images/summer_solstice_centennial.webp){.r-stretch}
+
+[
+Example application: summer solstice solar radiation dynamics on lidar DEM (Centennial Campus)
+]{.small}
+
+<!--
+<section>
+<h3>Asking Questions</h3>
+<ul>
+    <li>Mailing list discussions (archived since 1991)
+    <li>GIS StackExchange, ...
+    <li>Commercial support
+<ul>
+<img src="img/grass_user_mailing_list.png" class="stretch">
+<p>
+</section>
+-->
+
+## Addons Repository
+
+::: incremental
+- 300+ user contributed tools
+- integrated with g.extension
+- including compiled C and C++ for MS Windows
+- automatically generated GUI
+  [for Python and C/C++]{.small}
+:::
+
+\
+![](../images/addon_example_dvect.them2.webp){height="250"}
+[example from d.vect.thematic addon manual page]{.small}
+<!--<img  class="fragment" src="img/grass_addons.png" class="stretch">-->
+
+<!--
+<section>
+<h3>Spatial Database</h3>
+<img src="img/grass_data_tab.svg" class="stretch"
+     alt="Example of GRASS database structure into locations (based on SRS) and further to mapsets (for organization)">
+</section>
+
+<section>
+<h3>Data Managed in a Spatial Database</h3>
+<img src="img/grass_datacatalog0.jpg" class="stretch">
+</section>
+
+<section>
+<h3>Spatial Database and Projects</h3>
+<small>Each Project is set up with a single coordinate reference system with a unique EPSG code</small>
+<br>
+<img src="img/grass_datacatalog1.jpg" class="stretch">
+</section>
+
+<section>
+<h3>Database, Projects, and Mapsets</h3>
+<small>Each Project has a special Mapset called PERMANENT where the CRS information is stored.
+The PERMANENT mapset is often used to store baseline map layers for the given project</small>
+<br>
+<img src="img/grass_datacatalog2.jpg" class="stretch">
+</section>
+
+<section>
+<h3>Database, Projects, Mapsets, Maps</h3>
+<small>Map layers (maps) can be stored in Mapsets as raster or vector data</small>
+<br>
+<img src="img/grass_datacatalog3.jpg" class="stretch">
+</section>
+
+<section>
+<h3>Starting GRASS</h3>
+<ul>
+   <li>After GRASS opens with a default Database, Project and Mapset,
+       you can, for example:
+   <ul>
+       <li>work in this Mapset
+       <li>if it already exists, switch to a Project and Mapset
+   that you would like to work with
+       <li>create a new Project and Mapset
+   </ul>
+<img src="img/grass_startup.png" class="stretch">
+   <li>You can also start GRASS and create a new project using command line:
+<p><code>grass -c EPSG:3358 -e ~/grassdata/nc_spm/</code>
+</ul>
+</section>
+
+
+<section>
+<h3>Computational Region</h3>
+<ul>
+    <li>raster computations are performed for spatial extent
+        and at resolution defined by computational region
+</ul>
+<br>
+<img src="img/grass_computational_region.png" class="stretch">
+</section>
+-->
+
+<!--
+<section>
+<h3>Peer-reviewed Implementation</h3>
+<ul>
+    <li>Example:
+        <ul>
+            <li>user tested the module
+            <li>discovered error in equation in code
+        </ul>
+</ul>
+<img src="img/grass_bug_in_equation.png" class="stretch">
+</section>
+-->
+
+## Try GRASS with Jupyter Notebooks
+
+GRASS workshops and tutorials implemented as Jupyter Notebooks in Binder:
+
+- [<!--    <li><a href="https://mybinder.org/v2/gh/ncsu-geoforall-lab/grass-gis-workshop-foss4g-2021/main?urlpath=lab%2Ftree%2Fworkshop_part_1.ipynb">-->
+  GRASS GIS: From Beginner to Power User](https://github.com/ncsu-geoforall-lab/grass-gis-workshop-foss4g-2022) (FOSS4G 2022 workshop)
+- [GSoC project: Improved integration of GRASS GIS and Jupyter](https://mybinder.org/v2/gh/OSGeo/grass/c173461?urlpath=lab%2Ftree%2Fdoc%2Fnotebooks%2Fgrass_jupyter.ipynb)
+
+## Summary
+
+- General free and open source concepts
+- Licensing: No "purchasing of licenses" needed for users
+- Brief GRASS overview: example open source geospatial software
+  - processing capabilities
+  - several user interfaces
+    - Class instructions are using GUI and command line
+    - Python and Jupyter are recommended for the projects
+  - addon tools
+
+  <!--
+      <li>Data in Database, Projects and Mapsets
+      <li>Raster operations in a specified computational region
+  -->
+
+\
+![](../images/hunt_vis.webp){.r-stretch}

@@ -13,6 +13,9 @@ project:
     - "course/resources/*.odt"
     - "course/resources/*.tex"
     - "course/images/*.webm"
+    - "course/topics/**/images/**/*.mp4"
+    - "course/topics/**/images/**/*.mpg"
+    - "course/topics/**/images/**/*.pdf"
   post-render:
     - tools/legacy_paths.py
 

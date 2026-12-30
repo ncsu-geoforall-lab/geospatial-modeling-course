@@ -13,9 +13,9 @@ aliases:
 
 ## Slides
 
-- [LECTURE:geomorph_terrain](lectures/lecture_5a.qmd)
-- [LECTURE:topoanalysis](lectures/lecture_5b.qmd)
-- [LECTURE:multitemp_analysis](lectures/lecture_5c.qmd)
+- [**Geomorphometry I:**: **Elevation surface modeling**](lectures/lecture_5a.qmd)
+- [**Geomorphometry II:**: **Basic topographic analysis**](lectures/lecture_5b.qmd)
+- [**Geomorphometry II:**: **Multitemporal DEM analysis**](lectures/lecture_5c.qmd)
 
 ## Assignments
 

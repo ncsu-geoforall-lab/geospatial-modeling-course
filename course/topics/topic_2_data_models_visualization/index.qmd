@@ -9,8 +9,8 @@ order: 2
 
 ## Slides
 
-- [LECTURE:geodata_models](lectures/lecture_2a.qmd)
-- [LECTURE:geovisual](lectures/lecture_2b.qmd)
+- [**Geospatial data models**](lectures/lecture_2a.qmd)
+- [**Geovisualization**](lectures/lecture_2b.qmd)
 
 ## Assignments
 

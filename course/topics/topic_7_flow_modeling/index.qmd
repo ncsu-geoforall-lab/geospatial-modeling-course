@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [LECTURE:flow](lectures/lecture_7a.qmd)
-- [LECTURE:hydro_erosion](lectures/lecture_7b.qmd)
+- [**Flow routing and watershed analysis**](lectures/lecture_7a.qmd)
+- [**Hydrologic and Erosion Modeling**](lectures/lecture_7b.qmd)
 
 ## Assignments
 

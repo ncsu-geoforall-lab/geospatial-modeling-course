@@ -1,0 +1,632 @@
+---
+title: "Geospatial data acquisition"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_geospatial_data_intro.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/geospatialdata.html
+---
+
+## Learning objectives
+
+::: incremental
+- Understand the diversity of geospatial data sources
+- Classify modern mapping technologies
+- Understand the concept of georeferenced data
+- Explain principles of coordinate reference systems (CRS)
+- Define raster and vector data models
+- Distinguish between continuous and discrete phenomena
+  <!--<li class="fragment"><strong>Use</strong> the proper terminology and <strong>understand</strong> its meaning</li>-->
+:::
+
+## Geospatial data acquisition
+
+Current revolution in mapping technologies:
+
+Continuous data collection anywhere by anyone\
+<!-- <p>Have you ever collected geospatial data?
+<p> If yes - share with us where and how -->
+
+## Professional mapping technologies
+
+::: incremental
+- passive and active aerial and satellite sensors
+- ground-based sensors: (RTK)GPS, total station, lidar
+- in situ sensors measuring environmental variables:
+  air and water quality, river stages, soil moisture, ...
+:::
+
+::: fragment
+Emergence of autonomous platforms: air, ground, water
+:::
+
+::: fragment
+![](../images/data_acquisition/reiglminingsm.webp){height="200"}
+![](../images/data_acquisition/takeoff.webp){height="200"}
+![](../images/data_acquisition/quadcopter_midpines.webp){height="200"}
+:::
+
+## Remote sensing: passive
+
+Numerous satellite and airborne platforms and sensors, for example:
+
+::: incremental
+- [Landsat 1-9:](https://www.usgs.gov/core-science-systems/nli/landsat) landcover since 1972, 30m, multispectral
+- [Terra:](https://terra.nasa.gov/) MODIS temperature 250m; ASTER radiance, DEM
+- [SENTINEL 1-5P:](https://sentinels.copernicus.eu/web/sentinel/home) landcover, temperature, ocean currents, atmosphere, multispectral
+- [PLANET:](https://www.planet.com/) new generation of small satellites: 170 small satellites mapping Earth daily at 3m resolution
+:::
+
+See [overview of Remote Sensors by NASA](https://earthdata.nasa.gov/user-resources/remote-sensors)
+
+[Learn in GIS512 Introduction to Environmental Remote Sensing]{.small}
+
+## Remote sensing: active
+
+Satellite and airborne platforms and sensors, examples:
+
+::: incremental
+- [Shuttle Radar Topography Mission (SRTM) 2001](https://www2.jpl.nasa.gov/srtm/): 30m resolution elevation for almost entire globe
+- [InSAR:](https://asf.alaska.edu/data-sets/derived-data-sets/insar/) high accuracy deformation mapping
+- [Lidar:](https://www.usgs.gov/news/earthword-lidar) airborne surveys - high resolution elevation data, including vegetation structure
+:::
+
+See [overview of Remote Sensors by NASA](https://earthdata.nasa.gov/user-resources/remote-sensors)
+
+[Learn in GIS512 Introduction to Environmental Remote Sensing]{.small}
+
+## Satellite Remote Sensing
+
+SRTM and LANDSAT example for Panama:
+
+![](../images/data_acquisition/srtmanim_small.webp){width="25%"}
+![](../images/data_acquisition/panamaSRTM90m.webp){width="50%"}\
+![](../images/data_acquisition/LandsatETMengineer.webp){width="25%"}
+![](../images/data_acquisition/PanamaPtsLandsat.webp){width="50%"}\
+[Images and data by NASA and NCSU MEAS]{.credit}
+
+## Satellite Remote Sensing
+
+PLANET images for Jockey's Ridge change between September 2017 and July 2018 mapped at 3m resolution:
+
+`<iframe allowfullscreen frameborder="0" height="315" scrolling="no" src="../images/data_acquisition/sep17_july18.mp4" width="560">`{=html}`</iframe>`{=html}
+
+[Data by [planet.com](https://www.planet.com/)]{.credit}
+
+## Airborne Remote Sensing
+
+Lidar and orthophoto example for NCSU fields - sub-meter resolution mapping:
+<!--<p><img height="200" src="img/data_acquisition/airborne_lidar_mapping_schematic.jpg">-->
+
+![](../images/lidarmrpts3dcolored.webp){width="60%"}
+![](../images/data_acquisition/SECREF2010_googlemap.webp){width="25%"}
+
+Most current systems combine active and passive sensors
+
+## Airborne Remote Sensing
+
+3D construction site mapping at cm resolution using small unmanned aerial system (drone)
+
+![](../images/data_acquisition/Carypark_May2021.webp){height="300"}
+
+[Mapped in 2021 by William Reckling, NCSU graduate student]{.small}\
+[[NCSU GeoForAll Lab 3D models from UAS on sketchfab,](https://sketchfab.com/osgeolab/models)\
+learn in GIS584 Mapping and Analytics Using UAS]{.small}
+
+## Ground-based passive
+
+Airborne orthophoto compared with on-ground mobile 360 degree camera streetview
+
+![](../images/data_acquisition/Jordanhall_orthophoto.webp){width="40%"}
+![](../images/data_acquisition/Jordanhall_groundphoto.webp){width="50%"}
+
+[Credits: Orthphoto from NC One Map, Ground-based image from Google streetview]{.credit}
+
+## Ground-based active
+
+Terrestrial lidar: monitoring eroding stream bank at mm resolutions
+
+![](../images/data_acquisition/Lyonatstreambank_3.webp){width="40%"}
+![](../images/data_acquisition/abank1_08_24_11_DTF_el.webp){width="50%"}
+
+[Credits: Photo and data by Nathan Lyons, NCSU graduate student, 3D model by Helena Mitasova ]{.credit}
+
+<!-- see ppt how the complete slide should look like
+<section>
+   <h3>Ground and water</h3>
+<p>RTK GPS, sonar
+<br><img width="70%" src="img/data_acquisition/GeodynRTKGPS1sm.jpg">
+</section>
+-->
+
+## Non-traditional data sources
+
+Widespread GPS enabled technology:
+
+::: incremental
+- smartphones, tablets (GPS and lidar)
+- webcams (AMOS)
+- mobile sensor networks : cars, bicycles, scooters
+- smart devices (internet of things): trash cans, utilities
+:::
+
+![](../images/data_acquisition/nuenen_kde_all_rad3_3DW.webp){height="200"}
+![](../images/data_acquisition/nuenen_kde_all_vjune19_rad7.webp){height="200"}
+
+[Time spent by a group of people along a guided tour, displayed over a lidar-based DSM, learn more in
+[Mitas et al., 2020](https://journals.sagepub.com/doi/abs/10.1177/1096348020957075)]{.small}
+
+<!--
+<section>
+   <h3>Non-traditional data sources</h3>
+<p>
+From webcam to a spatio-temporal map
+<p>
+<a href="https://petrasovaa.github.io/amos-STC-presentation/foss4g_presentation.html#/">
+Pedestrian density patterns from webcams</a> by Anna Petrasova
+<p>
+</section>
+-->
+
+## From mapping to GIS
+
+Acquired data are transformed into georeferenced,
+discrete representations of landscape features
+
+::: incremental
+- georeferencing (often in real-time using GPS)
+- feature or theme extraction (e.g. image classification)
+- building GIS data model representation\
+  (geometry, attributes, time)
+- generating metadata
+:::
+
+## Georeferencing
+
+Georeferenced data: location on Earth is represented in a **Coordinate Referenced System (CRS)**
+
+- geodetic (geographic) coordinate system:\
+  geoid -- ellipsoid -- latitude/longitude
+- projected reference systems:\
+  geoid -- ellipsoid -- developable surface -- plane -- x,y
+
+## Geodetic (Geographic) CRS
+
+geoid -- ellipsoid -- latitude/longitude
+
+![](../images/data_acquisition/crs_elipsoid_latlong.webp){height="200"}
+![](../images/data_acquisition/latlong.webp){height="180" width="200"}
+<!-- <img height="250" src="img/data_acquisition/latlongareagrid.gif">-->
+
+::: incremental
+- GPS, large regions, data exchange
+- units: degree-minutes-seconds
+- complex algorithms for distances, areas
+:::
+
+## Projected CRS
+
+Projected reference systems (there are many):\
+geoid -- ellipsoid -- developable surface -- plane -- x,y
+
+![](../images/data_acquisition/crs_projected.webp){height="200"}
+
+- developable surfaces: conic, cylindrical, azimuthal
+- type of distortion: conformal, equidistant, equal area
+
+[[Map projection transitions](https://www.jasondavies.com/maps/transition/)
+[Cartographic projections by Furuti](https://web.archive.org/web/20160122040117/progonos.com/furuti/mapproj/normal/toc/carttoc.html) ]{.small}
+
+## National and state CRS
+
+Defined by:
+
+::: incremental
+- Reference spheroid/geoid and datum:\
+  e.g. GRS80-NAD83, WGS84, NATR2022
+- Projection and its parameters, e.g. :
+
+  ::: incremental
+  - Lambert Conformal Conic (LCC): states in US
+  - Universal Transverse Mercator (UTM): USGS, military
+  - Albers Equal Area (conic): USGS national map
+  :::
+- Vertical datum: e.g. NAVD88, NAPGD2022
+:::
+
+::: fragment
+[[NAD83 and NAVD88 to be replaced](https://geodesy.noaa.gov/datums/newdatums/index.shtml)
+with North American Terrestrial Reference Frame (NATR2022) and North American-Pacific Geopotential Datum of 2022 (NAPGD2022)]{.small}
+:::
+
+## CRS standards
+
+::: fragment
+CRS have standardized definition with assigned EPSG codes
+(initiated by European Petroleum Survey Group)
+<!--
+International Organization of Oil and Gas Producers (OGP) Surveying and Positioning Committee,
+established standard for CRS definition with assigned EPSG codes
+(initiated by European Petroleum Survey Group - EPSG)
+-->
+:::
+
+::: fragment
+EPSG codes and CRS representation in many formats is available
+at [epsg.io](https://epsg.io/)
+or [Spatial Reference website](https://spatialreference.org/)
+Example: [EPSG:4326](https://epsg.io/4326) WGS84 used in GPS
+:::
+
+::: fragment
+Transition to [ISO 19111:2019](https://www.iso.org/standard/74039.html)
+international standard notation in WKT:well known text (text markup language)
+:::
+
+<!--
+<section>
+   <h3>CRS for North Carolina</h3>
+<p>
+Search for NC at <a href="https://epsg.io/">epsg.io</a> returns 72! CRS
+<p>Most common EPSG (see WKT definition in epsq.io for details)
+<ul>
+  <li><a href="https://epsg.io/4152">4152</a> geoid to elipsoid projection
+  <li><a href="https://epsg.io/3358">3358</a> NAD83(HARN)/NC(meter)
+  <li><a href="https://epsg.io/3358">3404</a> NAD83(HARN)/NC(feet)
+</ul>
+<p><small>Projected CRS EPSG 3358 includes geoid to elipsoid projection (EPSG 4152)
+and elipsoid to plane projection (3358), the units on the map are meters, not degrees
+<br>New CRS: North Carolina State Plane Coordinate System (NCSPCS) 2022
+</small>
+</section>
+-->
+
+<!--
+<section>
+   <h3>Popular Visualization CRS</h3>
+<p>
+Most common in on-line mapping systems:
+<br>Pseudo-Mercator
+<p>
+EPSG statement
+<p class=small>We have reviewed the coordinate reference system used by Google, etc.
+and believe that it is technically flawed. We will not devalue the EPSG dataset by
+including such inappropriate geodesy and cartography.
+<br>
+In 1989, North American professional geographic organizations
+called for a ban on all rectangular coordinate maps (especially Mercator).
+</p>
+<p class=credit>
+https://geography.about.com/library/weekly/aa030201b.htm
+<br>https://demonstrations.wolfram.com/WorldMapProjections/
+</p>
+</section>
+
+<section>
+   <h3>Popular Visualization CRS</h3>
+<p>
+The reference system was eventually included as
+<a href="https://epsg.io/3857">EPSG 3857</a>
+3785
+- it is not recommended for professional work
+    <p><img src="img/data_acquisition/mercatorproj.gif" width="70%">
+<p>See explanation of the distortions animation and equations in an article about
+<a href="https://www.math.ubc.ca/~israel/m103/mercator/mercator.html">Mercator</a>
+</section>
+-->
+
+## Popular Visualization CRS
+
+[World map in Pseudo Mercator with massive distortions farther from the equator,
+compared with Winkel-Tripel projection with more realistic representation]{.small}
+
+![](../images/data_acquisition/PseudoMercatorworld.webp){width="40%"}
+![](../images/data_acquisition/Winkel-tripel-projection.webp){width="50%"}
+[Although the EPSG committee stated that they will not devalue the EPSG dataset by
+including such inappropriate geodesy and cartography, Pseudo Mercator was eventually included as
+[EPSG 3857](https://epsg.io/3857)
+- it is not recommended for professional work]{.small}
+
+<!--
+<section>
+   <h3>Coordinate systems in GIS</h3>
+Representation of coordinate systems in GIS
+<ul>
+ <li>Metadata file
+ <li>EPSG codes
+ <li>ESRI PRJ file
+ <li>PROJ format
+ <li>Transition towards ISO WKT 19162:2018 international standard notation (WKT)
+</ul>
+<p ><small>EPSG translated to input parameters of the PROJ software
+<br>NAD83(High Accuracy Reference Network HARN) / North Carolina
+<br><3358> +proj=lcc +lat_1=36.16666666666666 +lat_2=34.33333333333334
+<br>+lat_0=33.75 +lon_0=-79 +x_0=609601.22 +y_0=0 +ellps=GRS80 +units=m +no_defs
+</small>
+</p>
+</section>
+-->
+
+## Coordinate transformations
+
+Geospatial data often come in different CRS, e.g.:
+
+- Federal agencies: Geodetic CRS (WGS84), Albers equal area, UTM
+- State agencies: State Plane CRS
+- Older data may have different datums (NAD27, NAD83)
+
+Coordinate transformations
+
+**x,y -\> longitude, latitude -\> x’,y’**
+
+::: small
+often performed on-fly, may be inaccurate and time consuming
+:::
+
+- first reproject all data into a suitable common CRS
+- then perform analysis and modeling
+
+## Geospatial data models
+
+Mapped data, results of modeling or analysis are represented in GIS using
+
+::: incremental
+- raster (regular grid) data model
+- vector (feature) data model
+- specialized representations: meshes
+:::
+
+![](../images/data_models/datatypescomposit.webp){height="200"}
+
+## Geospatial phenomena
+
+- Continuous fields
+
+  ::: incremental
+  - elevation surfaces
+  - temperature, precipitation
+  - concentration of chemicals in soil or water bodies
+  :::
+- Discrete features: lines, points or areas with attributes
+
+  ::: incremental
+  - roads, buildings, cell towers
+  - land use types, administrative units
+  :::
+- Some phenomena can be treated as both types
+
+  ::: incremental
+  - agricultural fields (crop type vs. crop height), soil properties
+  - population densities
+  :::
+
+::: notes
+phenomenon
+anything that can be perceived as an occurrence or fact by the senses
+the object of perception, experience, etc
+:::
+
+## Continuous fields
+
+::: incremental
+- each point in space is assigned a distinct value,
+  change in values between neighboring points is small
+- mathematical representation: bi-variate or multi-variate
+  continuous functions \$w=f(x,y), w=f(x,y,z), w=f(x,y,z,t)\$
+- often represented by a **raster data model**
+- vector model is also used: isolines, meshes, or points.
+:::
+
+::: fragment
+![](../images/data_models/dem_1m.webp){height="160"}
+![](../images/data_models/elcont1m_gen00.webp){height="160"}
+![](../images/data_models/TINgrassnvizrand2.webp){height="160"}
+![](../images/data_acquisition/lidarmrpts3dcolored.webp){height="120"}
+:::
+
+## Discrete objects / features
+
+::: incremental
+- points, lines, or areas (polygons) with attributes
+- represented by **vector data model** as geometry(shape) with attribute table
+- raster representation is also used
+:::
+
+::: fragment
+![](../images/data_models/streetsnoise.webp){height="220"}
+![](../images/data_models/vectorast_census.webp){height="220"}
+![](../images/data_models/rasterdiscr_roads.webp){height="220"}
+:::
+
+## Raster data model: 2D
+
+- header: spatial extent and **resolution**, followed by matrix of values (INT, FP, DP),
+- continuous field : value assigned to a grid point
+- discrete object : category value assigned to pixel (area)
+
+::: fragment
+![](../images/data_models/raster_cont_discr.webp){height="350"}
+:::
+
+## Raster data model: continuous fields
+
+[Elevation, 10m resolution (combined with shaded relief) ]{.small}
+![](../images/data_models/rastercont_elev.webp){height="220"}\
+[Precipitation, 500m resolution (color map draped over shaded relief)]{.small}
+![](../images/data_models/preciptopo3d.webp){height="230"}
+
+## Raster data model: discrete features
+
+Land use classes at 30m resolution, qualitative data
+
+![](../images/data_models/raster_discr3dlu.webp){height="340"}
+![](../images/data_models/lu96_legbig.webp){height="340"}
+
+## Raster data model: discrete features
+
+Roads: Speed limits for roads and walking speed for off-road areas, 30m resolution, quantitative data
+
+![](../images/data_models/rasterdiscr_roads.webp){height="340"}
+
+## Raster data model: 3D hybrid
+
+:::::: columns
+:::: {.column width="50%"}
+- vertical stack of 2D raster layers
+
+::: incremental
+- can be used to represent soil horizons or geological layers
+- combined representation:
+
+  ::: incremental
+  - continuous (horizontally)
+  - discrete (vertically)
+  :::
+:::
+::::
+
+::: {.column width="40%"}
+![](../images/data_models/horiz2.webp){width="90%"}
+
+[Cross-sections through 3D model of soil horizons]{.small}
+:::
+::::::
+
+## Raster data model: 3D grid
+
+- header + 3D matrix of values, voxel model
+
+::: incremental
+- spatial extent N,S,E,W,**Top, Bottom**
+- vertical resolution is usually much finer than horizontal
+- often used for 3D continuous representation \$w=f(x,y,z)\$
+:::
+
+![](../images/data_models/Voxelcodbox.webp){height="200"}
+![](../images/data_models/lgsoilcorg.webp){height="120"}
+![](../images/data_models/Voxelphfenc.webp){height="200"}
+![](../images/data_models/lg_soilph.webp){height="120"}
+
+[Soil properties: Percent organic carbon, soil pH reaction ]{.small}
+<!--<video height="300" controls loop autoplay> <source src="img/data_models/Voxelcodbox.mpg" type="video/mpg">-->
+
+## Vector data model
+
+Abstract representation of complex features\
+[school – point, road – centerline, park - polygon]{.small}
+
+- **Geometry:**
+
+  ::: incremental
+  - Points \[x,y,(z)\] represent point, line, or polygon(area) features
+  - Set of points create elements of feature geometry: **line**: nodes, vertices; **polygon**: centroid, boundary
+  - [Geospatial Topology](https://en.wikipedia.org/wiki/Geospatial_topology) defines how the elements of
+    feature geometry are interrelated and organized (don't confuse with topography!)
+  - Topology ensures integrity of features and efficiency by defining shared coincident geometry (shared
+    boundaries, nodes).
+  :::
+- **Attributes** are stored in data management systems
+
+::: notes
+the study of geometric properties and spatial relations unaffected by the continuous change of shape or size of figures.
+the way in which constituent parts are interrelated or arranged.
+:::
+
+## Vector data model geometry
+
+::::: columns
+::: {.column width="45%"}
+Point data: no topology
+![](../images/data_models/ncpfas_samples_pointdata.webp){height="180"}
+![](../images/data_models/pointcloud.webp){height="160"}
+:::
+
+::: {.column width="55%"}
+Elements of line data: vertices, nodes
+
+![](../images/data_models/roads_nodes_vert.webp){height="300"}
+:::
+:::::
+
+## Vector data model geometry
+
+Elements: vertices(red), nodes(blue), centroids(green)
+
+Polygons: vertices+nodes=boundaries, centroids
+
+![](../images/data_models/census_nodesvertcentrlb2.webp){height="380"}
+
+## Vector data model examples
+
+Geometry and attributes for point, line and polygon data:
+
+![](../images/data_models/vectormodel_geom.webp){height="390"}
+![](../images/data_models/vectmodel_attrib.webp){height="390"}
+
+## Vector data: 3D models
+
+Full 3D meshes: representation of structures
+
+![](../images/data_models/ccuas_blender_mesh.webp){height="400"}
+
+## Common geospatial data formats
+
+Format: specific implementation of data model,\
+open standard or proprietary
+
+Raster
+
+::: fragment
+- GIS (ascii and binary): GeoTIFF, ArcGRID, GRASS, SURFER
+- Imagery: MrSID, GeoTIFF, BIN, JPEG2000, IMG
+- Graphics: GIF, JPG, PNG, Bitmap
+- HDF, NetCDF
+:::
+
+Vector
+
+::: fragment
+- GeoPackage exchange format, KML, Shape, ArcSDE, GML, MapInfo, TIGER
+- PostGIS, OracleSpatial
+:::
+
+## Geospatial data format conversion
+
+Format description is usually stored with data: automated format recognition and conversion
+
+::: fragment
+General library for geospatial raster and vector format conversions:\
+Geospatial Data Abstraction Library (GDAL/OGR)\
+**[gdal.org](https://gdal.org/)**
+:::
+
+::: fragment
+given format - **single abstract model** - new format
+:::
+
+::: fragment
+GDAL includes command line utilities for data processing
+:::
+
+::: fragment
+Coupled with PROJ library it also provides coordinate system transformations
+:::
+
+## Summary
+
+- we provided overview of modern technologies for geospatial data acquisition
+- we explained the concept of coordinate reference systems and related standards
+- we introduced raster and vector data models and showed how they are used to represent
+  continuous and discrete geographic phenomena
+
+<!--
+<section>
+ <h3>Reading, resources</h3>
+<p>Explore <a href="https://thetruesize.com/">The true size</a>
+links
+</section>
+-->

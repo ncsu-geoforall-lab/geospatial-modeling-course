@@ -1,0 +1,185 @@
+---
+title: "Geospatial Modeling"
+subtitle: "GIS/MEA582"
+author: "Helena Mitasova"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_geospatial_data_intro.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/about.html
+---
+
+------------------------------------------------------------------------
+
+[Center for Geospatial Analytics](https://geospatial.ncsu.edu/ "Center for Geospatial Analytics"),\
+[North Carolina State University](https://www.ncsu.edu/ "North Carolina State University")
+
+![](../images/hunt_vis.webp){width="100%"}
+
+## Course topics
+
+- Continuous and discrete geospatial data models
+- Data display and 2D/3D geovisualization
+- Raster-based geospatial analysis, map algebra
+- Proximity analysis, buffers, cost surfaces and LCP
+- Points to rasters - Spatial interpolation
+- Terrain modeling and topographic analysis
+- Viewshed, solar energy potential analysis
+- Flow routing, watershed analysis, erosion modeling
+
+![](../images/cc_composit.webp){height="120"}
+
+## Course structure
+
+- offered on-campus (spring) and on-line (spring and fall)
+- material can be accessed on-line any time
+- lectures: software independent, slides with audio
+- assignments: in **both** GRASS and ArcGIS
+- independent project
+
+![](../images/course_header.webp){width="34%"}
+![](../images/elevation_2d_grassgis_arcgis.webp){width="54%"}
+
+## Data display and geovisualization
+
+- data display and visualization for data analysis
+- communication of geospatial information
+
+![](../images/nc_elev_color.webp){width="98%"}
+
+::: small
+Selecting color ramp to highlight hidden spatial patterns: North Carolina elevation
+:::
+
+## Viewing data in 3D perspective
+
+3D visualization is used in many assignments
+
+![](../images/nvizcutplanelwDEMDSMS.webp){width="37%"}
+![](../images/nvizcutplane_lwDSMDEMS2.webp){width="37%"}
+
+::: small
+Multiple surfaces based on lidar and cut-planes
+:::
+
+![](../images/current_res_composits.webp){width="90%"}
+
+::: small
+DEMs with color maps: land cover, erosion, elevation
+:::
+
+## Dynamic geovisualization
+
+Time series of DEMs from digitized contours and lidar
+
+![](../images/JR_animation_2014.webp){height="400"}
+
+::: small
+Jockey's Ridge sand dune migration: 1974 - 2014
+:::
+
+## Raster-based geospatial analysis
+
+Techniques for efficient solutions of geospatial problems
+
+- global, zonal, focal and neighborhood operators
+- map algebra
+
+![](../images/Mapalgebra_ndvi.webp){height="250"}
+
+::: small
+Computing NDVI (green vegetation index) from LANDSAT imagery using map algebra
+:::
+
+## Proximity problem solving
+
+Buffers, cost surfaces, least cost path
+
+![](../images/leastcostpath.webp){height="300"}
+
+::: small
+Finding least cost path from firestations to accident in SW Wake county
+:::
+
+## Points to rasters: spatial interpolation
+
+- Using the values measured at irregularly distributed points we
+  compute the values at regular grid
+- methods and their properties
+- implementation and application issues
+
+![](../images/interpolation_methods.webp){width="100%"}
+
+## Splines: tuning the tension
+
+Result of interpolation depends on the selection of parameters, in this example,
+the lower the spline tension, the smoother the surface
+
+![](../images/lidar_tension_curv.webp){width="80%"}
+
+## Terrain modeling from lidar
+
+From lidar point cloud to DEM and DSM
+
+![](../images/lid2013_1r_n_3ftb.webp){width="43%"}
+![](../images/lid2013_1r_3ft_3d.webp){width="53%"}
+
+## Geomorphometry
+
+- Land surface geometry is measured by topographic parameters
+- we can derive basic landform classes from topographic parameters
+
+![](../images/landforms.webp){width="90%"}
+
+::: small
+profile curvature and landforms at two different levels of detail
+:::
+
+## Viewshed and solar energy
+
+Problems based on ray-tracing: line of sight, radiation
+
+![](../images/summer_solstice_centennial.webp){width="80%"}
+
+::: small
+Dynamics of cast shadows and solar energy potential on June 22
+:::
+
+## Modeling landscape processes
+
+Flow routing, watershed analysis and erosion modeling
+
+![](../images/flowsimwedem.webp){width="45%"}
+![](../images/uspederdepdem.webp){width="45%"}
+
+## Independent Project
+
+- Focused on student's research interests,
+- any geospatial software can be used
+- should include a surface or continuous field component
+
+![](../images/project_anna.webp){height="350"}
+  
+![](../images/projectfiregrass_vasekcr.webp){height="350"}
+
+::: credit
+Anna Petrasova and Vaclav Petras
+:::
+
+## Final Portfolio
+
+- 
+- Assignment papers with insightful 2D and 3D graphics that represent the course foundation topics
+- Independent project paper : some evolve into papers for conferences or scientific journals
+
+![](../images/assign_composit.webp){width="100%"}
+
+## Resources
+
+- 
+- [Course website](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/index.html)\
+  https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/index.html
+- [NCSU GeoForAll laboratory](https://geospatial.ncsu.edu/geoforall/)\
+  https://geospatial.ncsu.edu/geoforall/

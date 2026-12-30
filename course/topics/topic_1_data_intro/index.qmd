@@ -9,9 +9,9 @@ order: 1
 
 ## Slides
 
-- [LECTURE:about](lectures/lecture_0.qmd)
-- [LECTURE:geospatialdata](lectures/lecture_1a.qmd)
-- [LECTURE:grass](lectures/lecture_1b.qmd)
+- [**Geospatial Modeling**: GIS/MEA582](lectures/lecture_0.qmd)
+- [**Geospatial data acquisition**](lectures/lecture_1a.qmd)
+- [Introduction to\ GRASS](lectures/lecture_1b.qmd)
 
 ## Assignments
 

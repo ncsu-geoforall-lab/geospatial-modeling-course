@@ -58,6 +58,22 @@ def new_words(path):
     return words(main)
 
 
+MATH_DELIMITERS = re.compile(r"\$\$|\\\[|\\\]|\\\(|\\\)")
+
+
+def slide_words(path, skip):
+    """Text of a reveal.js deck, without footers and math delimiters."""
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    slides = soup.select_one("div.slides")
+    for selector in skip:
+        for tag in slides.select(selector):
+            tag.decompose()
+    for pre in slides.find_all("pre"):
+        pre.string = pre.get_text("")
+    text = MATH_DELIMITERS.sub(" ", slides.get_text(" "))
+    return re.sub(r"\s+", " ", text).split()
+
+
 def html_path(docs, qmd):
     return docs / (qmd[: -len(".qmd")] + ".html")
 
@@ -84,11 +100,19 @@ def main():
     checked = 0
     for old, new_pages in sorted(targets.items()):
         old_file = legacy / old
-        if not old_file.exists() or old.startswith("lectures/"):
+        if not old_file.exists():
             continue
-        before = old_words(old_file)
-        after = []
-        for index, page in enumerate(new_pages):
+        if old.startswith("lectures/"):
+            before = slide_words(old_file, [".parent-page", "script", "style"])
+            after = slide_words(
+                html_path(docs, new_pages[0]),
+                [".footer", ".slide-number", "script", "style", ".quarto-auto-generated-content"],
+            )
+            new_pages = new_pages[:1]
+        else:
+            before = old_words(old_file)
+            after = []
+        for index, page in enumerate(new_pages if not old.startswith("lectures/") else []):
             page_words = new_words(html_path(docs, page))
             if index == 0 and len(new_pages) > 1 and page.endswith("index.qmd"):
                 # A topic landing page contributes its title only; the rest

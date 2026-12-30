@@ -37,7 +37,7 @@ for number, topic in TOPICS.items():
     for code, _ in topic["lectures"]:
         path = f"{base}/lectures/lecture_{code}.qmd"
         if (ROOT / path).exists():
-            out.append(item(title_of(path), path, 16))
+            out.append(item(f"Lecture {code.upper()}", path, 16))
     out.append("            - section: Assignments\n              contents:")
     path = f"{base}/assignments/assignment_{number}.qmd"
     out.append(item(title_of(path), path, 16))

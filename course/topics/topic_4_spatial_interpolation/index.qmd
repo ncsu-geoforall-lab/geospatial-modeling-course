@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [LECTURE:spatial_interp_methods](lectures/lecture_4a.qmd)
-- [LECTURE:spatial_interp_splines](lectures/lecture_4b.qmd)
+- [**Spatial Interpolation: Methods**](lectures/lecture_4a.qmd)
+- [**Spatial Interpolation: Splines**](lectures/lecture_4b.qmd)
 
 ## Assignments
 

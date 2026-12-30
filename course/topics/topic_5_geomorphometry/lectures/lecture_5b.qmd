@@ -1,0 +1,572 @@
+---
+title: "Geomorphometry II:"
+subtitle: "**Basic topographic analysis**"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_b_terrain_analysis.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/topoanalysis.html
+---
+
+## Outline (learning objectives)
+
+- summary parameters: volumes, surface areas
+- first and second order point parameters
+- methods for slope, aspect and curvatures using polynomial and spline approximation
+- computing parameters from noisy data, level of detail
+- combining parameters to map landforms
+- DEM time series
+
+## Terrain surface parameters
+
+::: incremental
+- Derived from discrete representation of \$z=f(x,y)\$
+- **Summary parameters**
+  quantify property for entire surface or its subregion: volume, surface area, fractal dimension, roughness
+- **Point geometry parameters** quantify geometry at each point of the surface: gradient, curvatures
+- **Process-based parameters** quantify cumulative results of processes (flow, solar radiation, wetness)
+:::
+
+## Volume estimation
+
+- Volume - integral approximated as sum of cuboids:
+  $$
+V=∑dx.dy.dz = dx.dy ∑ dz
+$$
+
+::: incremental
+- where \$dx.dy\$ is grid cell area, \$dz = z_0-z_i\$, is cell value difference, \$z_0\$ is constant, plane or curved surface
+- computed as sum of grid cell values
+- can be applied as global or zonal metrics
+:::
+
+![](../images/topoanalysis/volume_dz.webp){height="280"}
+
+## Surface area
+
+::: incremental
+- sum of 3D triangle areas, depending on the direction of the diagonal: minimum and maximum surface
+- alternative: 8 triangles connecting grid center with neighboring ones
+- larger than 2D area
+:::
+
+![](../images/analysis_basicraster/surfacearea2.webp){height="300"}
+
+## Point topographic parameters
+
+Measure geometric properties at any point of the elevation surface
+
+::: incremental
+- steepness, orientation, and shape
+- derivation based on differential geometry
+- computed from raster DEM
+- computed directly from scattered points using interpolation function with suitable properties
+:::
+
+## Elevation surface gradient
+
+Given a surface \$z = f(x,y)\$, where \$f(x,y)\$ is a continuous bivariate function,
+we can define a gradient:
+
+::: fragment
+$$
+\nabla z = ({\partial z \over \partial x}, {\partial z \over \partial y}) = (f_x,f_y)
+$$
+:::
+
+::: fragment
+where \$f_x\$ and \$f_y\$ are first order partial derivatives of \$f(x,y)\$
+:::
+
+::: fragment
+vector field that represents the **maximum rate of change** in elevation
+and points in the direction of this change
+:::
+
+[
+[What is partial derivative](https://www.khanacademy.org/math/multivariable-calculus/multivariable-derivatives/partial-derivatives/v/partial-derivatives-introduction) and a
+[formal definition](https://www.khanacademy.org/math/multivariable-calculus/multivariable-derivatives/partial-derivatives/v/formal-definition-of-partial-derivatives) and
+[why it is direction of steepest ascent](https://www.khanacademy.org/math/multivariable-calculus/multivariable-derivatives/gradient-and-directional-derivatives/v/why-the-gradient-is-the-direction-of-steepest-ascent)
+]{.small}
+
+## Gradient vector field
+
+$$
+\nabla z = - (f_x,f_y)
+$$
+
+::: fragment
+![](../images/topoanalysis/gradient_elev.webp){height="400"}
+:::
+
+::: fragment
+gradient vectors are perpendicular to contours
+:::
+
+## Steepest slope angle
+
+Given the surface gradient \$\\nabla z = (f_x,f_y)\$,
+the steepest slope magnitude \$s\[\\%\]\$ is the gradient vector magnitude
+
+::: fragment
+$$ s = 100 \sqrt {f_x^2 + f_y^2} $$
+:::
+
+::: fragment
+and the steepest slope angle \$\\gamma\$ is
+:::
+
+::: fragment
+$$ \tan \gamma = \sqrt{f_x^2 + f_y^2} $$
+:::
+
+::: incremental
+- angle between horizontal plane and surface tangent
+- rise over run in direction of max elevation change
+:::
+
+::: fragment
+[keep in mind that
+$$ (f_x,f_y)=({\partial z \over \partial x}, {\partial z \over \partial y})$$
+]{.small}
+:::
+
+## Steepest slope angle map
+
+$$ \gamma = \arctan \sqrt {f_x^2 + f_y^2} $$
+
+![](../images/topoanalysis/slopearrows.webp){height="360"}
+![](../images/topoanalysis/slope_lg.webp){height="200"}
+
+::: incremental
+- values range between 0 - 90 degrees
+- controls flow velocity and sun inclination angle
+:::
+
+## Aspect angle
+
+Steepest slope **direction** angle is given by the direction of gradient vector
+
+::: fragment
+$$ \tan \alpha = {f_y \over f_x} $$
+:::
+
+::: incremental
+- values range between 0 - 360 degrees
+- signs of \$f_x, f_y\$ need to be considered to determine the angle in relation to
+  the \$0\^{\\circ}\$ direction (E or N)
+- measures hillslope orientation
+- controls flow direction and sun inclination angle
+:::
+
+::: fragment
+[
+when only \$f_x = 0, \\tan \\alpha = \\inf\$ and \$\\alpha = 90 degrees\$, but when \$f_x = f_y = 0\$ then \$\\alpha\$ is undefined
+]{.small}
+:::
+
+## Aspect angle map
+
+$$ \tan \alpha = f_y / f_x $$
+
+![](../images/topoanalysis/aspectarrowscropped.webp){height="320"}
+![](../images/topoanalysis/aspect360grey_lg.webp){height="220"}
+
+## Slope angle in a given direction
+
+Slope \$\\gamma_t\$ measured at **a direction** \$\\alpha_t\$ is given as:
+
+$$ \tan \gamma_t =  \tan \gamma \cos(\alpha - \alpha_t) $$
+
+- where \$\\gamma\$ is the steepest slope angle.
+- \$\\alpha\$ is the steepest slope direction
+
+::: fragment
+Slope angle \$\\gamma_t\$ is always smaller than \$\\gamma\$
+:::
+
+::: fragment
+[Directional derivative: \${\\partial z \\over \\partial s} = f_x \\cos \\alpha_t + f_y \\sin \\alpha_t\$
+]{.small}
+:::
+
+## Slope along a bus line
+
+Elevation contours, steepest slope map, bus route
+
+![](../images/topoanalysis/bus_toposlope_cont.webp){height="450"}
+
+[Arrows show steepest slope direction (red) and direction of route (purple)]{.small}
+
+## Slope angle in the route direction
+
+Steepest slope angle and slope angle in the direction of bus route
+
+![](../images/topoanalysis/bus_route_toposlope.webp){height="370"}
+![](../images/topoanalysis/bus_routeslope.webp){height="370"}
+
+## Steepest slope and aspect from DEM
+
+Methods to estimate slope and aspect from a DEM:
+
+::: incremental
+- Maximum elevation difference: D8 approach
+- Polynomial approximation on 3x3 neighborhood, many versions using second order polynomials
+- Spline approximation directly from point data
+:::
+
+::: fragment
+In following slides we refer to **steepest slope** as **slope**
+:::
+
+## Slope and aspect from DEM
+
+Polynomial approximation on 3x3 moving window:
+
+$$ z = f(x,y)=a_0+a_1 x + a_2 y + a_3 xy + a_4 x^2 + a_5 y^2 $$
+
+::: incremental
+- we can write 9 equations to solve for \$a_i\$ parameters
+- more equations than needed - we use weighted least squares to fit the polynomial to the 9 grid points
+:::
+
+![](../images/topoanalysis/movingwindow3x3a.webp){height="310"}
+
+## Slope and aspect from DEM
+
+<!--Now we can compute $f_x$ and $f_y$: $$f_x = a_1 + a_3y + 2a_4x, f_y = a_2 + a_3x + 2a_4y$$-->
+After substitution for \$a_i\$ where \$f_x=a_1, f_y=a_2\$:
+
+::: fragment
+$$ f_x = \left [z_{i-1,j-1} - z_{i+1,j-1} + 2(z_{i-1,j} - z_{i+1,j}) + z_{i-1,j+1} -z_{i+1,j+1} \right ] / 8 \Delta x $$
+:::
+
+::: fragment
+$$ f_y = \left [z_{i-1,j-1} - z_{i-1,j+1} + 2(z_{i,j-1} - z_{i,j+1}) + z_{i+1,j-1} -z_{i+1,j+1} \right ] / 8 \Delta y $$
+:::
+
+::: fragment
+Then slope and aspect is \$ \\tan \\gamma = \\sqrt{f_x\^2 + f_y\^2}, \\tan \\alpha = f_y / f_x\$\
+![](../images/topoanalysis/movingwindow3x3b.webp){height="320"}
+:::
+
+## Slope and aspect: DEM
+
+Slope and aspect derived from a 10m resolution DTM
+
+::: fragment
+![](../images/topoanalysis/slopeaspect10m.webp){height="350"}
+:::
+
+## Slope and aspect: integer DEM
+
+Impact of integer elevation values in meters on slope pattern
+and slope and aspect histograms
+
+::: fragment
+![](../images/topoanalysis/slope_integers.webp){height="440"}
+:::
+
+## Shape metrics: curvatures
+
+Curvature at a point: inverse of the radius of a circle tangent to a curve \$\[m\^{-1}\]\$
+
+::: fragment
+![](../images/topoanalysis/curvatures_radius.webp){height="300"}
+:::
+
+::: fragment
+Blue: Concave, Orange: Convex.
+:::
+
+::: fragment
+High curvature value is associated with smaller circle
+:::
+
+## Surface curvatures
+
+::: incremental
+- In general, surface has **different curvatures in different directions**
+- **Principal curvatures:** maximum and minimum curvatures \$\\kappa_1, \\kappa_2\$
+  at a point, in perpendicular directions
+- Mean and Gaussian curvatures: \$\\kappa_M = (\\kappa_1 + \\kappa_2) /\\, 2, \\kappa_G = (\\kappa_1 \\kappa_2) /\\, 2\$
+- Geomorphometric curvatures are related to processes: profile, tangential / plan
+:::
+
+## Profile curvature
+
+::: incremental
+- measured in the direction of gradient - along the flowline
+- measures rate of change in slope
+
+  ::: incremental
+  - convex: increasing slope - flow acceleration
+  - concave: decreasing slope - flow deceleration
+  :::
+:::
+
+## Tangential and plan curvatures
+
+::: incremental
+- measured in the direction perpendicular to gradient, in the direction of a tangent to contourline
+- measures rate of change in aspect, curvature of contours
+
+  ::: incremental
+  - convex: flow divergence
+  - concave: flow convergence
+  :::
+:::
+
+## Curvatures and flow
+
+::: fragment
+![](../images/topoanalysis/curvatures_flow.webp){height="450"}
+:::
+
+## Curvatures equations
+
+Given a surface \$z = f(x,y)\$, we compute the geomorphometric curvatures as follows:
+
+::: fragment
+$$
+\kappa_p= (f_{xx} f_x^2 + 2f_{xy} f_x f_y + f_{yy} f_y^2 ) / p \sqrt{q^3}
+$$
+:::
+
+::: fragment
+$$
+\kappa_t= (f_{xx} f_y^2 - 2f_{xy} f_x f_y + f_{yy} f_x^2 ) / p \sqrt{q}
+$$
+:::
+
+::: incremental
+- \$\\kappa_p\$ is the profile curvature, \$\\kappa_t\$ is the tangential curvature,
+- \$p=f_x\^2+f_y\^2\$ and \$q = p+1\$
+- \$f\_{xx}, f\_{yy}, f\_{xy}\$ are second order partial derivatives of \$f(x,y)\$
+  (differences of differences)
+:::
+
+## Curvatures from DEM
+
+Methods to estimate curvatures from a DEM:
+
+::: incremental
+- Configuration of elevation differences
+- Polynomial approximation on 3x3 neighborhood, many versions using second order polynomials
+- Spline approximation directly from point data
+:::
+
+## Curvatures from DEM
+
+Polynomial approximation on 3x3 moving window:
+$$ z = f(x,y)=a_0+a_1 x + a_2 y + a_3 xy + a_4 x^2 + a_5 y^2 $$
+
+::: incremental
+- we use weighted least squares to fit the polynomial
+- we estimate \$f_x, f_y, f\_{xx}, f\_{yy}, f\_{xy}\$ using weighted elevation differences
+  and differences of differences
+- we copmute the curvatures using equations for \$\\kappa_p, \\kappa_t\$
+:::
+
+\
+![](../images/topoanalysis/movingwindow3x3c.webp){height="320"}
+<!--Now we can compute $f_x$ and $f_y$ in x=y=0: $$f_x = a_1, f_y = a_2, f_{xx}=2a_4, f_{yy}=2a_5 f_{xy}=a_3$$-->
+
+## Curvature maps
+
+Profile and tangential curvatures computed from 10m resolution DEM
+
+![](../images/topoanalysis/curvatures10m.webp){height="450"}
+
+## Topographic parameters from points
+
+Given a set of scattered points \$(x_i,y_i,z_i)\$, \$i=1,...,n\$ estimate slope, aspect, and curvatures:
+
+::: incremental
+- Partial derivatives of a suitable spline function, usually simultaneously with interpolation
+- More than 100 points may be used to compute the function - larger forms can be analyzed
+:::
+
+[
+[H.Mitasova, H., Mitas, L. and Harmon, R.S., 2005, Simultaneous spline interpolation and topographic analysis for lidar elevation data: methods for Open source GIS, IEEE GRSL 2(4), pp. 375- 379.](https://ieeexplore.ieee.org/abstract/document/1522204)]{.small}
+
+## Slope and aspect from points
+
+Slope and aspect derived from lidar 1st return point cloud using RST method
+(smoothing spline with tension)
+
+::: fragment
+![](../images/topoanalysis/rstanal_slopelg.webp){height="350"}
+![](../images/topoanalysis/rstanal_aspt15.webp){height="350"}
+![](../images/topoanalysis/aspect_lgcolor.webp){height="150"}
+:::
+
+[Topographic parameters are computed simultaneously with DEM interpolation]{.small}
+
+## Curvatures from points
+
+Profile and tangential curvatures derived from lidar 1st return points using RST method
+
+::: fragment
+![](../images/topoanalysis/rstanal_pct15n.webp){height="350"}
+![](../images/topoanalysis/rstanal_tct15n.webp){height="350"}
+![](../images/topoanalysis/rstanal_pcleg.webp){height="150"}
+:::
+
+## Impact of tension on curvature
+
+Tangential curvature computed using RST with high and lower tension
+
+![](../images/topoanalysis/rstanal_tclid1stdefco.webp){height="360"}
+![](../images/topoanalysis/rstanal_tclid1stt15co.webp){height="360"}
+![](../images/topoanalysis/rstanal_pcleg.webp){height="150"}
+
+## Impact of tension on slope and curvature
+
+![](../images/topoanalysis/splines_slope_curvature.webp){height="460"}
+
+## Impact of tension on slope and curvature
+
+![](../images/lidar_tension_curv.webp){height="400"}
+
+## Basic Landforms
+
+- Peak: \$\\nabla z = 0\$ and \$\\kappa_p, \\kappa_t\$ is convex-convex
+- Pit: \$\\nabla z = 0\$ and \$\\kappa_p, \\kappa_t\$ is concave-concave
+- Saddle: \$\\nabla z = 0\$ and \$\\kappa_p\$ is convex, \$\\kappa_t\$ is concave
+- Ridge: \$\\nabla z \\neq 0\$ and \$\\kappa_t\$ is convex
+- Valley: \$\\nabla z \\neq 0\$ and \$\\kappa_t\$ is concave
+
+![](../images/topoanalysis/geomorph_legend.webp){height="220"}
+
+## Basic Landforms map
+
+Impact of moving window size on landform mapping\
+(1m resolution DEM, 9x9, 45x45 window)
+
+![](../images/topoanalysis/landforms_9c1m.webp){height="350"}
+![](../images/topoanalysis/landforms_45c1m.webp){height="350"}
+
+## Geomorphons
+
+Line of sight based method for mapping basic landforms
+
+![](../images/topoanalysis/geomorphon.webp){height="260"}
+![](../images/topoanalysis/geomorph_legend.webp){height="260"}
+
+[
+Multiscale properties controlled by the range of view rather than moving window:
+Jasiewicz, J., Stepinski, T., 2013, Geomorphons - a pattern recognition approach
+to classification and mapping of landforms, Geomorphology, vol. 182, 147-156
+]{.small}
+
+## Geomorphons
+
+Landforms for the entire US using a 30m resolution NED:
+
+![](../images/topoanalysis/us_geom_26642.webp){height="350"}
+
+[Jasiewicz, J., Stepinski, T., 2013, Geomorphons - a pattern recognition approach
+to classification and mapping of landforms, Geomorphology, vol. 182, 147-156
+(DOI: 10.1016/j.geomorph.2012.11.005)]{.small}
+
+## Geomorphons
+
+Mapping of tree crowns, buildings from lidar/UAS DSM
+
+![](../images/topoanalysis/geomorphon_trees_PT_IJGI.webp){height="420"}
+![](../images/topoanalysis/geomorphons_buildings2.webp){height="420"}
+
+[[Tabrizian P., et al. 2020. High Resolution Viewscape Modeling Evaluated Through Immersive Virtual Environments. In: ISPRS Int. J. Geo-Inf, 9(7).](https://www.mdpi.com/2220-9964/9/7/445)]{.small}
+
+## Multitemporal DEMs
+
+Repeated lidar or UAS mapping
+
+![](../images/topoanalysis/NagsHead.webp){height="250"}
+![](../images/topoanalysis/NH_demsiff_96_08.webp){height="250"}\
+![](../images/topoanalysis/timeseries_graph.webp){height="160"}
+
+[
+[Hardin, E., et al, 2014, GIS-based Analysis of Coastal Lidar Time-Series, Springer Briefs in Computer Science](https://link.springer.com/book/10.1007/978-1-4939-1835-5) ]{.small}
+
+## Multitemporal DEMs: analysis
+
+Given \$n\$ DEM snapshots \$z(i,j,t_k) \\quad k=1, ..., n\$, per-cell operation can be used to derive:
+
+::: incremental
+- Core surface: \$z\_{core}(i,j)=\\min_k z(i,j,t_k) \\quad k=1, ..., n\$
+- Envelope surface: \$z\_{env}(i,j)=\\max_k z(i,j,t_k) \\quad k=1, ..., n\$
+- Time of max: \$t\_{max} (i,j) = t_l, \\quad {\\rm where} \\quad z(i,j,t_l) = z\_{env}(i,j) \$
+- Time of min: \$t\_{min} (i,j) = t_p, \\quad {\\rm where} \\quad z(i,j,t_p) = z\_{core}(i,j)\$
+:::
+
+[
+Core surface is the minimum elevation and envelope surface as the maximum elevation measured at each cell over the given time period,
+core defines the volume of sand that has not moved.
+[Mitasova, H., et al. 2009, New spatial measures of terrain dynamics derived from time series of lidar data, Proc. 17th Int. Conf. Geoinformatics, Fairfax, VA.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/MitasovaFinalGeoinf09.pdf)
+]{.small}
+
+## Multitemporal DEMs: analysis
+
+Nags Head: core, envelope, time of maximum
+
+![](../images/topoanalysis/MitGeom11_TEC2011_figs1.webp){height="340"}
+
+## Multitemporal DEMs: analysis
+
+Discrete changes and a continuous rate of change
+
+::: incremental
+- Building lost or new: \$z\_{env}(i_c,j_c) - z\_{core}(i_c,j_c) \> h_b\$
+
+  ::: incremental
+  - Lost structure: \$t\_{max} (i_l,j_l) \< t\_{min} (i_l,j_l)\$
+  - New structure: \$t\_{max} (i_l,j_l) \> t\_{min} (i_l,j_l)\$
+  :::
+- Per-cell linear regression slope measures rate of continuous change
+  <!--
+   <p>
+   <ul>
+     <li class="fragment">$ r_s(i_e,j_e) < \varepsilon_e  \cap r_c(i_e,j_e) > r_{cmin}$
+     <li class="fragment">$ r_s(i_d,j_d) > \varepsilon_d  \cap r_c(i_d,j_d) > r_{cmin}$
+     <li class="fragment">where
+   </ul>
+  -->
+:::
+
+## Multitemporal DEMs: analysis
+
+Nags Head: buildings, shoreline band,\
+rate of elevation change (regression slope)
+
+![](../images/topoanalysis/NH_homes_picBot.webp){.fragment height="350"}
+![](../images/topoanalysis/NH_shoreband9608.webp){.fragment height="350"}
+![](../images/topoanalysis/NH9908f_coreenvslope.webp){.fragment height="350"}
+
+## Multitemporal DEMs: visualization
+
+Jockey's Ridge 1974 - 2018
+
+![](../images/data_visualize/jr_74_17_anim3dlgfix.webp){.fragment height="350"}
+![](../images/data_visualize/JR_STC_16m_anim.webp){.fragment height="350"}
+
+[Evolution of a 16m contour extracted as isosurface from space-time cube]{.small}
+
+## Summary
+
+- summary parameters: volumes as sum of \$\\Delta z\$, surface areas can be much larger that horizontal area
+- first and second order point parameters: slope, aspect and curvatures
+  can be estimated using polynomial or spline approximation
+- noisy data, level of detail influence the spatial pattern of topographic parameters
+- topographic parameters can be combined to map basic landform shapes
+- per-cell operations can be used to extract metrics of topographic change
+
+<!--
+Find more examples in the 2014 lecture, MEA592-004/GIS595-002:
+Multidimensional Geospatial Modeling material and GIS595 UAS course
+-->

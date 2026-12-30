@@ -13,6 +13,9 @@ project:
     - "course/resources/*.odt"
     - "course/resources/*.tex"
     - "course/images/*.webm"
+    - "course/topics/**/images/**/*.mp4"
+    - "course/topics/**/images/**/*.mpg"
+    - "course/topics/**/images/**/*.pdf"
   post-render:
     - tools/legacy_paths.py
 
@@ -50,6 +53,12 @@ website:
               href: course/topics/topic_1_data_intro/part_a_geospatial_data_intro.qmd
             - section: Slides
               contents:
+                - text: "Lecture 0"
+                  href: course/topics/topic_1_data_intro/lectures/lecture_0.qmd
+                - text: "Lecture 1A"
+                  href: course/topics/topic_1_data_intro/lectures/lecture_1a.qmd
+                - text: "Lecture 1B"
+                  href: course/topics/topic_1_data_intro/lectures/lecture_1b.qmd
             - section: Assignments
               contents:
                 - text: "Assignment: Explore the provided North Carolina data set"
@@ -77,6 +86,10 @@ website:
               href: course/topics/topic_2_data_models_visualization/part_a_data_models_visualization.qmd
             - section: Slides
               contents:
+                - text: "Lecture 2A"
+                  href: course/topics/topic_2_data_models_visualization/lectures/lecture_2a.qmd
+                - text: "Lecture 2B"
+                  href: course/topics/topic_2_data_models_visualization/lectures/lecture_2b.qmd
             - section: Assignments
               contents:
                 - text: "Homework 2"
@@ -108,6 +121,10 @@ website:
               href: course/topics/topic_3_geospatial_analysis/part_b_buffers_cost.qmd
             - section: Slides
               contents:
+                - text: "Lecture 3A"
+                  href: course/topics/topic_3_geospatial_analysis/lectures/lecture_3a.qmd
+                - text: "Lecture 3B"
+                  href: course/topics/topic_3_geospatial_analysis/lectures/lecture_3b.qmd
             - section: Assignments
               contents:
                 - text: "Homework 3. A and B"
@@ -139,6 +156,10 @@ website:
               href: course/topics/topic_4_spatial_interpolation/part_b_interpolation_splines.qmd
             - section: Slides
               contents:
+                - text: "Lecture 4A"
+                  href: course/topics/topic_4_spatial_interpolation/lectures/lecture_4a.qmd
+                - text: "Lecture 4B"
+                  href: course/topics/topic_4_spatial_interpolation/lectures/lecture_4b.qmd
             - section: Assignments
               contents:
                 - text: "Homework 4. A and B"
@@ -170,6 +191,12 @@ website:
               href: course/topics/topic_5_geomorphometry/part_b_terrain_analysis.qmd
             - section: Slides
               contents:
+                - text: "Lecture 5A"
+                  href: course/topics/topic_5_geomorphometry/lectures/lecture_5a.qmd
+                - text: "Lecture 5B"
+                  href: course/topics/topic_5_geomorphometry/lectures/lecture_5b.qmd
+                - text: "Lecture 5C"
+                  href: course/topics/topic_5_geomorphometry/lectures/lecture_5c.qmd
             - section: Assignments
               contents:
                 - text: "Homework 5. A and B"
@@ -186,7 +213,7 @@ website:
                   contents:
                     - text: "Geomorphometry I: Terrain Modeling"
                       href: course/topics/topic_5_geomorphometry/assignments/arcpro_terrain_modeling.qmd
-                    - text: "Compute basic topographic parameters from 10m NED"
+                    - text: "Geomorphometry II: Spatial and Temporal Terrain Analysis"
                       href: course/topics/topic_5_geomorphometry/assignments/arcpro_terrain_analysis.qmd
                 - section: ArcGIS
                   contents:
@@ -201,6 +228,8 @@ website:
               href: course/topics/topic_6_viewshed_solar/part_a_viewshed_solar.qmd
             - section: Slides
               contents:
+                - text: "Lecture 6A"
+                  href: course/topics/topic_6_viewshed_solar/lectures/lecture_6a.qmd
             - section: Assignments
               contents:
                 - text: "Homework 6"
@@ -226,6 +255,10 @@ website:
               href: course/topics/topic_7_flow_modeling/part_b_hydrologic_erosion_modeling.qmd
             - section: Slides
               contents:
+                - text: "Lecture 7A"
+                  href: course/topics/topic_7_flow_modeling/lectures/lecture_7a.qmd
+                - text: "Lecture 7B"
+                  href: course/topics/topic_7_flow_modeling/lectures/lecture_7b.qmd
             - section: Assignments
               contents:
                 - text: "Homework 7 A and B:"

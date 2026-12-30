@@ -1,0 +1,336 @@
+---
+title: "Viewshed analysis and solar radiation"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_viewshed_solar.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/viewshed_solar.html
+---
+
+## Learning objectives
+
+- understand line of sight
+- define viewshed, cumulative viewshed and viewscape
+- explain components of solar radiation in complex terrain
+- understand cast shadow and solar inclination angle
+- explain cumulative solar radiation, solar energy potential
+
+## Line of sight
+
+- Line of sight (LoS) analysis is used to identify points on the terrain surface
+  along a given line that are visible from an observer point on this line
+- LoS analysis or ray-tracing is used for:
+
+  ::: incremental
+  - 3D visualization
+  - visibility and viewshed analysis
+  - emitor-receptor systems design
+    taking into account decay of signal with distance, for example, to optimize locations of cell towers
+  :::
+
+## Computing Line of sight
+
+- Given a viewing point \$A\$ and a target point \$B\$, \$B\$ is visible from \$A\$ if:
+  <!--we define $$ tan \alpha = (z_B-z_A )/ d_{BA} $$
+   <li class="fragment">for <b>any point C</b> between AB, $\alpha_c$ is smaller than  $\alpha$
+  -->
+
+::: incremental
+- all lines \$AC_i\$ are below the line \$AB\$
+- where the set of points \$C_i\$ represents projection of the line \$AB\$ on the surface
+:::
+
+::: fragment
+![](../images/viewshed_solar/lineofsight_visible.webp){height="340"}
+:::
+
+## Computing Line of sight
+
+::: incremental
+- Given a viewing point \$A\$ and a target point \$B\$, \$B\$ is not visible from \$A\$ if:
+  <!--$$ \tan \alpha = (z_B-z_A )/ d_{BA} $$
+   <li class="fragment">for <b>any point C</b> between AB, $\alpha_c$ is greater than  $\alpha$
+  -->
+- any line \$AC_i\$ is above the line \$AB\$
+- where the set of points \$C_i\$ represents projection of \$AB\$ on the surface
+:::
+
+::: fragment
+![](../images/viewshed_solar/lineofsight_nonvisible.webp){height="340"}
+:::
+
+## Viewshed
+
+::: incremental
+- region defined by a set of grid cells (or triangles) visible from a given viewing point
+- computed by applying LOS analysis from the viewing point to each cell within a given distance
+- can be implemented for TIN or raster DEMs
+- binary visibility map (yes/no)
+- angle above/below horizontal plane
+- relative elevation above/under horizontal plane
+- shows what is visible from the given point or
+- from where one can see the given point
+:::
+
+## Viewshed example 1
+
+- Visibility analysis from buildings, 30m resolution DTM
+- Relative height above the surface: 4 and 32 story building
+
+![](../images/viewshed_solar/nc_RHlos.webp){height="320"}
+![](../images/viewshed_solar/nc_towerlos3D.webp){height="320"}
+
+[Compute and compare land cover composition for each viewshed in the assignment]{.small}
+
+## Viewshed example 2
+
+- Visibility analysis from balcony of the Hunt library
+- 10m resolution DTM and 1m resolution DSM
+
+![](../images/viewshed_solar/view_Hunt_ned10m.webp){height="360"}
+![](../images/viewshed_solar/view_Hunt_dem_1m.webp){height="360"}
+
+## Viewshed example 2
+
+- Visibility analysis from buildings, 1m resolution DSM
+- Observer point at a balcony of the Hunt library and on upper floor of Jordan hall
+
+![](../images/viewshed_solar/view_Hunt_dem_1m.webp){height="360"}
+![](../images/viewshed_solar/view_JH2_dem15_1m.webp){height="360"}
+
+## Viewshed example 3
+
+- Visibility analysis for finding a location for a webcam to support real-time monitoring of a watershed
+- Above-ground height 1.75 and 6m, 1m resolution DTM
+
+![](../images/viewshed_solar/viewshed_lw_webcam.webp){height="340"}
+
+[[Starek, M.J., et al., 2020, Viewshed simulation and optimization for digital terrain modelling with terrestrial laser scanning, International Journal of Re-mote Sensing, 41:16, 6409-6426](https://doi.org/10.1080/01431161.2020.1752952)]{.small}
+
+## Viewshed example 4
+
+- High resolution viewshed analysis input
+  <!--<a href="https://drive.google.com/open?id=0B8j08KoSleFQOFdWZ0pNaXJUdUE">Payam Tabrizian</a>-->
+
+![](../images/viewshed_solar/DSM_lidar_treestems1.webp){height="320"}
+![](../images/viewshed_solar/DSM_lidar_treestems2.webp){height="320"}
+
+[Replacing "tree mounds" in DSM with tree trunks.
+[Tabrizian et al. 2020, High Resolution Viewscape Modeling Evaluated Through Immersive Virtual Environments. ISPRS Int. J. Geo-Inf. 9, 445.](https://doi.org/10.3390/ijgi9070445)
+]{.small}
+
+## Viewshed example 4
+
+- High resolution viewshed analysis with improved representation of trees: Dix park application
+  <!--<a href="https://drive.google.com/open?id=0B8j08KoSleFQOFdWZ0pNaXJUdUE">Payam Tabrizian</a>-->
+
+![](../images/viewshed_solar/DSM_lidar_treestems_view.webp){height="380"}
+
+[[Tabrizian et al. 2020, High Resolution Viewscape Modeling Evaluated Through Immersive Virtual Environments. ISPRS Int. J. Geo-Inf. 9, 445.](https://doi.org/10.3390/ijgi9070445)
+]{.small}
+
+## Cumulative Viewshed
+
+Set of grid cells visible from a set of points:
+
+::: incremental
+- find a path that has minimum or maximum visibility
+- optimize distribution of signal sources to achieve the maximum coverage
+- limit development to areas that are not visible - e.g. from the Blue Ridge Parkway
+  minimize visibility of wind turbines
+:::
+
+[[Starek, M.J., et al., 2020, Viewshed simulation and optimization for digital terrain modelling with terrestrial laser scanning, International Journal of Re-mote Sensing, 41:16, 6409-6426](https://doi.org/10.1080/01431161.2020.1752952)]{.small}
+
+## Solar radiation
+
+::: incremental
+- controls surface energy and water balance
+- affects atmospheric, biophysical and hydrologic processes
+- provides a source of renewable energy
+:::
+
+## Surface net radiation
+
+Spatially and temporally variable and depends on
+
+::: incremental
+- orientation of Earth relative to Sun (or position of Sun relative to a given point on Earth)
+- topography: slope, aspect and shadowing
+- clouds and other atmospheric properties
+- surrounding surface properties (land cover)
+:::
+
+## Solar radiation components
+
+![](../images/viewshed_solar/solar_rad_comp.webp){height="450"}
+
+## Sun position
+
+Given a date, time, and a location, for example:
+[
+]{.small}
+
+<ul>
+
+[
+]{.small}
+
+<li>
+
+2001.12.22, day number 356, time: 14:25:00
+
+</li>
+<li>
+
+long: -78.678856, lat: 35.736160, timezone: -5.000
+
+</li>
+
+
+</ul>
+
+[
+]{.small}
+
+sun position is given by
+
+::: incremental
+- solar azimuth (measured in horizontal plane ): 212.7934...
+- solar altitude (sun angle above horizon): 23.1924
+:::
+
+::: fragment
+![](../images/viewshed_solar/sun_position2.webp){height="320"}
+:::
+
+## Sun position parameters
+
+- 2001-12-22, day number 356, time: 14:25:00, long: -78.678856, lat: 35.736160, timezone: -5.000
+
+::: incremental
+- solar azimuth: 212.7934...
+- solar altitude or inclination: 23.1924
+- sun declination - angle between solar beam and earth equator: -23.4405
+  (winter solstice, sun above the Tropic of Capricorn)
+- sunrise time (without refraction cor.): 07:26:30
+- sunset time (without refraction cor.): 17:00:28
+- atm. refraction correction: inclination \> 0 before sunrise
+:::
+
+## Solar incidence angle
+
+Angle between the terrain normal and solar beam
+
+::: incremental
+- solar beam: defined by solar inclination and azimuth
+- terrain normal: 3D vector orthogonal to the plane tangent to terrain surface,
+- terrain normal: function of slope and aspect,
+  horizontal projection of terrain normal is gradient \$\\nabla z = (f_x,f_y)\$
+:::
+
+::: fragment
+![](../images/viewshed_solar/solarincidangle.webp){height="300"}
+:::
+
+::: fragment
+[Modified from Batson et al., 1975, see also 8.1.8 in Hengl et al., 2008, Geomorphometry
+or A.62 in Neteler et al., 2008 Appendix
+]{.small}
+:::
+
+## Solar incidence angle map
+
+Solar incidence angle for winter solstice around 2pm, lat=35.736160, including a building with cast shadow
+
+![](../images/viewshed_solar/solarincangleshadow.webp){height="420"}
+
+## Solar incidence angle dynamics
+
+Solar incidence angle dynamics during summer and winter solstice for a small valley at 45 deg lat.
+
+![](../images/viewshed_solar/rsuns.webp){height="320"}
+
+## Solar incidence angle dynamics
+
+Solar incidence angle dynamics during summer and winter solstice for a small valley at 45 deg lat.
+
+![](../images/viewshed_solar/rsuns.webp){height="320"}
+![](../images/viewshed_solar/rsunw.webp){height="320"}
+
+## Solar irradiance
+
+Solar beam (direct) irradiance for inclined plane in \$W/m\^2\$ is function of:
+
+::: incremental
+- solar incidence angle
+- solar constant \$\[W/m\^2\]\$
+- atmospheric factors (clear sky):
+
+  ::: incremental
+  - Linke turbidity factor (atm. turbidity due to aerosols - reduces direct radiation)
+    <!--  <li class="fragment">relative optical air mass -->
+  - Rayleigh optical thickness (thickness of clear atm., function of surface pressure)
+  :::
+- cloud cover
+- irradiation: cumulative solar irradiance: daily \$Wh/(m\^2.day)\$, monthly, seasonal, annual
+:::
+
+## Components of solar irradiation
+
+Cumulative beam solar irradiance \$\[Wh/(m\^2 day\]\$, diffuse and reflected irradiance
+for day 356 (winter solstice) computed with 0.5hr time step
+
+::: fragment
+![](../images/viewshed_solar/solarbeam356.webp){height="300"}
+![](../images/viewshed_solar/solardiff356.webp){height="220"}
+![](../images/viewshed_solar/solarrefl356.webp){height="220"}
+:::
+
+## Winter and summer solar irradiation
+
+Spatial pattern of cumulative direct beam solar irradiance \$\[Wh/(m\^2 day)\]\$ for different days 356 and 180
+
+::: fragment
+![](../images/viewshed_solar/solarbeam356.webp){height="360"}
+![](../images/viewshed_solar/solarbeam180.webp){height="360"}
+:::
+
+## Solar radiation duration
+
+Spatial pattern of solar radiation duration \$\[hr\]\$ for different days 356 and 180
+
+::: fragment
+![](../images/viewshed_solar/solartime356.webp){height="380"}
+![](../images/viewshed_solar/solartime180.webp){height="380"}
+:::
+
+::: fragment
+sunrise 4.8hr, sunset 19.20hr, sunrise 7.2hr, sunset 16.30hr
+:::
+
+## Solar irradiance dynamics
+
+Centennial Campus during winter solstice
+
+![](../images/viewshed_solar/winter_solstice_centennial.webp){height="400"}
+
+## Solar irradiance dynamics
+
+Centennial Campus during summer solstice
+
+![](../images/viewshed_solar/summer_solstice_centennial.webp){height="400"}
+
+## Summary
+
+- geometry of line of sight and viewsheds
+- viewshed applications
+- sun position and solar radiation principles
+- dynamics and spatial variability of solar irradiance
+- solar irradiation examples
+
+See also [Supplemental material links](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/topics/viewsheds_solar.html)

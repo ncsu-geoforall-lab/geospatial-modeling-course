@@ -1,0 +1,502 @@
+---
+title: "Flow routing and watershed analysis"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_flow_routing.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/flow.html
+---
+
+## Learning objectives
+
+- define cumulative terrain parameters based on flow routing
+- understand methods for computing flow direction and flow accumulation
+- identify methods for flow routing through depressions and flat areas
+- perform stream extraction from a DEM
+- perform watershed delineation
+- identify methods to map inundation flooding
+
+## Cumulative flow parameters
+
+Flow routing over a DEM is used to derive the following parameters and features:
+
+::: incremental
+- flow path length
+- flow accumulation
+- stream networks
+- contributing areas
+- watershed boundaries
+:::
+
+## Computing flow direction
+
+::: fragment
+What is flow direction:
+:::
+
+::: incremental
+- direction of surface gradient vector \$\\nabla z = (f_x, f_y)\$
+- steepest slope direction
+- aspect (orientation of hillslope)
+:::
+
+::: fragment
+Methods to derive flow direction from a DEM:
+:::
+
+::: incremental
+- discrete: D8, D16
+- continuous: D-infinity
+:::
+
+## Discrete flow direction
+
+D8 algorithm
+
+::: incremental
+- aspect discretized to 8 directions: 0, 45, 90, ... degrees
+- estimated from elevation differences between the given grid cell and its 8 neighboring cells
+- flow direction is in the direction of maximum elevation difference \$\\Delta z\_{max}\$ in 3x3 window
+:::
+
+<!--<p> <img height="380" src="img/flow_erosion/D8.jpg">-->
+
+## Continuous flow direction
+
+D-infinity algorithm: gradient direction is derived from a continuous function (polynomial or spline)
+$$\alpha^\circ = {\arccos} \left( -f_y / \sqrt{f_x^2+f_y^2} \right) = \arctan (f_y / f_x)  $$
+
+![](../images/flow_erosion/aspectarrows.webp){height="330"}
+
+[recall that \$f_x = {\\partial z \\over \\partial x}\$ and \$f_y = {\\partial z \\over \\partial y}\$ ]{.small}
+
+## Flow routing
+
+Tracing flow in the gradient direction to compute
+
+::: incremental
+- flowline: path of a single drop following gradient vector
+- flow path length: flowline length measured over surface or in horizontal plane
+- flow accumulation: density of flowlines generated from each grid cell
+:::
+
+## Flow lines
+
+::: incremental
+- Lines along the steepest slope
+- Perpendicular to contours
+- Dinf: linear interpolation of aspect along the grid cell edges leads to smooth flowlines
+:::
+
+::: fragment
+![](../images/flow_erosion/rflowfigure.webp){height="300"}
+![](../images/flow_erosion/flowlines_and_contours.webp){height="300"}
+:::
+
+::: fragment
+[Note: D8 flowlines are traced along grid lines and diagonals]{.small}
+:::
+
+## Flow path length
+
+- length of a hillslope upslope from a given cell
+- distance of given cell from the outlet
+
+![](../images/flow_erosion/flowlgdown.webp){height="350"}
+  
+![](../images/flow_erosion/flowlgup.webp){height="350"}
+
+[upslope flow tracing: hillslope length      downslope flow tracing: distance from an outlet]{.small}
+
+## The longest path to outlet
+
+- length of the flow line from the grid cell that is the farthest from the outlet
+- when water from this cell reaches outlet, all cells within a watershed have drained to outlet
+- the longest path to outlet is used to compute time to concentration (time to steady state flow)
+
+## Flow accumulation at a grid cell
+
+::: incremental
+- assuming a single flow line (drop) generated from each cell,
+  it is the number of flowlines (drops) passing through the given grid cell
+- number of grid cells draining into the given grid cell
+- upslope contributing area for the given grid cell (horizontal area, in cell units)
+:::
+
+::: fragment
+![](../images/flow_erosion/flowlines_flowaccum.webp){height="280"}
+:::
+
+## Flow accumulation across landscape
+
+Evolution of steady state flow as water moves through the landscape
+with steady rainfall and uniform flow velocity
+
+![](../images/flow_erosion/water.webp){height="430"}\
+[flow line density captured after each 10 flow routing steps]{.small}
+
+## Flow accumulation at steady state
+
+Measure of steady state flow depth when all flowlines reached the outlet or the edge of the map
+
+![](../images/flow_erosion/Flow3d_irwineldsdac5.webp){height="380"}\
+[Flow accumulation represented as exaggerated 3D surface added to the elevation model highlights
+the steady state flow accumulation ]{.small}
+
+## Flow routing methods
+
+::: incremental
+- **Single Flow Direction (SFD)** moves entire unit of flow into a single downslope cell
+  [(does not capture flow dispersal on hillslopes with convex tangential curvature)]{.small}
+- **Multiple flow direction (MFD)** partitions flow into two or more downslope directions
+- both can be implemented with D8 or Dinf flow direction
+:::
+
+<!--
+<img class="right" src="img/flow_erosion/mdf_photo.jpg">
+<p> <img height="260" src="img/flow_erosion/flowdispersal.jpg">
+<p><small>D-inf SFD flow accumulation over convex hillsope (shoulder), note discrete stripes in flow direction </small>
+-->
+
+## Flow routing methods
+
+Flow accumulation as a result of SFD routing
+
+::: fragment
+using D8 and D-inf flow direction
+:::
+
+::: fragment
+![](../images/flow_erosion/flowD8dem.webp){height="380"}
+![](../images/flow_erosion/flowdinfdem.webp){.fragment height="380"}
+:::
+
+## Flow routing methods
+
+Flow accumulation as a result of SFD and MFD routing with D8 flow direction
+
+![](../images/flow_erosion/accum5K_gr65_sep09b.webp){.fragment height="380"}
+![](../images/flow_erosion/accum5K_gr65_mfd.webp){.fragment height="375"}
+
+## Weighted flow routing
+
+Each cell is assigned weight proportional to the amount of runoff it produces
+(rainfall excess available for runoff after infiltration and vegetation intercept)
+
+![](../images/flow_erosion/landclass_30m.webp){height="340"}
+![](../images/flow_erosion/accum_runoffdiff_30m3d.webp){height="340"}
+
+[Land use map with developed areas (orange) and associated runoff weights - in blue areas
+all water gets routed, in grey areas only a fraction]{.small}
+
+## Weighted flow routing
+
+Spatially variable runoff reflects the impact of developed areas on flow accumulation
+
+![](../images/flow_erosion/accum_runoffuni_30m3d.webp){height="340"}
+![](../images/flow_erosion/accum_runoffvar_30m3d.webp){height="340"}
+
+## Stream extraction
+
+::: incremental
+- Automated stream mapping: extracting connected stream network from flow accumulation map
+- Stream raster map is derived using map algebra based on flow accumulation threshold
+- Result is converted to vector representation of a connected stream network
+- Stream origin is dynamic, often driven by groundwater:
+  additional information is needed for accurate identification
+:::
+
+## Stream extraction
+
+Flow accumulation from 30m NED using SFD D8 method, threshold accumulation: 100 cells,
+and a vectorized extracted stream network
+
+![](../images/flow_erosion/stream_extract.webp){height="380"}
+
+## Flow routing in flat areas
+
+- to create connected stream network flow needs to be routed through flats and depressions
+
+::: incremental
+- integer DEMs, lakes or filled depressions create flat areas
+- flat areas: zero slope and undefined aspect
+- solutions:
+
+  ::: incremental
+  - iterative assignment of direction from the first draining cell
+  - imposed gradient (small change in elevation)
+  :::
+:::
+
+## Flow routing through depressions
+
+Depressions "trap" flow
+
+Sources of depressions in DEMs:
+
+::: incremental
+- real topographic features
+- noise, measurements errors
+- processing artifacts
+:::
+
+<!--<p><img class="fragment" height="240" src="img/flow_erosion/depression.png">-->
+
+## Handling depressions
+
+Filling
+
+![](../images/flow_erosion/depressions1.webp){height="360"}
+
+## Handling depressions
+
+Filling, carving
+
+![](../images/flow_erosion/depressions2.webp){height="360"}
+
+## Handling depressions
+
+Filling, carving, hybrid
+
+![](../images/flow_erosion/depressions3.webp){height="360"}
+
+## Handling depressions
+
+Filling, carving, hybrid, least cost path
+
+![](../images/flow_erosion/depressions4.webp){height="360"}
+
+## Depressions filling: lidar DEM
+
+Depressions in lidar-based DEM and MFD flow accumulation using DEM with filled depressions
+
+![](../images/flow_erosion/depressions_lidardem.webp){height="400"}
+
+[Many depressions are artificial lakes where bridges or roads create dams]{.small}
+
+## Depressions filling: radar DSM
+
+Radar (SRTM, IFSARE) DSM include vegetation surface leading to complex, nested depressions
+
+![](../images/flow_erosion/depressions_ifsare.webp){height="380"}
+![](../images/flow_erosion/filled_dem.webp){height="380"}\
+[Filling alters elevation in large areas]{.small}
+
+<!--
+<section>
+   <h3>Depressions: algorithm comparison </h3>
+<p>
+<ul>
+ <li>Filling with single stream (black) and multiple parallel streams (grey) across filled depression
+<li>Least cost path stream (red) and on-ground stream location from GPS (blue points)
+</ul>
+<p><img height="350" src="img/flow_erosion/lcp_fill1_fill2_compare.jpg">
+</section>
+-->
+
+## Depressions: carving
+
+Carving streams from digitized stream data may introduce artifacts, if the digitized streams
+do not match the DEM
+
+![](../images/flow_erosion/carved_dem.webp){height="400"}
+
+## Hydrologically enforced DEM
+
+Modified DEM with connected stream network where each grid cell drains into the outlet
+
+::: incremental
+- hydrologically enforced DEM does not have depressions or flat areas
+- it should not be referred to as hydrologically correct, because all wetlands are removed
+- least cost path methods do not require depression filling
+:::
+
+::: fragment
+Depending on application carefully evaluate whether depression filling is appropriate
+:::
+
+## Stream mapping accuracy
+
+Measured as horizontal accuracy of stream centerline
+
+::: incremental
+- topographic maps (blue lines): often the lowest accuracy, low order streams are missing
+- National Hydrographic Data - updated, structured representation of stream and river networks
+- extracted from lidar-based DEMs - better, but accuracy low in coastal plane, improved new lidar mapping
+- digitized from high resolution orthophotos and on ground surveys - most accurate except forested areas
+- structures require additional information (bridges are represented as dams in DEMs)
+:::
+
+## Stream mapping accuracy
+
+USGS NHD stream, stream extracted from 1ft resolution DEM, on ground GPS points
+
+![](../images/flow_erosion/Streams_NHD_GRASSlidar.webp){height="400"}
+![](../images/flow_erosion/stream_extraction_lidarc.webp){height="400"}
+
+## Watersheds
+
+::: incremental
+- watershed - important land management unit
+- water and mass from a watershed drains to a single point: outlet
+- other terms for watershed: (drainage) basin, catchment, contributing area
+- watersheds can be organized into hierarchies based on the size of contributing area
+:::
+
+::: fragment
+see more at
+[USGS Hydrologic units:](https://water.usgs.gov/GIS/huc.html) hierarchy of drainage areas for national river network,
+the newest delineation is **The Watershed Boundary Dataset (WBD)**
+:::
+
+## Watershed analysis
+
+::: incremental
+- find watershed boundaries for a given outlet, for example, a stream gauge
+- find contributing area for a given stream segment
+- partition a region into watersheds with the given approximate size
+:::
+
+## Watershed analysis
+
+Watershed boundaries for a given outlet using SFD-D8
+
+![](../images/flow_erosion/watershed_from_outlet.webp){height="400"}
+
+[Outlet must be located exactly on a stream grid cell - local flowaccumulation maximum]{.small}
+
+## Watershed analysis
+
+Partition of a region into watersheds
+
+![](../images/flow_erosion/watersheds.webp){height="400"}
+
+Southern Wake county
+
+## Watersheds
+
+Watershed and its subwatershes
+
+![](../images/flow_erosion/subwatersheds.webp){height="400"}
+
+Chagres river watershed in Panama
+
+## Wetness index
+
+measure of topographic potential for zones of saturation
+
+$$w = \ln (A / \tan \gamma)$$
+
+::: incremental
+- \$A\$ is upslope contributing area per unit contour width,
+- \$\\gamma\$ is slope
+- \$w\$ increases with larger \$A\$ (more water) and lower slope (slower water flow).
+:::
+
+::: fragment
+[Estimating wetness index in GIS:
+]{.small}
+:::
+
+<ul>
+
+[
+]{.small}
+
+<li class="fragment">
+
+\$A\$ - flow accumulation MFD, optionally weighted to account for soil and cover variability
+
+</li>
+<li class="fragment">
+
+\$\\gamma\$ - steepest slope (3x3 neighborhood polynomial or spline)
+
+</li>
+<li class="fragment">
+
+Compute the expression using map algebra or a dedicated module/tool
+
+</li>
+
+
+</ul>
+
+[
+]{.small}
+
+## Wetness index
+
+![](../images/flow_erosion/wettnessindex.webp){height="420"}
+
+## Mapping inundation flooding
+
+- elevation threshold - bathtub model
+- spread of water from source - friction gradient rather than elevation gradient
+- hydrologically connected surface water level
+- HAND: height above the nearest drainage technique
+
+## Flooding - bathtub model
+
+![](../images/flow_erosion/lakef1994.webp){height="450"}
+
+## Flooding - lake model
+
+- Creates hydrologically connected area (lake) from a given point at a given elevation
+- Valid for small flat areas with point source, approximates steady state, uniform flooding
+
+![](../images/flow_erosion/floodedarea.webp){height="280"}
+![](../images/flow_erosion/lakeflood_swwake_streets.webp){height="280"}
+
+[water level at 90m asl]{.small}
+
+## Flooding - lake model
+
+- Simplified storm surge - series of lake models
+- Neglects time and water mass: worst case scenario
+
+![](../images/flow_erosion/hatteras_surge_rlake.webp){height="430"}
+
+## Flooding - inundation model
+
+- over larger areas river channel has variable elevation: Height Above Nearest Drainage (HAND) methodology
+- using flow direction, computes raster where each cell is \$\\Delta z\$ between the given cell
+  and the the cell on the stream into which the cell drains.
+- water level is then spread from the stream
+
+![](img/flow_erosion/heightabovestream.jpg){height="320"}
+![](../images/flow_erosion/inundation_5m.webp){height="320"}
+
+## Flooding - inundation dynamic
+
+[Implemented in mapbox](https://github.com/ncsu-geoforall-lab/grass-mapbox-tutorial) by Corey White
+
+<!--
+<section>
+   <h3>Flooding and hydrologic modeling</h3>
+<p><a href="https://ncsu-geoforall-lab.github.io/geospatial-simulations-course/lectures/water_geometry_sim.html#/15">Flooding and inundation</a>
+<p><a href="https://ncsu-geoforall-lab.github.io/dynamic-surfaces-talk/kosice2019.html#/27">Simulation of water flow (1)</a>
+<p><a href="https://ncsu-geoforall-lab.github.io/geospatial-simulations-course/lectures/flow_process_sim.html#/21">Simulation of water flow (2)</a>
+</section>
+-->
+
+## Summary
+
+::: incremental
+- we have defined cumulative terrain parameters based on flow routing: flow length, flow accumulation
+- we have learned about methods for computing flow direction (D8, Dinf) and flow routing SFD, MFD
+- we discussed flow through flat areas and depressions
+- we have applied flow routing to extract streams and watersheds and to compute wetness index
+- we have learned about methods to map inundation flooding
+:::
+
+<!--
+<section>
+ <h3>Reading, resources</h3>
+links
+</section>
+-->

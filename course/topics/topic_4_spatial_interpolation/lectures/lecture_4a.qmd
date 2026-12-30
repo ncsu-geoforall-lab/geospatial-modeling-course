@@ -1,0 +1,582 @@
+---
+title: "Spatial Interpolation: Methods"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_interpolation_methods.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/spatial_interp_methods.html
+---
+
+## Learning objectives
+
+- define spatial interpolation and its applications
+- classify methods and their properties
+- explain Voronoi polygons and linear interpolation on triangular irregular network
+- explain and apply inverse distance weighted method
+- define geostatistical approach
+- define radial basis functions and splines
+
+## Spatial interpolation
+
+Estimate values at unsampled points using values measured at given points to:
+
+::: incremental
+- convert 2D, 3D scattered points, profiles, isolines to raster: gridding
+- resample 2D, 3D raster data to higher resolution
+- compute denser or smoother mesh representation
+:::
+
+## Scattered points to grid
+
+Most common application
+
+![](../images/spatial_interpolation/scattered_pts.webp){height="340"}
+![](../images/spatial_interpolation/pointstogrid.webp){height="340"}
+
+## Bi-variate interpolation
+
+From given \$(x,y,z)\$ scattered points to 2D grid: surface
+
+![](../images/lidarmrpts3dcolored.webp){height="240"}
+![](../images/nvizcutplanelwDEMDSMS.webp){height="240"}
+
+## Tri-variate interpolation
+
+From given \$(x,y,z,w)\$ scattered points to 3D grid: volume
+
+![](../images/spatial_interpolation/soilpts.webp){height="360"}
+![](../images/spatial_interpolation/clayfenc.webp){height="370"}
+
+[Soil properties: clay content]{.small}
+
+## Quad-variate interpolation
+
+From given \$(x,y,z,t,w)\$ scattered points in space and time to 4D grid: time series of volumes
+
+![](../images/data_visualize/wellnew.webp){height="350"}
+
+[Sampling points of groundwater pollution in space and time (10 years)]{.small}
+
+## Quad-variate interpolation
+
+Groundwater pollution over 10 years: 3D space + time
+
+::: fragment
+![](../images/data_visualize/well456.webp){height="400"}
+:::
+
+## Spatial interpolation: foundations
+
+Problem definition
+
+::: incremental
+- find a function which passes through (or close to) the given set of discrete points and then
+- use this function to estimate the values at unsampled points – usually a regular grid
+:::
+
+## Scattered points to grid
+
+Find mathematical function \$z = F(x,y)\$ to estimate values \$z\$ at regular grid
+using values \$z_i\$ at \$m\$ given scattered points \$(x_i,y_i), i=m\$
+
+![](../images/spatial_interpolation/scattered_pts.webp){height="350"}
+![](../images/spatial_interpolation/pointstogrid.webp){height="350"}
+
+## Mathematical formulation
+
+Bi-variate interpolation and approximation can be formulated as follows:
+
+Given \$m\$-points \$(x_i, y_i, z_i), i=1,m\$\
+find such \$F(x,y)\$ that for each \$i=1,m\$
+
+::: fragment
+$$z_i=F(x_i,y_i)$$
+:::
+
+::: fragment
+and compute \$z_k=F(x_k,y_k)\$ where \$(x_k,y_k)\$ are grid points
+:::
+
+::: fragment
+**Why is this a difficult problem?**
+:::
+
+<!-- introduce approximation later
+<section>
+   <h3>Mathematical formulation</h3>
+Bi-variate interpolation and approximation can be formulated as follows:
+<p>
+Given $m$-points $(x_i, y_i, z_i), i=1,m$
+<br>find such $F(x,y)$ that for each $i=1,m$
+<p class="fragment">
+           $$z_i=F(x_i,y_i)$$
+           $$z_i=F(x_i,y_i) + e(x_i,y_i)$$
+<p  class="fragment">
+and compute $z_k=F(x_k,y_k)$ where $(x_k,y_k)$ are grid points
+<p class="fragment">
+<b>Why is this a difficult problem?</b>
+</section>
+-->
+
+## Interpolation problem solution
+
+Problem does not have a unique solution:
+
+![](../images/spatial_interpolation/interp1d_nn.webp){height="350"}
+
+## Interpolation problem solution
+
+Problem does not have a unique solution:
+
+![](../images/spatial_interpolation/interp1d_lin.webp){height="350"}
+
+## Interpolation problem solution
+
+Problem does not have a unique solution:
+
+![](../images/spatial_interpolation/interp1d_curve.webp){height="350"}
+
+## Interpolation problem solution
+
+Additional conditions are needed
+
+![](../images/spatial_interpolation/interp1d_all.webp){height="350"}
+
+## Interpolation conditions
+
+::: incremental
+- **Locality** : each point influences the surface only up to certain distance
+  or value at a given point will be similar to values at nearby points
+- **Geostatistical**: surface is one realization of a random function with spatial covariance
+- **Smoothness**: surface should be as smooth as possible while passing through or close to the data points
+:::
+
+<!--<p class="credit">(note: default color ramp for FP maps is often greyscale with uniform interval)</p>-->
+
+## Interpolation general equation
+
+Spatial interpolation function \$F(r)\$ can be expressed as:
+
+$$
+F(r) = T(r) + ∑ λ_j R(r,r_j)  \; \;    j=1,m
+$$
+
+::: incremental
+- \$r = (x,y)\$ is location of an unsampled point
+- \$r_j=(x_j,y_j\$) is location of a measured point
+- \$T(r)\$ is trend (low order polynomial)
+- \$λ_j\$ are coefficients
+- \$R(r,r_j)\$ is a function of distance between the points (radial basis function, model variogram)
+:::
+
+## Local interpolation methods
+
+Only a small subset of \$n\$ neighboring points is used
+
+::: incremental
+- Voronoi polygons
+- Triangular Irregular Network (TIN) - based linear interpolation
+- Inverse distance weighted method
+:::
+
+## Voronoi (Thiessen) polygons
+
+Voronoi polygons define **unique nearest neighborhood** around each point
+
+![](../images/spatial_interpolation/voronoi_zoom.webp){height="330"}
+
+[Voronoi polygons are derived from the measured data - the measured point (red)
+is at the center of a Voronoi polygon
+]{.small}
+
+[ [Voronoi diagram generator](https://alexbeutel.com/webgl/voronoi.html)
+or [Parametric Voronoi generator](https://websvg.github.io/voronoi/)]{.small}
+
+## Voronoi (Thiessen) polygons
+
+Voronoi polygon edges are equidistant to 2 given points,
+define **unique nearest neighborhood** around each point
+
+![](../images/spatial_interpolation/voronoi_zoom_tin1.webp){height="330"}
+
+[Voronoi polygons are derived from the measured data - the measured point (red)
+is at the center of a Voronoi polygon
+]{.small}
+
+[ [Voronoi diagram generator](https://alexbeutel.com/webgl/voronoi.html)
+or [Parametric Voronoi generator](https://websvg.github.io/voronoi/)]{.small}
+
+## Voronoi (Thiessen) polygons
+
+Value at an unsampled point \$z(x,y)\$ is **the same** as the measured value \$z(x_j,y_j)\$
+at the center of the Voronoi polygon \$V_j\$ within which the unsampled point is located:
+
+::: fragment
+$$ T(x,y) = 0 $$
+$$z(x,y) = λ z(x_j,y_j)$$
+:::
+
+::: incremental
+- \$\\lambda = 1\$, if \$(x,y)\$ is within \$V_j\$
+- \$\\lambda = 0\$, if \$(x,y)\$ is outside \$V_j\$
+- \$j = 1,m\$, where \$m\$ is the number of given points
+:::
+
+## Voronoi (Thiessen) polygons
+
+Values at grid points = values at centers of Voronoi polygons -
+nearest neighbor approach
+
+![](../images/spatial_interpolation/voronoi_zoom_grid1.webp){height="400"}
+
+## Voronoi polygons
+
+- 2m resolution DEM computed using Voronoi polygons:
+- includes only measured values
+- the surface is not continuous
+
+\
+![](../images/spatial_interpolation/IntF1a.webp){height="320"}
+
+\
+[Figure from
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+]{.small}
+<!--<a href="http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf">Mitas, L., Mitasova, H., 1999, Spatial Interpolation. In: P.Longley, M.F. Goodchild, D.J. Maguire, D.W.Rhind (Eds.), GIS: Principles, Techniques, Management and Applications, GeoInformation International, Wiley, 481-492.</a></p>
+-->
+
+## Linear TIN-based method
+
+Value \$z(x,y)\$ at an unsampled point is a linear combination of values
+at 3 nearby given points \$z(x_j,y_j)\$ that form vertices of a triangle
+
+::: fragment
+$$ T(r) = 0 $$
+$$z(x,y) = ∑ \lambda_j z(x_j,y_j) \; / \; \lambda_T \quad  j=1,2,3$$
+:::
+
+::: incremental
+- \$\\lambda_j\$ is weight proportional to the area of a triangle
+  defined by the unsampled point and two given points
+- \$\\lambda_T\$ is is weight proportional to the area of a triangle
+  defined by the measured points
+:::
+
+## TIN-based interpolation
+
+Value at a grid point is computed from 3 given points that form vertices of a Delaunay triangle
+
+![](../images/spatial_interpolation/tin_zoom_grid1.webp){height="380"}
+
+## Delaunay triangulation
+
+Delaunay triangulation for a set of points P in a plane fulfills
+the condition that no point in P is inside the circumcircle of any triangle in DT(P).
+
+![](../images/spatial_interpolation/DelaunayTIN1.webp){height="350"}
+
+## Delaunay triangulation
+
+Delaunay triangulation for a set of points P in a plane fulfills
+the condition that no point in P is inside the circumcircle of any triangle in DT(P).
+
+![](../images/spatial_interpolation/DelaunayTIN2.webp){height="350"}
+
+[Learn more about
+[properties and algorithms](https://en.wikipedia.org/wiki/Delaunay_triangulation)
+]{.small}
+
+## Delaunay TIN and Voronoi polygons
+
+Voronoi polygons (light blue) and Delaunay triangles (black) create dual graphs.
+
+![](../images/spatial_interpolation/voronoi_zoom_tin2.webp){height="380"}
+
+[Each face of VP is associated with TIN vertex and each TIN face has VP vertex associated with it]{.small}
+
+## Delaunay TIN surface model
+
+TIN-based DEM generated from points on contours
+
+![](../images/spatial_interpolation/TINgrassnviz2.webp){height="400"}
+
+[Vector data model (irregular triangular mesh) representation of elevation surface]{.small}
+
+## Delaunay TIN surface model
+
+TIN-based DEM generated from a random sub-sample of lidar points
+
+![](../images/spatial_interpolation/TINgrassnvizrand2.webp){height="400"}
+
+[Vector data model (irregular triangular mesh) representation of elevation surface]{.small}
+
+## TIN-based interpolation
+
+- 2m res. DEM computed using linear interpolation on TIN
+- includes measured and interpolated values
+- surface is continuous, but the derivatives are not
+
+\
+![](../images/spatial_interpolation/IntF1a.webp){height="320"}
+![](../images/spatial_interpolation/IntTinF1b.webp){height="320"}
+
+\
+[
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+]{.small}
+
+## Linear isoline-based method
+
+- given points along isolines, unsampled points on grid
+- linear interpolation along steepest slope lines between two neighboring isolines
+
+![](../images/spatial_interpolation/contour_interp.webp){height="360"}
+![](../images/spatial_interpolation/interp_lin_isolines.webp){height="320"}
+
+## Inverse distance weighted method
+
+Inverse Distance Weighted Interpolation (IDW):
+
+::: incremental
+- the simplest and most common method
+- value at an unsampled point is a weighted average of values at nearby measured points
+- weights are usually inverse distance squared
+- nearby measured points are defined as those located within a given distance or the closest n-points
+- many modifications and improvements were developed
+:::
+
+## Inverse distance weighted method
+
+Value at a unsampled grid point is a weighted average of values measured at \$n\$ nearby points:
+$$ T(x,y) = 0 $$
+
+$$z(x,y) = ∑ \lambda_j z(x_j,y_j) \; / ∑ \lambda_j \quad  j=1,..., n$$
+
+::: incremental
+- \$\\lambda_j = 1/d_j\^p\$ is weight proportional to power of inverse distance between
+  the measured point \$(x_j,y_j)\$ and unsampled point \$(x,y)\$,
+- \$p\$ is exponent, usually \$p=2\$
+- function passes through the data points
+- smoothing can be introduced by setting the weights as \$\\lambda_j = 1/ (d_j\^p + \\beta)\$,
+  where \$\\beta\$ is a smoothing parameter
+:::
+
+## Inverse distance weighted method
+
+Value at a unsampled grid point (blue) is a weighted average of values measured at \$n\$ nearby points (black):
+
+![](../images/spatial_interpolation/idw_pointselect.webp){height="400"}
+
+## Interpolation points selection
+
+::: incremental
+- nearest \$n\$-points, distances are variable
+- all points within \$d\$-distance, \$n\$ is variable
+- \$n\$-points from each quadrant
+- increase \$d\$ until at least \$n\$-points are found
+:::
+
+![](../images/spatial_interpolation/idw_pointselect.webp){height="350"}
+![](../images/spatial_interpolation/interp_localpointsearch.webp){height="350"}
+
+## Interpolation points selection
+
+Problems arise when points are clustered, for example all points are from the same contour - bias, waves
+
+::: fragment
+![](../images/spatial_interpolation/interp_localpointsearch_contour.webp){height="380"}
+:::
+
+<!--
+<section>
+   <h3>Local interpolation discontinuities</h3>
+<p>Problems when grid size is much smaller than
+distance between given points: IDW surfaces with power exponent p=0.5 and p=5 (precipitation data)
+<p>
+<img height="220" src="img/spatial_interpolation/idw_precip_p05_3dpts.png">
+<img height="220" src="img/spatial_interpolation/idw_precip_p5_3d_pts.jpg"> </p>
+<p><small>Method works well when density of given points is close to the resulting resolution, otherwise it can lead to surface artifacts</small>
+</section>
+-->
+
+<!--
+<section>
+   <h3>Inverse distance weighted method</h3>
+Impact of power parameter (p=0.5, 2, 5) on the resulting surface: precipitation in NC
+<p>
+<img height="480" src="img/spatial_interpolation/idw_precip_contours2d.png"> </p>
+</section>
+-->
+
+## Inverse distance weighted method
+
+2m resolution DEM computed from points that are \~50m apart:
+leads to local peaks and pits around given points\
+![](../images/spatial_interpolation/IntIDWF1c.webp){height="350"}\
+[Bull's eye effect – circular contours when distance between
+the measured points is much larger than the distance between grid points.
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+]{.small}
+
+## Geostatistical approach to interpolation
+
+::: incremental
+- surface is one realization of a random function with spatial covariance
+- the function is given by model variogram (best fit of the empirical variogram)
+- universal kriging includes trend term
+- implemented as global or local function
+:::
+
+## Geostatistical approach to interpolation
+
+General equation
+
+$$
+F(r) = T(r) + ∑ λ_j R(r,r_j)  \;    j=1,m
+$$
+
+::: incremental
+- \$r = (x,y)\$ is location of a unsampled grid point,
+- \$r_j=(x_j,y_j\$) is location of a measured point
+- \$T(r)\$ is trend (low order polynomial),
+- \$λ_j\$ are coefficients
+- \$R(r,r_j)\$ is a model variogram (function of distance between unsampled and measured point)
+:::
+
+::: fragment
+The coefficients \$λ_j\$ are found by solving a system of \$m\$ linear equations
+:::
+
+## Geostatistical approach
+
+We assume that the points that are close to each other have smaller differences in measured values
+than the points that are farther apart
+
+::: incremental
+- Model variogram \$R(r,r_j)\$ is derived by fitting a suitable function to empirical variogram
+- Model variogram functions: spherical, exponential, Gaussian, …
+:::
+
+![](../images/spatial_interpolation/GeostITC_variogramspher.webp){height="200"}
+
+::: credit
+Geostat_ITCCov3.pdf, D.G. Rossiter)
+:::
+
+## Empirical Variogram
+
+::: incremental
+- Model variogram \$R(r,r_j)\$ is derived by fitting a suitable function to empirical variogram
+
+- empirical variogram is derived from data as
+
+  $$
+\gamma (h) = (1/2 m_h) ∑[z(r_i) - z(r_j)]^2 \;  i=1,…, m_h
+$$
+
+  ::: fragment
+  [which is a mean of square of differences in measured values \$z\$ for points that are separated
+  by a distance \$h\$ (with some tolerance defining the size of histogram bin), \$m_h\$ is the number of
+  point pairs within the bin with distance \$h\$
+  ]{.small}
+  :::
+:::
+
+## Empirical variogram
+
+Given set of elevation points and derived experimental variogram
+
+![](../images/spatial_interpolation/bar_pts_all.webp){height="300"}
+![](../images/spatial_interpolation/expvariogram_barania2.webp){height="300"}
+
+[Maximum distance is 2000 m, histogram bin is \~150m.
+Adapted from [A Practical Guide to Geostatistical Mapping by T. Hengl.](https://spatial-analyst.net/book/system/files/Hengl_2009_GEOSTATe2c1w.pdf)]{.small}
+
+## Model variogram
+
+Optimized fit of a suitable function to empirical variogram: linear
+
+![](../images/spatial_interpolation/expvariogram_barania2.webp){height="280"}
+![](../images/spatial_interpolation/exp_model_variogram_lin_bar.webp){height="280"}
+
+## Model variogram
+
+Optimized fit of a suitable function to empirical variogram: gaussian, spherical
+
+![](../images/spatial_interpolation/exp_model_variogram_gaus_bar.webp){height="280"}
+![](../images/spatial_interpolation/exp_model_variogram_spher_bar.webp){height="280"}
+
+## Model variogram
+
+Optimized fit of a suitable function to empirical variogram: exponential, Matern
+
+![](../images/spatial_interpolation/exp_model_variogram_exp_bar.webp){height="280"}
+![](../images/spatial_interpolation/exp_model_variogram_Mat_bar.webp){height="280"}
+
+## Kriging: Interpolated surface
+
+DEM interpolated with kriging using Matern model variogram
+
+![](../images/spatial_interpolation/bar_simdem10m_10.webp){height="380"}
+
+[More in GIS714 topic on
+[Geostatistical Simulations](https://ncsu-geoforall-lab.github.io/geospatial-simulations-course/assignments/geostats_sim.html)
+]{.small}
+
+## Kriging: Interpolated surface
+
+DEMs interpolated using IDW method and kriging with spherical variogram
+
+![](../images/spatial_interpolation/IntIDWF1c.webp){height="320"}
+![](../images/spatial_interpolation/IntkrigF1d.webp){height="320"}
+
+[roughness in the surface is due to local implementation, discussed in the next section, not the function itself
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+]{.small}
+
+## Local function implementation
+
+- only points within the range of influence are needed for interpolation
+
+::: incremental
+- each grid point is interpolated by an independent function
+- local search (IDW, geostatistics, some implementations of splines and RBF) – no continuity condition
+- points overlap ensures continuity so grid resolution should be close to the distances of input points
+- TIN, natural neighbor use vertices of triangles or voronoi polygons, additional neighboring
+  triangles or polygons for non-linear interpolation
+:::
+
+## Masking no-data areas
+
+Restrict interpolation to surveyed areas to avoid false patterns
+
+![](../images/spatial_interpolation/interp_masking.webp){height="360"}
+
+Most implementations provide warning
+
+## Splines
+
+We will cover splines in our next lecture
+
+![](../images/spatial_interpolation/InttopogrF1e.webp){height="300"}
+![](../images/spatial_interpolation/IntRSTF1f.webp){height="300"}
+
+## Summary
+
+::: incremental
+- Instead of a universal solution that would automatically optimize its parameters
+  we now have a large number of different interpolation and approximation methods and their implementations and no robust automated approach for choosing the right one
+- Sound knowledge of interpolated phenomenon and the methods is needed to do it correctly
+- Given adequate amount of homogeneously distributed data, most methods will provide good results
+- Keep interpolation in mind when collecting data (e.g. parallel far apart but densely sampled profiles are difficult to interpolate)
+:::
+
+## Summary
+
+Can you guess the interpolation method?
+
+![](../images/interpolationBW.webp){height="480"}

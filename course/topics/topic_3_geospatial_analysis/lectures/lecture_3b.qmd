@@ -1,0 +1,436 @@
+---
+title: "Geospatial Analysis"
+subtitle: "proximity, buffers, cost surfaces"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_b_buffers_cost.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/costsurfaces.html
+---
+
+## Learning objectives
+
+- Understand different metrics for distance
+- Define buffer operation, discrete and continuous buffers
+- Explain concept of cost surfaces
+- Understand least cost path
+
+## Measuring distance
+
+::: incremental
+- Euclidean: shortest distance in plane
+- Geodesic: shortest distance over curved surface, great circle on sphere:
+  [orthodrome](https://mathworld.wolfram.com/GreatCircle.html)
+- \$L\^p\$ metrics on meshes or grids
+- Linear referencing systems
+:::
+
+## Measuring distance: spheroid
+
+- Geodesic: shortest distance over curved surface
+- [Rhumbline](%20https://en.wikipedia.org/wiki/Rhumb_line):
+  constant bearing path, line in Mercator projection, not the shortest path
+
+\
+![](../images/analysis_costsurf/geodesic_rhumb_sm.webp){height="420"}
+
+## Measuring distance: plane
+
+::: incremental
+- **Generalized distance**: \$L\^p\$ metrics for measuring distance on meshes or grids
+- distance between two points \$a(x_1,y_1)\$ and \$b(x_2,y_2)\$
+- \$d_p(a,b)=\[(x_1-x_2)\^p + (y_1-y_2)\^p\]\^{1/p}\$
+
+  ::: incremental
+  - \$p=2\$ : Euclidean distance
+  - \$p=1\$ : Manhattan (Taxicab, City block) metric
+  :::
+- **Linear Referencing Systems**:
+  location is defined by its linear distance from a known point on a route
+  and distance is measured along segments of a network; used for roads, utilities, waterways
+:::
+
+## Manhattan metrics
+
+Comparison of buffer pattern measured with Euclidean and Manhattan metric
+
+![](../images/analysis_costsurf/manhattam_metrics.webp){height="320"}
+![](../images/analysis_costsurf/buffrgrow_eucl.webp){height="300"}
+![](../images/analysis_costsurf/buffrgrow_manh.webp){height="300"}
+
+[\$d_1(a,b)=(x_1-x_2) + (y_1-y_2)\$]{.small}
+
+## Measuring distance in networks
+
+Linear Referencing Systems: distance along bus routes
+
+![](../images/analysis_costsurf/buslinesstops.webp){.fragment height="420"}
+
+## Measuring feature length
+
+::: incremental
+- what is the length of NC coastline? Neuse river?
+- feature length is scale dependent
+- vector model: length depends on level of detail captured by the vertices
+- raster model: resolution and level of detail (grain)
+- natural features are often complex
+  [fractals](https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension)
+:::
+
+## Measuring feature length
+
+Compare stream length from
+[USGS NHD](https://www.usgs.gov/national-hydrography/national-hydrography-dataset) and a stream derived from a local 1m lidar-based DEM
+
+![](../images/analysis_costsurf/Streams_NHD_GRASSlidar.webp){height="350"}
+![](../images/analysis_costsurf/stream_extraction_lidarc.webp){height="350"}
+
+[NHD streams mapped at 1:24000 scale, simplified geometry, leading to shorter length.
+]{.small}
+
+## Measuring feature length
+
+Compare length of NC Coastline from NC GIS and from a World map 1:10M
+
+![](../images/analysis_costsurf/nc_shoreline_nc.webp){height="320"}
+![](../images/analysis_costsurf/nc_shoreline_world.webp){.fragment height="320"}
+![](../images/analysis_costsurf/nc_shoreline_worldnc.webp){.fragment height="320"}
+
+::: fragment
+[World map scale 1km=0.1mm - narrow barrier islands are not represented\
+Keep scale in mind when comparing length of features represented at different scales!]{.small}
+:::
+
+## Raster-based proximity to features
+
+::: incremental
+- discrete:
+
+  ::: incremental
+  - applies to raster representation of discrete features (points, lines, areas)
+  - creates discrete buffer zones from a given feature
+  - requires resolution sufficiently higher than the buffer widths
+  :::
+- continuous:
+
+  ::: incremental
+  - derives proximity raster from a given feature
+  - computes distances from a feature for every cell
+  - equivalent to cumulative cost surface with uniform cost=1
+  - resolution controls the distance precision - step
+  :::
+:::
+
+## Raster map buffer: points
+
+- Task: map forested areas around schools
+- Create discrete point buffers at selected distances
+
+![](../images/analysis_costsurf/buff_schools.webp){height="360"}
+![](../images/analysis_costsurf/schoolsbuffer_lg.webp){height="120"}
+
+## Raster map buffer: points
+
+- Use map algebra to combine buffers with landcover
+
+[`school_buf_forest = if(landcl98 == 5 && school_buff, school_buff, 0)`]{.small}
+
+![](../images/analysis_costsurf/buff_schools_veg.webp){height="350"}
+<!--<p><small>Use vector operations to add comlumn to school attribute table and add percent forested area within the buffer,
+keep in mind our 30m resolution. Why do we use 0 and not null in the expression?</small>
+-->
+
+## Raster map buffer: areas
+
+- Map developed areas within walking distance of lakes
+- Use map algebra to combine buffers with landcover
+
+[`lake_buf_dev = if(landcl98 == 1 && lake_buff, lake_buff, 0)`]{.small}
+
+![](../images/analysis_costsurf/buff_lakes_200m.webp){height="350"}
+![](../images/analysis_costsurf/buff_lakes_dev_anna.webp){height="350"}
+
+## Raster map buffer: lines
+
+- Identify developed areas that may be impacted by noise from a highway:
+- [Create buffers along the highway, combine with landcover using map algebra ]{.small}
+
+[`noise = if(landuse96_28m==1 || landuse96_28m==2, roads_buffers, null()) `]{.small}
+
+![](../images/analysis_costsurf/buffer_rast_roads.webp){height="340"}
+![](../images/analysis_costsurf/noise_shadestr.webp){height="340"}
+
+::: fragment
+[ why 0 and not null? ]{.small}
+:::
+
+## Raster map buffer: lines
+
+Identify schools and compute number of children potentially impacted by noise
+[Convert schools to raster using the school capacity attribute and use map algebra
+to extract schools close to the highway]{.small}
+[`schools_noise = if(int(schoolscap_10m) && roads_buffers == 2, int(schoolscap_10m), null())`]{.small}
+
+![](../images/analysis_costsurf/noise_schools_anna.webp){height="350"}
+
+[Map of developed areas and schools impacted by highway noise]{.small}
+
+## Continuous proximity raster
+
+Proximity surface represents
+shortest path (distance) from each cell to the target point
+
+![](../images/analysis_costsurf/costsurf_dist.webp){height="380"}
+
+[Derive continuous buffer as a subset with distance less than given threshold]{.small}
+
+## Continuous proximity raster
+
+To measure the proximity (distance), traverse the region in:
+standard 8 directions, Knight 16 directions
+
+![](../images/analysis_costsurf/cost1D8.webp){height="350"}
+![](../images/analysis_costsurf/cost1D16.webp){height="350"}
+
+## Continuous proximity raster
+
+Proximity surface represents
+shortest path (distance) from each cell to the target line feature
+
+![](../images/analysis_costsurf/costsurf_distrd.webp){height="400"}
+
+## Cost surfaces
+
+Cumulative (accumulated) cost surface measures proximity based on cost:
+
+::: incremental
+- raster representation of cumulative cost
+  of reaching the target point(s) from any location in the given region.
+:::
+
+::: fragment
+Input cost map
+:::
+
+::: incremental
+- value assigned to a cell represents cost of traversing that cell,
+- cost can be based on time, energy, price, etc.
+:::
+
+## Cost map
+
+If cost is spatially variable, we need to define cost to traverse each grid cell,
+usually expressed as time \$t\[s\]\$ derived, for example, from:
+
+::: incremental
+- speed data for driving,
+- velocity estimates for flows,
+- slope, vegetation and obstacles for walking on trails
+:::
+
+## Cost map example
+
+Example: cost map derived as time \$t\[s\]\$ needed to traverse a \$d\[m\]\$ resolution grid cell
+
+$$ t = d / v $$
+
+where, \$v\$ \[m/s\] is speed, approximated e.g., by speed limit stored in roads/streets data layer.
+
+[
+Cost map is computed using arithmetic expression in map algebra.
+]{.small}
+
+[
+`r.mapcalc "streets_travtime = 0.018641/streets_speed"`
+]{.small}
+
+## Cost map
+
+- Speed limit and cost raster maps
+- Cost is time \$t\$ \[s\] to traverse a 30m cell, off-road cells are assigned 5 mi/hr.
+
+![](../images/analysis_costsurf/speed_rast.webp){height="350"}
+![](../images/analysis_costsurf/cost_traveltime.webp){height="350"}
+
+[Cost can be defined per grid cell or per map unit, depending on implementation]{.small}
+
+## Cumulative cost surface
+
+Cumulative cost surface represents the time to reach the target point A from anywhere in the region.
+
+![](../images/analysis_costsurf/costsurface3dHR.webp){height="350"}
+![](img/analysis_costsurf/costsurf_dist){height="100"}
+
+[The higher the hill the more time it takes to reach A (red point), highways are valleys,
+blue points are firestations]{.small}
+
+## Least cost path
+
+::: incremental
+- using the cumulative cost surface, find the least cost (fastest) path to the target point
+- least cost path follows the opposite directions used for creating the cumulative
+  cost surface: back-links
+- similar to steepest slope line used for flow routing with terrain replaced by cost surface
+:::
+
+## Least cost path between two points
+
+Least cost path from a given point to the target follows gradient direction - backlinks
+
+![](../images/analysis_costsurf/streets_costarrows_lcp.webp){height="350"}
+![](../images/analysis_costsurf/streets_costarrows_lcpzm.webp){height="350"}
+
+## Least cost path: back-link raster
+
+::: incremental
+- direction of least cost path to the target from all grid cells = backlink map
+- equivalent to surface gradient direction (aspect) map
+:::
+
+::: fragment
+![](../images/analysis_costsurf/cumcost_aspect_col.png.webp){height="340"}
+![](../images/analysis_costsurf/backlinks_mea582.webp){height="340"}
+:::
+
+::: fragment
+[Aspect map derived from the cumulative cost cost surface
+using r.slope.aspect, colored consistently with Arc backlink output. Backling map from Amy Nau
+]{.small}
+:::
+
+## Least cost path applications
+
+Locate the firestation that can reach the accident site \$A\$ on the highway the fastest and identify the shortest path:
+[
+]{.small}
+
+::: incremental
+- use query to extract cumulative cost (travel time) to A from all firestations, add the time
+  to the attribute table
+- identify the firestation \$F_1\$ with the lowest cost
+- trace the least cost path from \$F_1\$ to \$A\$
+:::
+
+
+![](../images/analysis_costsurf/leastcostpath_fire.webp){height="350"}
+
+::: fragment
+Example from the assignment shows two LCP, note the issue with overpass
+:::
+
+## Cost surface for walking
+
+Empirical equation to estimate time \$t\[s\]\$ to traverse a grid cell walking in complex terrain:
+
+$$
+t = a\Delta s + b \Delta h_u + c \Delta h_{md} + d \Delta h_{sd} + w.f
+$$
+[
+]{.small}
+
+<ul>
+
+[
+]{.small}
+
+<li class="fragment">
+
+\$a,b,c,d\$ \[s/m\]: weights, functions of inverse speed \$1/v\$
+
+</li>
+<li class="fragment">
+
+\$\\Delta s\$ \[m\]: distance across a grid cell
+
+</li>
+<li class="fragment">
+
+\$\\Delta h_u, \\Delta h\_{md}, \\Delta h\_{sd}\$ \[m\] - elevation difference upslope, moderate downslope and steep downslope
+
+</li>
+<li class="fragment">
+
+\$w.f\$ \[s\]: added time needed to traverse a cell due to friction, \$f\$ is a friction map, \$w\$ is weight
+
+</li>
+<li class="fragment">
+
+walking upslope and steep downslope increase cost, moderate downslope decreases cost.
+
+</li>
+<li class="fragment">
+
+default values for \$a,b,c,d\$ are empirical coefficients, based on man walking effort at standard conditions.
+
+</li>
+
+
+</ul>
+
+[
+]{.small}
+
+## Input data for estimating cost
+
+Walking cost combines inputs derived from elevation \$\\Delta h_u, \\Delta h\_{md}, \\Delta h\_{sd}\$,
+land cover is used for friction map \$f\$.
+
+![](../images/analysis_basicraster/elevation_shade10m.webp){height="350"}
+![](../images/analysis_costsurf/friction2d.webp){height="350"}
+
+[low friction: developed areas, streets and roads; moderate friction: forest;
+extreme friction (barrier): lakes]{.small}
+
+## Cumulative cost surface
+
+Cumulative cost surface and isochrones to support search for lost person
+last seen at point A.
+
+![](../images/analysis_costsurf/walkcosthours.webp){height="450"}
+
+Step of the isochrones s 0.5 hr
+
+## Cumulative cost surface from lines
+
+Cumulative cost distance from major roads based on travel time (cost) estimated
+from speed limit. Target is lines represented by set of points.
+
+![](../images/analysis_costsurf/costsurf_roads.webp){height="300"}
+![](../images/analysis_costsurf/costroads_3.webp){height="300"}
+
+[Compare with buffers - areas within the cost distance less than a given threshold]{.small}
+
+## Least cost path applications
+
+::: incremental
+- find firefighters escape routes
+- design optimal trails
+- extract foredune ridge from coastal DEM
+- find safe access routes during natural disaters (earthquakes, floods)
+- estimate time for wastewater to get to treatment plant from any point in sewershed
+:::
+
+## Cumulative cost surface for monitoring
+
+- Estimate time wastewater travels from source to wastewater plant
+- Time to traverse a grid cell is computed using flow velocity estimated by Mannings equation as function of roughness, flow depth and slope
+- Important for interpreting measured concentrations of SARS-CoV2 in wastewater to
+  monitor trends in COVID-19
+
+## Monitoring pathogens
+
+Time to wastewater plant from any location connected to sewer network and a sub-sewersheds map
+
+![](../images/analysis_costsurf/carysewermaskedtime_co2.webp){height="360"}
+![](../images/analysis_costsurf/cary_sewer_subsewersheds.webp){height="360"}
+
+## Summary
+
+- measuring distance is scale dependent, different metrics can be defined
+- buffers are used to analyze variables or features in proximity of points, lines and areas
+- cumulative cost surfaces measure proximity based on cost
+- least cost path finds optimized route based on cumulative cost surface

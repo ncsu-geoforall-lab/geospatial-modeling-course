@@ -1,0 +1,496 @@
+---
+title: "Geomorphometry I:"
+subtitle: "**Elevation surface modeling**"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_terrain_modeling.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/geomorph_terrain.html
+---
+
+## Outline
+
+- 3D mapping technologies
+- digital elevation models
+- triangular irregular networks
+- regular grid (raster)
+- isolines and meshes
+- point clouds, multiple return data
+- point cloud analysis and binning
+
+## 3D mapping technologies
+
+::: incremental
+- Continuous surface measured at discrete points
+
+  ::: incremental
+  - Human selected points
+  - Automated point sampling
+  :::
+- Terrestrial (land) surface
+
+  ::: incremental
+  - Stereophotogrammetry: aerial and satellite imagery
+  - Lidar: aerial and terrestrial
+  - Interferometric radar: aerial, satellite, space shuttle
+  - RTK GPS
+  :::
+- Bathymetry mapping
+
+  ::: incremental
+  - single and multiple beam sonar
+  :::
+:::
+
+## Ground-based 3D mapping
+
+Terrestrial lidar and acquired point cloud
+
+![](../images/geomorph_terrain/lidar_keren.webp){height="380"}
+![](../images/geomorph_terrain/terrestrialscanpoints.webp){height="380"}
+
+## Ground-based mobile 3D mapping
+
+Mobile RTK GPS: mapping Jockey's Ridge dune
+
+![](../images/geomorph_terrain/GeodynRTKGPSJR.webp){height="480"}
+
+## Aerial and satellite 3D mapping
+
+Shuttle, satellite, airplane, UAS platforms with\
+radar, lidar, and/or camera sensors
+
+![](../images/data_acquisition/srtmanim_small.webp){height="240"}
+![](../images/data_acquisition/airborne_lidar_mapping_schematic.webp){height="300"}
+![](../images/data_acquisition/takeoff.webp){height="300"}
+
+## Bathymetry 3D mapping
+
+Single and multibeam sonar, topobathy lidar
+
+![](../images/geomorph_terrain/GDsonarem3000.webp){height="340"}
+![](../images/geomorph_terrain/GDsonarsb4.webp){height="340"}
+
+[Images from [Geodynamics](https://www.geodynamicsgroup.com/), see the website to learn
+more about coastal surveying technologies\
+[Topobathy lidar,](https://www.ngs.noaa.gov/RSD/topobathy.shtml) National Geodetic Survey ]{.small}
+
+## Digital elevation models
+
+::: incremental
+- Digital Terrain Model (DTM):
+
+  ::: incremental
+  - bare ground elevation surface
+  - interface between solid Earth and atmosphere/anthroposphere/biosphere
+  :::
+- Digital Surface Model (DSM):
+
+  ::: incremental
+  - elevation surface including above ground features
+  - interface between Earth surface with water, vegetation, structures and atmosphere
+  :::
+- Digital Bathymetry Model (DBM)
+
+  ::: incremental
+  - elevation surface at the bottom of water bodies
+  - interface between solid Earth surface and hydrosphere (bottom surface of lakes, rivers and ocean)
+  - Seamless topobathy: continuous solid earth surface, TBDEM
+  :::
+- Digital Crop or Canopy Surface Model (DCM),\
+  Digital Urban Model (DUM), ....
+:::
+
+## DTM and DSM
+
+Small rural watershed - NCSU experimental fields\
+1 m res DTM and DSM interpolated from lidar point cloud
+
+![](../images/data_visualize/lidnvizmultiplesurf.webp){height="360"}
+
+## DBM sonar and lidar
+
+Multibeam sonar data for area near Cape Fear, NC, bathymetric lidar for a nearshore area in Florida\
+raw data and interpolated 1m res DBM
+
+![](../images/geomorph_terrain/bathy_multibeam.webp){height="320"}
+![](../images/geomorph_terrain/bathylidar_florida.webp){height="320"}
+
+## DCM from lidar and UAS
+
+Digital Canopy Model with canopy height at Mamoth Cave National Park (0.6m res) and
+Digital Crop Surface model from UAS point cloud (0.05m res)
+
+![](../images/geomorph_terrain/Mamoth_canopy06m.webp){height="300"}
+![](../images/geomorph_terrain/cropcanopymodel_uas.webp){height="280"}
+
+[
+[Montgomery K., et al. 2020. Measures of Canopy Structure from Low-Cost UAS for Monitoring Crop Nutrient Status. In: Drones 4(3).](https://doi.org/10.3390/drones4030036)]{.small}
+
+## DUM from lidar
+
+Digital Urban Model: raster and vector representation\
+Centennial Campus and Downtown Raleigh
+
+![](../images/geomorph_terrain/lid2013HL_13_16_3ft_3daysolarwinter.webp){height="320"}
+![](../images/geomorph_terrain/Raleigh_3Dcity_bldg.webp){height="320"}
+
+## From 3D mapping to DEM
+
+## Result of 3D mapping
+
+::: incremental
+- human selected points (photogrammetry and GPS)
+- points along lines (digitized contours or profiles)
+- point clouds (lidar, Structure from Motion)
+:::
+
+::: fragment
+Examples
+:::
+
+::: fragment
+![](../images/geomorph_terrain/points_contours.webp){height="260"}
+:::
+
+## Point cloud patterns
+
+<!--Scattered points in horizontal and vertical dimensions-->
+
+::: fragment
+![](../images/geomorph_terrain/points_lidar_gps.webp){height="280"}
+<!--<p>Jockey's lidar, Vasek Wake lidar-->
+:::
+
+## Digital Elevation Models
+
+::: incremental
+- Regular grid (raster)
+- Unstructured meshes: Triangular Irregular Network (TIN)
+- Contours - elevation isolines derived from grid or TIN
+- Parametric Mesh: complex structures
+- Unstructured point clouds: measured data
+:::
+
+## Regular grid: raster DEM
+
+Derived from measured points by gridding:
+
+::: incremental
+- if there is at least one point for each grid cell – binning, per-cell statistics
+- if some grid cells do not include points – spatial interpolation or approximation
+:::
+
+## Scattered points to raster
+
+From given scattered points to points at regular grid
+
+![](../images/spatial_interpolation/scattered_pts.webp){height="355"}
+![](../images/spatial_interpolation/pointstogrid.webp){height="355"}
+
+Raster representation generally does not preserve the original data points
+
+## Scattered points to raster
+
+From given scattered points to points at regular grid
+
+![](../images/geomorph_terrain/dem_1m.webp){height="450"}
+
+## Raster DEM properties
+
+::: incremental
+- simple data structure and algorithms
+- easy to combine with imagery
+- uniform resolution - potential for undersampling and oversampling
+- representation of faults and sharp breaklines requires very high resolution
+- most public elevation data are distributed as raster DEM through
+  [On-line repositories](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/resources/data_providers.html)
+:::
+
+## Unstructured mesh: TIN
+
+::: incremental
+- Triangular Irregular Network: constructed from the measured points by triangulation (before computer age this technique was used for manual interpolation of contours from surveyed points)
+- Delaunay Triangulation: maximizes the smallest angle of the triangles to avoid skinny triangles
+- Constrained Delaunay Triangulation – includes predefined edges that cannot be flipped
+- TIN is a vector data model representation, that usually preserves the original data points
+:::
+
+## Scattered points to TIN
+
+From given scattered points to Delaunay TIN
+
+![](../images/spatial_interpolation/scattered_pts.webp){height="355"}
+![](../images/geomorph_terrain/tin2dstream.webp){height="355"}
+
+## Scattered points to TIN
+
+No interpolation to raster DEM:\
+3D TIN is the vector-based elevation model
+
+![](../images/spatial_interpolation/TINgrassnvizrand2.webp){height="450"}
+
+## TIN properties
+
+::: incremental
+- requires pre-defined breaklines for man-made features, valleys, faults, etc.
+- density of TIN is adjusted to surface complexity
+- additional points may need to be interpolated to create smooth surface
+:::
+
+::: fragment
+When to use TIN:
+:::
+
+::: incremental
+- engineering applications,
+- manual modification of model is desired(design),
+- complex faults need to be represented,
+- multiscale representation for visualization
+:::
+
+## TIN issues
+
+::: incremental
+- discontinuity in first derivative along edges: artificial triangular structures on the surface
+- dams can be created across valleys if stream is not defined as a breakline
+:::
+
+::: fragment
+![](../images/geomorph_terrain/tin2.webp){height="365"}
+:::
+
+## TIN issues
+
+If input are points on contours: flats on the top of hills or ridges if no peaks are defined
+
+![](../images/geomorph_terrain/TINgrassnviz2.webp){height="355"}
+
+## Elevation isolines: contours
+
+::: incremental
+- traditional approach for representation of elevation, drawn by hand from measured mass points by interpolating along triangle edges
+- automated procedures: from TIN or grid,
+- not very suitable for highly detailed, noisy data such as lidar
+- very useful when the surface has simple geometry
+- selecting contour interval: depends on slope and resolution
+:::
+
+## Contours from lidar
+
+Contours from binned DEM and from a DEM inetrpolated with smoothing splines
+
+![](../images/geomorph_terrain/contours_lidrough.webp){height="380"}
+![](../images/geomorph_terrain/contours_smooth.webp){height="380"}
+
+## 3D parametric meshes
+
+When features cannot be represented by bivariate function, parametric meshes are used
+
+![](../images/geomorph_terrain/chimneyrock.webp){height="355"}
+![](../images/geomorph_terrain/textileschool_mesh_payam.webp){height="355"}
+
+## Point clouds
+
+::: incremental
+- Set of \$(x, y, z, r, i, ...)\$ measured points reflected from Earth surface or objects on or above it,
+
+  ::: incremental
+  - \$x,y,z\$ are georeferenced coordinates
+  - \$r\$ is the return number and
+  - \$i\$ is intensity,
+  - r:g:b may be also measured
+  :::
+- Formats
+
+  ::: incremental
+  - [binary LAS and LAZ format: industry lidar data exchange format](https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities)
+  - header, record info, \$x,y,z,i\$, scan direction, edge of flight line, time, classification, etc.
+  - ASCII \$(x,y,z, ...)\$ text format
+  :::
+:::
+
+## Multiple return point clouds
+
+![](../images/geomorph_terrain/points3d.webp){height="400"}
+
+## Multiple return point clouds
+
+![](../images/geomorph_terrain/MRlidar.webp){height="355"}
+![](../images/geomorph_terrain/lidar_first_bare.webp){height="385"}
+
+Bare ground points (yellow x) are sparser in vegetated areas
+
+## Point cloud processing
+
+::: incremental
+- filtering outliers (birds etc.)
+- resolving swath overlaps
+- classification
+
+  ::: incremental
+  - bare earth point extraction
+  - canopy extraction
+  - structures and power lines extraction
+  :::
+- computing DEMs
+:::
+
+## Point cloud analysis: binning
+
+Binning: fast method for analyzing point clouds and generating DEMs using per-cell processing
+
+::: incremental
+- analysis: number of points per cell, range, stddv
+- Methods for DEM: mean, min, max, nearest
+- sufficient for many applications
+- no need to import the points, on-fly raster generation
+- may be noisy, include no-data spots
+:::
+
+<!--
+<section>
+   <h3>Point density</h3>
+<p>Number of bare earth points in each 2m and 6m resolution cell
+<p> <img height="355" src="img/geomorph_terrain/scattered_pts.jpg">
+ <img height="355" src="img/geomorph_terrain/pointstogrid.jpg">
+</p>
+<p>Bare ground points are sparser in vegetated areas, at 2m resolution there are many no data grid cells
+</section>
+
+<section>
+   <h3>Point density</h3>
+<p>Number of points from ground based lidar scanner in each 40cm grid cell
+<p> <img height="355" src="img/geomorph_terrain/scattered_pts.jpg">
+</p>
+<p>Density of points depends on distance and angle and is highly variable
+</section>
+
+<section>
+   <h3>Point elevation range within a cell</h3>
+<p>Range of bare earth elevations zmax-zmin in each cell at 6m resolution
+<p> <img height="355" src="img/geomorph_terrain/scattered_pts.jpg">
+</p>
+<p>Large range along the edge of the pond
+</section>
+
+<section>
+   <h3>Point elevation mean within a cell</h3>
+<p>Mean bare earth elevation for each 6m cell and interpolated 1m resolution DTM
+<p> <img height="355" src="img/geomorph_terrain/scattered_pts.jpg">
+<img height="355" src="img/spatial_interpolation/scattered_pts.jpg">
+</section>
+-->
+
+## Point elevation binning
+
+Jockey's Ridge 1999:
+unfiltered single return lidar: 1m grid cell binning using nearest neighbor elevation
+
+![](../images/geomorph_terrain/lidstorast1m.webp){height="355"}
+
+Result has many NULL cells – what to do?
+
+## Point elevation mean
+
+Jockey's Ridge 1999,\
+3m grid cell binning using mean elevation
+
+![](../images/geomorph_terrain/lidstorast.webp){height="355"}
+
+Result is somewhat fuzzy – what to do?
+
+## Interpolated DEM
+
+Jockey's Ridge 1999,\
+1m DEM interpolated by RST spline method
+
+![](../images/geomorph_terrain/liddfdm1e.webp){height="380"}
+
+[Note visible edges from overlapping swaths]{.small}
+
+## Point density: 2013 Wake county lidar
+
+Number of points per 1m grid cell:\
+all returns and first return, high density in overlap
+
+![](../images/geomorph_terrain/lid2013_all_n_3ftb.webp){height="340"}
+![](../images/geomorph_terrain/lid2013_1r_n_3ftb.webp){height="340"}
+
+## Point density: 2013 Wake county lidar
+
+Number of points per 1m grid cell: all returns and bare ground returns
+
+![](../images/geomorph_terrain/lid2013_all_n_3ftb.webp){height="340"}
+![](../images/geomorph_terrain/lid2013_be_n_3ftb.webp){height="340"}
+
+[Compute DSM and DTM using nn, mean or max cell elevation in the assignment.
+]{.small}
+
+## DSM with orthophoto
+
+DSM (1m res) computed from all returns using nn elevation binning, with draped orthophoto
+
+![](../images/geomorph_terrain/CC_lid2013_3D.webp){height="410"}
+
+## Interpolated DTM
+
+DTM (1m res) interpolated with RST method using filtered bare ground points
+
+![](../images/geomorph_terrain/lid2013_be_3ft_3d.webp){height="400"}
+
+## Interpolated DSM
+
+DSM (1m res) interpolated with RST method using first return points
+
+![](../images/geomorph_terrain/lid2013_1r_3ft_3d.webp){height="410"}
+
+[Think about how to compute canopy and building height from DSM and DTM
+]{.small}
+
+## Lidar and UAS DSm fusion
+
+Lidar-based DSM can be efficiently updated with DSM generated from UAS imagery using structure from motion
+
+![](../images/geomorph_terrain/uas_lidar_update.webp){height="400"}
+
+::: credit
+[Petrasova, A., Mitasova, H., Petras, V., Jeziorska, J., 2017, Fusion of high-resolution DEMs for water flow modeling, Open Geospatial Data, Software and Standards 2(6), DOI: 10.1186/s40965-017-0019-2](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0019-2)
+:::
+
+## Voxel model: Vegetation structure
+
+Multiple return lidar point cloud: voxel model used to derive 3D vegetation fragmentation index
+
+![](../images/geomorph_terrain/voxels_vegetation_anim.webp){height="400"}
+
+::: credit
+[Petras V., Newcomb D.J., Mitasova, H., 2017, Generalized 3D fragmentation index derived from lidar point clouds, Open Geospatial Data, Software and Standards 2(9), DOI: 10.1186/s40965-017-0021-8](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0021-8)
+:::
+
+<!--
+<section>
+   <h3>Lidar and Mayan City</h3>
+<p> <img height="455" src="img/geomorph_terrain/LidarMayancityBelize.jpg">
+</section>
+
+<section>
+   <h3>Learn more</h3>
+Find more examples in the 2014 lecture, MEA592-004/GIS595-002:
+Multidimensional Geospatial Modeling material and GIS595 UAS course
+</section>
+-->
+
+## Summary
+
+- rapid evolution of 3D mapping technologies
+- digital elevation models: DTM, DSM, DCM, BDEM
+- regular grid (raster)
+- triangular irregular networks
+- isolines and meshes
+- point cloud analysis and binning
+- lidar and UAS

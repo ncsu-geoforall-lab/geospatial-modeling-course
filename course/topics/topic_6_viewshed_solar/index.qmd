@@ -9,7 +9,7 @@ order: 6
 
 ## Slides
 
-- [LECTURE:viewshed_solar](lectures/lecture_6a.qmd)
+- [**Viewshed analysis and solar radiation**](lectures/lecture_6a.qmd)
 
 ## Assignments
 

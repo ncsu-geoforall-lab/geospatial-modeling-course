@@ -1,0 +1,516 @@
+---
+title: "Geovisualization"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_a_data_models_visualization.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/geovisual.html
+---
+
+## Learning objectives
+
+- understand scaling properties of raster and vector data display
+- select suitable color ramps for raster data
+- use relief shading to analyze surface structure
+  <!--  <li>color and symbols for vector data
+    <li>map elements -->
+- explain and use 3D visualization: single and multiple surfaces
+- understand applications of dynamic visualization with animations
+- discuss properties of tangible interaction
+  <!--
+    <li>Web GIS cartography MapBox, Kepler, MapStory, CartoDB, WorldMap, Beccario Earth
+  -->
+
+## Role of geovisualization
+
+::: incremental
+- Visual analytics: highlight spatial patterns or features
+
+- Communication of geospatial information
+
+- Example: Explore Global Weather Conditions at
+  **[earth](https://earth.nullschool.net/about.html)** by Cameron Beccario
+
+  [Near-real time dynamics, presented in several projections]{.small}
+:::
+
+## Display of raster and vector data
+
+[
+]{.small}
+
+::: incremental
+- all data displayed on computer screen are rasters,
+  what you see is controlled by the resolution of your map display
+- raster data: as we zoom in, raster grid cells become visible,
+  reinterpolate to higher resolution to smooth out the effect
+- vector data: vertices are connected by rasterized line, it is scalable, limited
+  only by the display resolution
+:::
+
+
+![](../images/data_visualize/raster_vect_displ_zoom.webp){height="350"}
+
+## Display of large rasters
+
+[ If the number of rows or columns in a raster is greater than those of map display,\
+not all pixels are visible (red): convert to vector representation (blue)]{.small}\
+![](../images/data_visualize/raster_large_streams.webp){height="220"}
+![](../images/data_visualize/raster_large_streamszoom.webp){height="220"}\
+![](../images/data_visualize/vector_large_streams.webp){height="200"}
+![](../images/data_visualize/vector_large_streamszoom.webp){height="200"}\
+[ Example:3000x3000 raster in 1000x1000 window only every third pixel shown,
+zoom to 500x500 subset shows all pixels.
+]{.small}
+
+## Working with color
+
+::: incremental
+- Color components: hue, brightness, and saturation
+- Quantitative representation: Red + Green + Blue
+- Color for raster data: discrete or continuous
+- Continuous **interpolates** RGB values based on the values in the raster map
+- Color for vector data: usually discrete by definition
+:::
+
+Learn more about color (see supplemental material)
+[
+]{.small}
+
+<ul>
+
+[
+]{.small}
+
+<li>
+
+[Color in Maps](https://morphocode.com/the-use-of-color-in-maps/)
+
+</li>
+<li>
+
+[More about Color in Maps](https://www.axismaps.com/guide/general/using-colors-on-maps/)
+
+</li>
+<li>
+
+[Colorbrewer](https://colorbrewer2.org/)
+
+</li>
+<li>
+
+[Interactive color picker](https://tristen.ca/hcl-picker/#/hlc/6/1/21313E/EFEE69)
+
+</li>
+
+
+</ul>
+
+[
+]{.small}
+
+## Colors for discrete raster data
+
+- quantitative data: constant hue, color intensity is a function of values
+- qualitative data: constant intensity, varied discrete hue
+
+::: fragment
+![](../images/data_visualize/soilsKfac_discrleg.webp){height="320"}
+![](../images/data_visualize/soils_rural_1mID.webp){height="320"}
+:::
+
+[ Soil erodibility (see units [here](../../../resources/erosion_notes.pdf)) and Soil ID maps
+]{.small}
+
+## Colors for continuous raster data
+
+- continuous color highlights continuous property
+- discrete color: convert the continuous data to discrete classes; some information is lost
+
+::: fragment
+![](../images/data_visualize/Color_raster_elev.webp){height="380"}\
+[note: default color ramp for FP maps is often greyscale with uniform interval]{.small}
+:::
+
+## Colors for continuous raster data
+
+[
+Distribution of color based on uniform raster data intervals]{.small}
+
+::: fragment
+![](../images/data_visualize/Color_raster_equalint.webp){.fragment height="380"}
+![](../images/data_visualize/Color_raster_histeq1.webp){.fragment height="380"}
+:::
+
+[Uniform intervals work for elevations in Piedmont,
+but for entire NC this approach highlights that most NC is flat coastal
+plain but we don't see its subtle topography structure ]{.small}
+
+## Histogram equalized color
+
+[ Distribution of color based on histogram of raster data values and a custom color ramp]{.small}
+
+::: fragment
+![](../images/data_visualize/Color_raster_histeq2.webp){height="380"}\
+[Assigns color based on intervals which cover approximately the same area.
+Highlights topography structure but distorts the elevation differences]{.small}
+:::
+
+## Color for non-linear distributions
+
+- Flow accumulation data range over several magnitudes
+- Uniform interval color ramp
+
+![](../images/data_visualize/accum_50K_30mabs.webp){height="380"}
+
+::: credit
+The flow accumulation values range between 1 and 73000 with large number of cells with
+small values and small number of cells with very large values
+:::
+
+## Color for non-linear distributions
+
+- Flow accumulation data range over several magnitudes
+- Histogram equalized color ramp: green-yellow-blue
+
+![](../images/data_visualize/flowacc_histeq_lg.webp){height="380"}
+
+::: credit
+The high flow accumulation which represents the main streams is lost.
+:::
+
+## Color for non-linear distributions
+
+- Flow accumulation data range over several magnitudes
+- Logarithmic color ramp: green-yellow-blue
+
+![](../images/data_visualize/flowacc_log_lg.webp){height="380"}
+
+::: credit
+Highlights the main streams with good representation of smaller streams
+:::
+
+## Color for non-linear distributions
+
+- Convert to vector model with stream order
+- Color, width based on stream order
+
+![](../images/data_visualize/streams_order.webp){height="380"}
+
+::: credit
+GRASS workflow provided in
+[GRASS for Designers by Brendan Harmon](https://baharmon.github.io/watersheds-in-grass)
+:::
+
+## Color ramps for continuous data: summary
+
+::: incremental
+- discrete: based on discrete categories derived from continuous data
+- continuous: colors (R,G,B) are interpolated based on raster data values
+- histogram equalized: colors are distributed based on the raster map histogram
+- logarithmic
+- prefer perceptually uniform, colorblind-safe ramps such as viridis
+  when readers need to compare values accurately
+- see
+  [supplemental material for many others](../part_a_data_models_visualization.qmd#data_visualization) and explanation of the best practices
+:::
+
+## Maps with relief shading
+
+- Color composite highlights relationship between
+  - the theme values represented by hue
+  - surface structure represented by brightness derived as shaded relief (illuminated topography)
+
+![](../images/data_visualize/relief_shade_color.webp){height="340"}
+
+## Relief shading
+
+Resulting color composite for elevation theme
+
+![](../images/data_visualize/rastercont_elev.webp){height="420"}
+
+## Relief shading
+
+Color composite for flow accumulation with elevation
+
+![](../images/data_visualize/accum_1m_log.webp){height="420"}
+![](../images/data_visualize/flowlegend.webp){height="200"}
+
+<!--
+<section>
+   <h3>Vector data display</h3>
+<p>
+Topic covered by thematic cartography,
+often follow established conventions or national standards
+<p class=small>
+<ul>
+  <li>lines: color and symbols
+  <li>polygons: color and fill, transparency
+  <li>points: color and symbols
+  <li>colors and symbols are assigned based on attributes
+  <li>general rules for quantitative and qualitative data apply
+  <li>relation between symbol size, line width and scale
+  <li>adding labels: complex algorithms for automated positioning of labels
+(simulated annealing)
+</ul>
+</p>
+</section>
+-->
+
+## From image to map
+
+- Display of raster and vector data does not make a map
+- Map: cartographic representation of geospatial data
+- Map elements position the image on earth and explain the content
+
+<!--
+<section>
+  <h3>Coordinate system grid</h3>
+<ul>
+<li>Compare the geodetic(geographic) and projected grid
+</ul>
+<p> <img height="340" src="img/data_visualize/cartogrid_ll.png">
+<img height="340" src="img/data_visualize/cartogrid_xy.png">
+</section>
+-->
+
+## Map elements
+
+- data frame - map content image
+- elements outside the map image
+  - legend and title, scale and north arrow
+  - coordinates, citation, metadata
+
+\
+![](../images/data_visualize/Map_RHahn_ArcGIS.webp){height="320"}
+![](../images/data_visualize/GRASS_map_land_change_30m.webp){height="320"}
+
+::: credit
+Images from report by Hahn, GIS582 and
+[Corey White et al, 2022,
+Rapid-DEM: Rapid Topographic Updates through Satellite Change Detection and UAS Data Fusion. Remote Sensing 14(7), 1718.](https://doi.org/10.3390/rs14071718)
+:::
+
+## Visualization in 3D perspective
+
+- Projection of 3D object into a 2D space: perspective
+
+  ::: incremental
+  - parallel lines intersect in vanishing point(s)
+  - scale depends on distance from the viewer
+  - only visible part of surface is rendered:
+    interactive exploration is important for viewing obstructed data
+  :::
+
+![](../images/data_visualize/vis3dcomposits.webp){height="180"}
+
+## Parameters of 3D perspective
+
+::: incremental
+- viewing position (height, distance and angle)
+- surface position, z-scale, resolution
+- surface color: raster map, vector data
+:::
+
+![](../images/data_visualize/elev3d_S_30km_z1.webp){height="200"}
+![](../images/data_visualize/elev3d_S_5km_z5.webp){height="200"}
+
+## Light and shading
+
+Important for visual representation of surface structure
+
+Useful for identification of subtle features or artifacts
+
+![](../images/data_visualize/nvizlightnew.webp){height="360"}
+
+## Multiple surface visualization
+
+Applications and properties
+
+::: incremental
+- Lidar: bare ground and surface with vegetation
+- Change in topography (coast, development)
+- Geological or soil layers
+- Vertical scaling is important: vertical distances often 1-3 magnitudes smaller than horizontal
+- Display: side-by-side or stacked
+- Interactive cutting planes for exploration of stacked surfaces
+:::
+
+## Multiple surface visualization
+
+Side by side: Bare Earth and Vegetated Surfaces derived from lidar data
+
+![](../images/data_visualize/lidnvizmultiplesurf.webp){height="400"}
+
+## Multiple surface visualization
+
+Stacked surfaces with crossections\
+![](../images/data_visualize/nvizcutplanelwDEMDSMS.webp){height="250"}\
+![](../images/data_visualize/nvizcutplane_lwDSMDEMS2.webp){height="225"}
+
+<!--
+<section>
+   <h3>Multiple surface visualization</h3>
+<p>Difference over time: migrating dune
+<p><img height="350" src="img/data_visualize/jr_74_17_cut3.jpg">
+</section>
+
+<section>
+   <h3>Dynamic Visualization</h3>
+<a href="https://ncsu-geoforall-lab.github.io/dynamic-surfaces-talk/texas.html#/">Dynamic Landscapes</a>
+<p>Talk on "Exploring changing landscapes with dynamic visualizations and tangible interaction"
+</section>
+-->
+
+## Dynamic visualization: animations
+
+- When to use animations:
+
+  ::: incremental
+  - dynamic simulations: ocean surge, flooding, wind, pollution, migration, urban growth
+  - time series of data : migrating landforms, temperature, precipitation, melting of ice cap, urban growth
+  - method analysis – changing a parameter or crossections
+  :::
+
+  ::: fragment
+  ![](../images/data_visualize/anim_storsurge.webp){height="190"}
+  ![](../images/data_visualize/NagsHead.webp){.fragment height="190"}
+  ![](../images/spatial_interpolation/smooth.webp){.fragment height="190"}
+  <!--<img class="fragment" height="200" src="img/data_visualize/voxels_vegetation_anim.gif">-->
+  :::
+
+<!--
+<section>
+   <h3>Animations 2D</h3>
+<p> 2D animations examples
+<p> Image composite - simulation: 2D urban growth, data: urban growth
+<p>planets, google earth engine and many others
+</section>
+-->
+
+## Animations in 3D
+
+- Dynamic process: overland flow simulation using path sampling method, time series
+  of particles and water depth maps draped over static DEM
+
+![](../images/data_visualize/Balsfanimwalk.webp){height="350"}
+![](../images/data_visualize/fanimhhcolp.webp){.fragment height="350"}
+
+## Animations in 3D: examples
+
+Jockey's ridge:
+Dynamic surfaces: series of changing surfaces, static viewing position\
+![](../images/data_visualize/jr_74_17_anim3dlgfix.webp){height="430"}
+
+::: credit
+[Mitas, O. et al., 2013, Managing Dune Landscape Changes at
+Jockey's Ridge State Park, North Carolina, Tourism in Marine Environments 9(3-4), pp. 155-167.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/TME169-pp.155-167.pdf)
+:::
+
+## Space-time cube: landforms
+
+Jockey's ridge: evolution of 16m elevation contour, isosurface evolving over time\
+![](../images/data_visualize/JR_STC_16m_anim.webp){height="420"}
+
+::: credit
+Animation by A. Petrasova, see also
+[Tateosian L., et al. 2014, Visualizations of Coastal Terrain Time-series,
+Information Visualization, 13 (3) pp. 266 - 282.](https://journals.sagepub.com/doi/abs/10.1177/1473871613487086)
+:::
+
+## Animations for voxel models
+
+3D vegetation structure from multiple return lidar point cloud: moving cross-section
+
+![](../images/data_visualize/voxels_vegetation_anim.webp){height="350"}
+
+[
+[Petras V., Newcomb D. J., Mitasova H, 2017. Generalized 3D fragmentation index derived from lidar point clouds.](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0021-8) ]{.small}
+
+## Animations in 3D
+
+Fly-by: static features explored by moving viewing position\
+Dynamic isosurfaces from multi-temporal voxel model
+
+![](../images/data_visualize/wellnew.webp){height="350"}
+![](../images/data_visualize/well456.webp){.fragment height="350"}
+
+[[See more examples here](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/dynamicgis)]{.small}
+
+<!--
+<section>
+  <h3>Web-based visualization</h3>
+Interactive 3D visualization supported by WebGL
+<p> <a href="https://plas.io"> Point cloud viewer</a>
+<p> <a href="https://kepler.gl"> Kepler: vector data display and analysis</a>
+<img height="320" src="img/data_visualize/pfas_kepler_3D.png">
+<p><a href="https://github.com/cwhite911/trianglenc-crime/blob/master/README.md">Kepler Lab</a> by Corey White
+</section>
+-->
+
+## Tangible Landscape
+
+Bringing people together around GIS: Tangible user interface for GRASS
+
+Designed to make working with geospatial data and simulations engaging, and fun
+
+![](../images/data_visualize/tangible_landscape_compcrop.webp){height="180"}
+
+[
+Petrasova, A. et al. (2018). Tangible Modeling with Open Source GIS. Second edition. Springer International Publishing.
+<https://doi.org/10.1007/978-3-319-89303-7>
+]{.small}
+
+## How does it work?
+
+<iframe allowfullscreen data-autoplay frameborder="0" height="330" src="https://www.youtube.com/embed/Cd3cCQTGer4?rel=0&amp;showinfo=0&amp;loop=1&amp;playlist=Cd3cCQTGer4" width="50%">
+</iframe>
+
+   ![](../images/data_visualize/rendered_diagram_2.webp){height="380"}
+
+Tangible Landscape couples a digital and a physical model through a continuous cycle of 3D scanning, geospatial modeling, and projection
+
+## Interactions
+
+![](../images/data_visualize/tl_interactions_all.webp){height="450"}
+
+## Coupling with 3D rendering
+
+![](../images/data_visualize/process4.webp){height="450"}
+
+## Tangible Landscape for education
+
+`<iframe allow="autoplay; encrypted-media" allowfullscreen frameborder="0" height="315" src="https://www.youtube.com/embed/jX6FurEeW28?rel=0" width="560">`{=html}`</iframe>`{=html}
+![](../images/data_visualize/collaboration2.webp){height="260"}
+
+[TL Webinar](https://consbio.org/products/webinars/tangible-landscape-tool-modeling-and-science-communication)
+
+[TL as a geosimulation environment](https://ncsu-geoforall-lab.github.io/geospatial-simulations-course/topics/data_simulation.html#tangible_landscape) in GIS714
+
+## Summary
+
+- display of raster and vector data: scaling properties
+- color ramps for raster data, relief shading
+- map elements
+- 3D visualization: single and multiple surfaces
+- dynamic visualization with animations
+- Tangible Landscape
+  <!--  <li>Web GIS cartography-->
+
+<!--
+<section>
+ <h3>Reading, resources</h3>
+<ul>
+<li>Color ramps
+  <ul>
+  <li> Brewer
+  <li>https://wikipedia.org/wiki/Histogram_equalization
+  <li>https://www.generation5.org/content/2004/histogramEqualization.asp
+  </ul>
+<li>web based visualization
+</section>
+-->

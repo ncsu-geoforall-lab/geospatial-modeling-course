@@ -1,0 +1,461 @@
+---
+title: "Spatial Interpolation: Splines"
+author: "Helena Mitasova"
+institute: "GIS/MEA582 Geospatial Modeling and Analysis [NCSU](https://www.ncsu.edu/ \"North Carolina State University\")"
+format:
+    revealjs:
+        theme: [simple, ../../../../theme.scss]
+        footer: "[Return Home](../part_b_interpolation_splines.qmd) | GIS/MEA582: Geospatial Modeling and Analysis | &copy; 2008&ndash;2026 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [NCSU GeoForAll Lab](https://geospatial.ncsu.edu/geoforall/), [Center for Geospatial Analytics](https://geospatial.ncsu.edu/)"
+        slide-number: true
+aliases:
+  - /lectures/spatial_interp_splines.html
+---
+
+## Outline (learning objectives)
+
+- Spline interpolation
+- Spline parameters: tension and smoothing
+- Evaluating interpolation accuracy: deviations, crossvalidation
+- Special cases: contours, anisotropy
+- Processing large point data sets: segmentation, subsampling
+- Multivariate interpolation: volumes, topo-climatology, dynamic volumes
+
+## Interpolation with radial basis functions (RBF)
+
+- Variational approach is based on minimizing:
+
+  ::: incremental
+  - deviations from the given points
+  - smoothness seminorm or roughness penalty
+  :::
+
+::: incremental
+- Radial basis functions: multiquadrics, splines
+- Physics-based interpretation: spline function is a thin flexible plate with tunable bending energy
+- Formally equivalent to universal kriging
+:::
+
+## Splines: general equation
+
+$$
+F(r) = T(r) + ∑ λ_j R(r,r_j)  \;    j=1,m
+$$
+
+- \$r = (x,y)\$ is location of a grid point,
+- \$r_j=(x_j,y_j\$) is location of a measured point
+- \$λ_j\$ are coefficients
+
+::: incremental
+- \$R(r,r_j)\$ is a radial basis function
+- \$T(r)\$ is a trend:\
+  low order polynomial: \$a_0\$, \$a_0+a_1x+a_2y\$, ...,
+:::
+
+\
+![](../images/spatial_interpolation/smooth.webp){.fragment height="150"}
+
+## Splines with different properties
+
+Spline properties depend on the formulation of
+smoothness seminorm or roughness penalty
+
+::: incremental
+- thin plate spline (\$2\^{nd}\$ order derivatives)
+- spline with tension (\$1\^{st}\$ and \$2\^{nd}\$ order derivatives)
+- regularized spline (\$2\^{nd}\$ and higher order)
+- regularized spline with tension (derivatives of all orders with decreasing weight)
+- see the smoothness seminorms in
+  [Table 1](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/mitas_mitasova_1999_2005.pdf)
+- see example equations for \$R(.)\$
+  [here](https://spatialanalysisonline.com/HTML/index.html)
+:::
+
+[Note: Functions with \$2\^{nd}\$ order derivatives minimize curvatures]{.small}
+
+## Regularized spline with tension (RST)
+
+$$
+F(r) = T(r) + ∑ λ_j R(\varphi |r-r_j|)  \;    j=1,m
+$$
+
+- <!--<li>where $\rho =\varphi |r-r_j|$ -->
+- \$\\varphi\$ is the tension parameter and
+- \$\|r-r_j\|\$ is the squared distance between the unsampled and measured points.
+- minimizes seminorm with all derivatives with decreasing weight
+
+::: fragment
+[
+Spline tension rescales distances, it has similar effect to adjusting the range in kriging
+or the distance weight exponent in IDW
+]{.small}
+:::
+
+## Spline: tension parameter
+
+Tension controls the stiffness of the plate:
+
+- high tension: soft rubber sheet, short range
+- low tension: stiff steel plate, long range
+
+![](../images/spatial_interpolation/tension.webp){height="400"}
+
+## Spline: tension parameter
+
+![](../images/spatial_interpolation/spline_ten160_1mn.webp){height="230"}
+![](../images/spatial_interpolation/spline_ten40_1mn.webp){height="230"}
+![](../images/spatial_interpolation/spline_ten10_1mn.webp){height="230"}
+[
+]{.small}
+
+<ul>
+
+[
+]{.small}
+
+<li>
+
+High tension, short range of influence, soft rubber sheet,
+results in a rough surface with a peak or pit in each data point
+
+</li>
+<li>
+
+Low tension, long range of influence, stiffer steel plate,
+results in a smoother surface with possible overshoots.
+
+</li>
+<li>
+
+Note that tension is inverse of stiffness
+
+</li>
+
+
+</ul>
+
+[
+]{.small}
+
+## Spline: smoothing parameter
+
+Allows the surface to deviate from measured points
+
+$$F(x_i,y_i) = z(x_i, y_i) + \varepsilon(x_i,y_i)$$
+
+![](../images/spatial_interpolation/spline_smooth_springs.webp){height="280"}
+
+Reduces overshoots, smoothes out noise, improves numerical stability.
+It can be applied to individual points.
+
+## Spline: smoothing
+
+Smoothing controls the deviation from the data points, large smoothing results in trend surface \$T(x,y)\$
+
+![](../images/spatial_interpolation/smooth.webp){height="400"}
+
+[[Smoothing spline applied to concentrations
+of COVID-19 virus in wastewater](https://covid19.ncdhhs.gov/dashboard/wastewater-monitoring)]{.small}
+
+## Spline: smoothing
+
+Smoothing can be spatially variable
+
+![](../images/spatial_interpolation/spline_ten40_1mn.webp){height="340"}
+![](../images/spatial_interpolation/spline_smoothvar_1mn.webp){height="340"}
+
+## Spline implementations
+
+- Spline with tension: numerical solution supports carved streams, but here the
+  tension is too high
+- Explicit RST method: lower tension combined with smoothing reduce bias towards given points
+
+![](../images/spatial_interpolation/InttopogrF1e.webp){height="300"}
+![](../images/spatial_interpolation/IntRSTF1f.webp){height="300"}
+
+::: credit
+Figure from
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. In: P.Longley, M.F. Goodchild, D.J. Maguire, D.W.Rhind (Eds.), GIS: Principles, Techniques, Management and Applications, GeoInformation International, Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+:::
+
+## Interpolation with anisotropy
+
+Anisotropic tension: rescaling distances in a given direction
+changes the range of influence in this direction, leading to anisotropic pattern in the resulting surface
+
+![](../images/spatial_interpolation/spline_anisotr_streamHK.webp){height="360"}
+
+::: credit
+Data from
+Genereux, D.P., S. Leahy, H. Mitasova, C.D. Kennedy, and D.R. Corbett, 2008,
+Spatial and temporal variability of streambed hydraulic conductivity in West Bear Creek, NC,
+J. Hydrology, 358, p. 332-352
+:::
+
+## Interpolation from profiles
+
+- GPS-based sensors: dense sampling along a line
+- use anisotropy to rescale distances between profiles, minimize artifacts
+
+![](../images/spatial_interpolation/spline_anisotr_beachprofiles.webp){height="360"}\
+[Better alternative is to map the beach with a drone using structure from motion]{.small}
+
+## Interpolation accuracy
+
+- Effect of smoothing: deviations from given points
+  $$ dz (x,y) = z' (x,y) – z (x,y) $$
+
+  [where \$z'\$ is the interpolated value and \$z\$ is the given value ]{.small}
+
+::: incremental
+- Predictive accuracy: crossvalidation error
+  $$e_z (x,y) = z' (x,y) – z_o (x,y)$$
+
+  ::: fragment
+  [where \$z'\$ is the interpolated and \$z_o\$ is the given value in a point that was omitted
+  from the set of points used for the interpolation.
+  n-interpolations are performed, each time omitting one point in which \$e_z\$ is computed:
+  also called
+  [leave-one-out cross-validation (LOOCV)](https://en.wikipedia.org/wiki/Cross-validation_(statistics))
+  ]{.small}
+  :::
+- Artifacts, bias can be found using histograms, aspect maps, curvatures
+:::
+
+## Interpolated surface deviations
+
+Deviations map for smoothing 0.1 and 10
+
+![](../images/spatial_interpolation/devism01_3d.webp){height="350"}
+![](../images/spatial_interpolation/devism10_3d.webp){height="350"}
+
+[Color maps of differences between the given and interpolated values draped
+over the DEMs]{.small}
+
+## Interpolated surface predictive errors
+
+Map showing spatial pattern of predictive errors
+
+![](../images/spatial_interpolation/crossval2d.webp){height="350"}
+![](../images/spatial_interpolation/crossval3d.webp){height="350"}
+
+[Map of differences between the interpolated and given values in a point that was omitted
+from the set of points used for the interpolation (leave one out cross-validation), shown with
+given set of points and draped over DEM.]{.small}
+
+## Solutions for large data sets
+
+- Measured point data often include thousands to millions of points (point clouds)
+- To compute the coefficients of interpolation function we need to solve a system
+  of \$n\$ linear equations, where \$n\$ is number of given points.
+
+::: incremental
+- To keep \$n\$ small we compute interpolation locally with optimized search
+  or apply segmented processing
+:::
+
+## Segmented processing
+
+- Segmented processing splits the region into rectagular segments
+
+::: incremental
+- each rectangular segment has approximately same number of measured points
+- interpolation is performed for all grid points within the segment
+- interpolation function is computed
+  using measured points within the segment and its neighborhood
+:::
+
+## Quadtree segmentation
+
+- if the number of points within a rectangle is larger than given maximum, it is split
+  into 4 smaller rectangles.
+
+::: incremental
+- dynamic search window is used to find overlapping points to ensure smooth connection of segments
+:::
+
+![](../images/spatial_interpolation/quadtreeseg.webp){height="350"}
+![](../images/spatial_interpolation/segm_overlapwindow.webp){.fragment height="350"}
+
+## Quadtree segmentation
+
+Interpolation of a river bathymetry using quadtree segmentation
+
+![](../images/spatial_interpolation/comput.webp){height="400"}
+
+## Oversampling in point measurements
+
+Automated point data acquisition often leads to large data sets with redundant points.
+Examples:
+
+::: incremental
+- point clouds acquired by lidar
+- point data along profile collected automatically by GPS
+- scanned contours converted to points
+:::
+
+![](../images/geomorph_terrain/points_lidar_gps.webp){height="250"}
+
+## Point density reduction
+
+::: incremental
+- Can we interpolate a 2D grid if we have points with identical \$x,y\$ but different \$z\$?
+- How do we define identical?
+- minimum distance at which two points
+  are considered two independent measurements
+  (usually horizontal accuracy of the measured data)
+:::
+
+\
+
+::: fragment
+We can eliminate points where \$d\_{i,j} \> d\_{min}\$, usually \$d\_{min}\$ is a function
+of data accuracy and grid resolution, often leading to much faster computation
+while preserving the level of detail.
+:::
+
+## Optimized subsampling
+
+If the density of points along contours is high, spline with high tension leads
+to steps along contours. Solution:
+
+- Subsample points based on distance and shape.
+- Example: reduction from 40,000 to 3000 points - no visible change in isoline geometry
+
+![](../images/spatial_interpolation/spline_from_contours_segm.webp){height="340"}
+
+## Interpolation with optimized subsampling
+
+Point reduction and lower tension improves the result,
+while computation is 10-times faster with no artifacts
+
+![](../images/spatial_interpolation/spline_from_contours.webp){height="350"}
+
+[Subsampling lidar point clouds: 50-90% points can be often removed leading
+to much faster interpolation and fewer artifacts]{.small}
+
+## Multivariate spline interpolation
+
+- Given \$m\$ points measured in 3D space, find such trivariate spline function
+  \$F(x,y,z\$) that for each \$i=1,m\$
+  $$
+    w_i=F(x_i,y_i,z_i)
+$$
+- and compute \$w_k=F(x_k,y_k,z_k)\$ in 3D grid points
+
+::: incremental
+- Similarly for points measured in 4D space (3D + time): \$w_i=F(x_i,y_i,z_i,t_i)\$
+- we use the quadvariate spline to compute a 4D grid (or a series of 3D grids)
+:::
+
+## Trivariate Interpolation: volume
+
+Nitrogen concentrations \$w_i\$ in the Chesapeake Bay sampled at points \$(x_i,y_i,z_i)\$
+with different depths
+
+![](../images/spatial_interpolation/chesapsites.webp){height="360"}
+![](../images/spatial_interpolation/chesap_midtens.webp){height="360"}
+![](../images/spatial_interpolation/chesaplg.webp){height="280"}
+
+## Trivariate Interpolation: tension
+
+Impact of tension on the volume model: high to low
+
+![](../images/spatial_interpolation/chesap_hightens.webp){height="220"}
+![](../images/spatial_interpolation/chesap_midtens.webp){height="220"}
+![](../images/spatial_interpolation/chesap_lowtens.webp){height="220"}
+
+::: credit
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. GeoInformation International, Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+:::
+
+## Trivariate Interpolation: tension
+
+Impact of tension on the volume model
+
+![](../images/spatial_interpolation/tension3d.webp){height="320"}
+![](../images/spatial_interpolation/chesaplg.webp){height="200"}
+
+[High tension: local maxima or minima at given points; low tension: smooth pattern
+with potential "overshoots" ]{.small}
+
+::: credit
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. GeoInformation International, Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+:::
+
+## Trivariate Interpolation to 2D grid
+
+- Interpolation of 2D grid with influence of third variable
+- Given \$m\$ points \$(x_i,y_i,z_i,w_i)\$ where \$z_i = F_1 (x_i,y_i)\$
+  find such \$F_2(x,y,z)\$ that for each \$i=1,m\$
+  $$
+    w_i=F_2(x_i,y_i,z_i)
+$$
+- then compute \$w_k=F_3(x_k,y_k)\$ at \$F_1 \\cap F_2\$
+
+::: incremental
+- [
+  Example: \$w_i\$ is precipitation measured at locations \$x_i,y_i\$ at ground elevation \$z_i\$.
+  \$F_1\$ is represented by a DEM, \$F_2\$ is an interpolated precipitation volume (voxel model)
+  that passes through the points \$(x_i,y_i,z_i,w_i)\$. \$F_3\$ is a bivariate function represented
+  as a 2D precipitation grid which is an intersection of a DEM and the interpolated precipitation volume \$F_2\$
+  ]{.small}
+- [Statistical approach of the method is described in
+  Hutchinson, MF, 1995, Interpolating mean rainfall using thin plate smoothing splines, Int. Journal of Geographical Information Systems 9(4), 385-403.
+  and has been used to interpolate global climate maps ]{.small}
+- [See also
+  [Hofierka J., et al. 2002, Multivariate Interpolation of Precipitation Using Regularized Spline with Tension. TGIS 6(2), 135-150.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/TGIS2002_Hofierka_et_al.pdf)
+  ]{.small}
+:::
+
+## Trivariate Interpolation: precipitation
+
+NC mean annual precipitation with zoom into Western NC:
+bivariate interpolation and trivariate interpolation which includes influence of elevation
+
+![](../images/spatial_interpolation/spline_trivar_NCprecip.webp){height="350"}\
+[If sufficient data are available, the method captures increase of precipitation
+with elevation around Asheville and decrease of precipitation with elevation on the border with SC
+]{.small}
+
+## Trivariate Interpolation: precipitation
+
+Tropical South America mean annual precipitation using bivariate and trivariate interpolation
+
+![](../images/spatial_interpolation/xmsap2d.webp){height="340"}
+![](../images/spatial_interpolation/xmsapel.webp){.fragment height="340"}
+
+::: credit
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. GeoInformation International, Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+:::
+
+## Trivariate Interpolation: precipitation
+
+Tuning the influence of elevation on precipitation pattern through rescaling in the \$z\$-direction
+![](../images/spatial_interpolation/sapel.webp){height="380"}
+![](../images/spatial_interpolation/lgsaprecip.webp){height="150"}
+
+::: credit
+[Mitas, L., Mitasova, H., 1999, Spatial Interpolation. GeoInformation International, Wiley, 481-492.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/mitas_mitasova_1999_2005.pdf)
+:::
+
+## Quad-variate spline interpolation
+
+Dynamics of nitrogen concentrations during a year, based on monthly measurements
+
+![](../images/spatial_interpolation/chall4d.webp){height="360"}
+![](../images/spatial_interpolation/chesaplg.webp){height="260"}
+
+## Quad-variate spline interpolation
+
+Dynamics of groundwater contamination over 10 years
+
+![](../images/data_visualize/wellnew.webp){height="350"}
+![](../images/data_visualize/well456.webp){height="350"}
+
+## Summary
+
+- Spline interpolation and its parameters: tension and smoothing
+- Evaluating interpolation accuracy: deviations, crossvalidation
+- Special cases: contours, anisotropy
+- Processing large point data sets: segmentation, subsampling
+- Multivariate interpolation: volumes, topo-climatology, dynamic volumes

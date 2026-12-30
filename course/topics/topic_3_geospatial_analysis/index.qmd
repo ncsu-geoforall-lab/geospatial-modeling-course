@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [LECTURE:basicraster](lectures/lecture_3a.qmd)
-- [LECTURE:costsurfaces](lectures/lecture_3b.qmd)
+- [**Geospatial Analysis**: Basic raster operations](lectures/lecture_3a.qmd)
+- [**Geospatial Analysis**: proximity, buffers, cost surfaces](lectures/lecture_3b.qmd)
 
 ## Assignments
 
