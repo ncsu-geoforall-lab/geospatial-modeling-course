@@ -1,0 +1,58 @@
+---
+title: "Projects Fall 2024"
+aliases: 
+  - "/project_titles/fall2024.html"
+---
+
+## In-class Project Presentations
+
+- Matheus Jesus Ribeiro Araujo: Extreme events erosion analysis
+- Gunn Trevor: Mapping karst sinkholes using GIS
+- Gold Melissa: A Model of Tax Revenue Net Value in Raleigh, North Carolina with a Comparison To Median Income
+- Harper Hanna: Evaluating the Least Cost Path to Healthy Food Options in Southeast Raleigh
+- Skari Jack: Comparing the Thermodynamic Environment and Impacts of Hurricanes Frances and Jeanne
+
+## Project Titles
+
+<!-- <p> MEA582-601
+<ul> </ul>
+<p>GIS582-601 -->
+
+- Azmi Iffat: Identifying Locations with Optimal Solar Energy Potential in Cary, NC Using LiDAR
+- Angela Cline: Modeling a dam breach at Culmback Dam, Washington.
+- Drew Emerine: Hurricane Vulnerability and Mitigation in Western North Caroli
+- Evan Fisher: Analysis of Debris Flow Risk in Western North Carolina
+- Gold Melissa: A Model of Tax Revenue Net Value in Raleigh, North Carolina with a Comparison To Median Income
+- Griffith Jerry: Land Cover and Watershed impacts in Drowning Creek and Little River Watersheds, NC
+- Gunn Trevor: Mapping karst sinkholes using GIS
+- Hale Mason: Radon-222 Contamination in Private Wells in Eastern Wake County
+- Harper Hanna: Evaluating the Least Cost Path to Healthy Food Options in Southeast Raleigh
+- Hester Emma: Determining the Least Cost Path from Centennial Campus to Carter Finley Stadium Introduction
+- Jin, James: Least Cost Path Hiking Trail
+- Lora, Eddy: Investigation of site of earthen dam on North Mills River Henderson County, NC
+- Mansfield, Molly: Jersey Shore Flooding/Sea Level Rise
+- McKenna, Molly: Grayscale Flood maps using Kalpana and GRASS
+- Metzger, Stephen:
+- Nicholson, John: Assessing Solar Energy Potential near the South End Neighborhood
+- Page Thomas: Temperature and Salinity Variations in the Chesapeake Bay: Interpolation of Continuous Environmental Data
+- Pelt Katie: Assessing the Extent of the Harvard Tidewater Glacier in Alaska
+- Rose, Will: Sandridge in Currituck and Camden Counties
+- Skari Jack: Comparing the Thermodynamic Environment and Impacts of Hurricanes Frances and Jeanne
+- Tickle Ashley: The Rise of Seas and Humans
+- Trip Benton: Utilizing the Clay Foundation Model and Sentinel-2 Imagery for Urban Growth Monitoring in Johnston County, North Carolina
+- Young Sky: Geospatial Modeling and Analysis of Wild Horse and Burro Elevation Data
+- Ziegler Erin: Using LIDAR to Identify Vegetation Encroachment of Utility Easements in Wake County, North Carolina
+
+<!-- <p>
+MEA582_001
+<ul> -->
+<!-- <li>Ali,Muhammad Shehzaib Anjum : The increased risk of Wildfires on a Warming Earth -->
+<!-- </ul> -->
+<!-- <p>GIS582_001
+<ul>
+</ul>
+-->
+<!--
+get the previous topics using (-h: - - no-filename)
+grep -hE "<h3>" project_titles/* | sort | uniq
+-->

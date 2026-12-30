@@ -1,0 +1,55 @@
+---
+topic: "Topic 5B: Geomorphometry"
+title: "5.B Spatial and temporal terrain analysis"
+date: "3/1/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "3/10/2027"
+---
+
+Outline:
+
+- summary parameters: volumes, surface areas
+- first and second order point parameters: general approach
+- methods for slope, aspect and curvatures using polynomial and spline approximation
+- combining parameters to map landforms and terrain features
+- computing parameters from noisy data, accuracy and uncertainty, scale and level of detail
+- raster time series analysis, quantification of coastal change
+
+## Lecture
+
+[Lecture slides: Basic topographic analysis](lectures/lecture_5b.qmd)
+
+Supplemental materials:
+
+- [Basic Landscape Analysis,](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-3-319-89303-7_6)
+  chapter from Petrasova et al., 2018, Tangible Modeling with Open Source GIS. Second edition. Springer.
+  [Available through NCSU library](https://link-springer-com.prox.lib.ncsu.edu/book/10.1007/978-3-319-89303-7)
+  or [through Springer](https://link.springer.com/book/10.1007%2F978-3-319-89303-7)
+- [Jasiewicz, J., Stepinski, T., 2013, Geomorphons - a pattern recognition approach to classification and mapping of landforms, Geomorphology, vol. 182, 147-156 (DOI: 10.1016/j.geomorph.2012.11.005)](https://doi.org/10.1016/j.geomorph.2012.11.005)
+- [Petras V., Newcomb D.J., Mitasova, H., 2017, Generalized 3D fragmentation index derived from lidar point clouds, Open Geospatial Data, Software and Standards 2(9), DOI: 10.1186/s40965-017-0021-8](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0021-8)
+- [Montgomery K., et al. 2020. Measures of Canopy Structure from Low-Cost UAS for Monitoring Crop Nutrient Status. In: Drones 4(3).](https://doi.org/10.3390/drones4030036)
+- [GIS-based Analysis of Coastal Lidar Time-Series,](https://link-springer-com.prox.lib.ncsu.edu/book/10.1007%2F978-1-4939-1835-5) Springer Brief booklet by Hardin et al., available through NCSU library
+  or [through Springer](https://link.springer.com/book/10.1007%2F978-1-4939-1835-5).
+- [Starek, M.J., et al. 2013, Space-Time Cube Representation of Stream Bank Evolution Mapped by Terrestrial Laser Scanning, IEEE Geoscience and Remote Sensing Letters 10(6), p. 1369-1373, PP(99), DOI 10.1109/LGRS.2013.2241730](https://ieeexplore.ieee.org/abstract/document/6469163),
+  [pdf](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/MJ_Starek_Revision_GRSL-00540-2012.pdf)
+- Original lecture: [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ltopoanal.ppt), videos:
+  [Gradient parameters](https://youtu.be/nVFxj-sSNY4),
+  [Curvature parameters](https://youtu.be/sIhzzKyRfsI),
+  [Elevation time series](https://youtu.be/0bbcis1PVxY).
+
+## Assignment B
+
+- Approach:
+  [GRASS solution](assignments/grass_terrain_analysis.qmd),
+  [ArcGIS Pro solution](assignments/arcpro_terrain_analysis.qmd)
+- [Comments/answers to HW questions](../../faq.qmd#terrain_analysis)
+
+<!-- -->
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](assignments/grass_terrain_analysis.qmd),
+    [ArcGIS Pro solution](assignments/arcpro_terrain_analysis.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#terrain_analysis)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/5AB%20-%20Geomorphology/README.md)

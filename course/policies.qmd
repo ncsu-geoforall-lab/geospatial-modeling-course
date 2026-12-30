@@ -1,0 +1,372 @@
+---
+title: "Course Policies and Logistics"
+aliases: 
+  - "/policies.html"
+  - "/intro.html"
+  - "/logistics.html"
+---
+
+This document covers how the course runs day to day. It is not the syllabus.
+The official course syllabus is published through NC State's Class Search tool
+and posted in Moodle. Where the two documents overlap, the syllabus governs.
+For the course overview, see the [course page](../index.qmd).
+
+## Instructors and Communication
+
+**Caitlin E. Haedrich, PhD**, Center for Geospatial Analytics, see
+[personal webpage](https://chaedri.github.io/)\
+chaedri@ncsu.edu, office hours by appointment; prefer Tuesdays
+
+**Corey T. White, PhD**, Center for Geospatial Analytics, see
+[CGA page](https://cnr.ncsu.edu/geospatial/people/corey-white/)\
+ctwhite@ncsu.edu, office hours by appointment
+
+Use the Moodle forum for anything about assignments, software, or data, since
+the answer usually helps more than one person. Use email for anything personal
+or time sensitive, and put GIS582 in the subject line.
+
+## Course Website and Moodle
+
+The course website at
+<https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/>
+holds the schedule, lectures, assignments, and data links. The source is at
+[GitHub](https://github.com/ncsu-geoforall-lab/geospatial-modeling-course)
+and the material is licensed CC BY-SA 4.0.
+
+To manage your HW reports and project material we will use Moodle.
+Upload your HW report as PDF file `LastnameFirstname_HW#.pdf`
+(for example `SmithJohn_HW3.pdf`) on Moodle site by 11pm on the due date.
+
+You will also use Moodle to post your project proposal, interim report, presentation and
+a final paper as well as any additional material that you would like to share (videos, demos, data, google maps).
+
+Moodle Forums are set up to introduce yourself, post your questions about assignments and discuss your projects.
+
+## Grading
+
+60% homework assignments, 40% project.
+100 points is the maximum number of points (total + extra credits) achieved in class.
+Extra credits are given for innovative solutions,
+creativity in problem solving and extensions to given tasks.
+Points are taken off for late submissions.
+
+| Grade | Course and each HW |
+|-------|--------------------|
+| Max   | 100                |
+| A+    | 97                 |
+| A     | 93                 |
+| A-    | 90                 |
+| B+    | 87                 |
+| B     | 83                 |
+| B-    | 80                 |
+| C+    | 77                 |
+| C     | 73                 |
+
+## Assignments
+
+In the assignments you will be performing similar geospatial analyses
+in two different software packages - GRASS and ArcGIS Pro.
+*Both* GRASS and ArcGIS Pro solutions are required,
+described in a single paper (more details see below).
+Step-by-step instructions are provided, but it is your task to explain
+what is being done in terms of methods and results,
+based on the lectures, manual pages and other on-line resources.
+
+### Report
+
+- For each topic (as indicated in the schedule) you will submit a brief paper
+  with min. 800 word text and 2 or more pages of graphics
+- Required paper sections:
+  1.  Introduction: task, problem, background, importance, motivation
+  2.  Methods: general description of methods and concepts, do not repeat instructions
+      and do not discuss software issues here - this section should be software independent, common for
+      both ArcGIS and GRASS and equations for methods should be included where appropriate.
+      In this section you should demonstrate that for the given step-by-step instructions
+      you were able to explain what methods are being used to solve the given problem
+  3.  Results: images, maps, graphs, tables with comments, focus on what is interesting in the data
+      and the derived maps, how does the method used influence the results.
+      Include answers to questions in this section.
+  4.  Discussion: was there anything unexpected or problematic in the results?
+      Were there any issues related to the methodology? Also discuss the software issues,
+      including fixes and suggestions for improvements here.
+  5.  Conclusion: 1-2 sentences what you have learned
+  6.  References where appropriate
+- Please read detailed [Report guide](report_guide.qmd)
+  created specifically for this class.
+- Sample paper formatting for
+  [MS Word (DOCX)](resources/word_report_template.docx),
+  [LibreOffice (ODT)](resources/libreoffice_report_template.odt)
+  (view online in [rollApp](https://www.rollapp.com/rollmyfile/10oKEs1bF6GLWfXbVAULDCmv8E4rw9TPbrzLY9Fp)), and
+  [LaTeX](resources/latex_report_template.tex)
+  (open online in [Overleaf](https://www.overleaf.com/docs?snip_uri%5B%5D=https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/resources/latex_report_template.tex&snip_uri%5B%5D=https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/resources/report_template_image.png&rich_text=true);
+  register using NCSU email).
+  <!--<a href="sample_report.pdf">pdf</a>,-->
+  Do not use the text from this example, it is for formatting only!
+- Note that the submitted report should be in PDF, use naming convention
+  `LastnameFirstname_HW#.pdf`.
+- You can find some helpful hints from past semesters in
+  [**Comments/answers to HW questions**](faq.qmd).
+- Upload your assignment papers on Moodle site
+  according to the instructions above.
+- Although the HW papers are short they should be written in a style suitable for scientific publication.
+  <!--        To learn more about the structure of a scientific paper please read the first 10 pages of this document about the
+          <a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/understanding_the_publishing_process.pdf">Publishing process</a>-->
+
+## Project
+
+See [Projects page](projects.qmd).
+
+## Software
+
+Install GRASS and ArcGIS Pro software following the instructions below.
+Note that ArcGIS is available to students through the university.
+GRASS is available to anybody and you can continue using it
+on your computer after you graduate.
+
+### GRASS
+
+- Free and open source package GRASS
+  ([official website](https://grass.osgeo.org/))
+- **Microsoft Windows**:
+  - use the stand-alone installer package
+    [GRASS 8.5.0](https://grass.osgeo.org/download/windows/).
+- **macOS**:
+  - Download GRASS 8.5.0 binaries from
+    [GRASS for Mac website](https://grass.osgeo.org/download/mac/)
+    and follow their instructions about running it from /Applications folder and
+    about first time opening GRASS.
+    <!--
+                <li>
+                    Alternatively, if you use <a href="https://brew.sh/">Homebrew</a>,
+                    you can use tap from <a href="https://github.com/OSGeo/homebrew-osgeo4mac">OSGeo</a>.
+                    In terminal, execute:
+                    <pre>brew tap osgeo/osgeo4mac
+    brew install numpy
+    brew install liblas --build-from-source
+    brew install grass7 --with-liblas</pre>
+                </li>
+    -->
+- **Linux**:
+  - [GRASS packages](https://grass.osgeo.org/download/linux/)
+    are available in software repositories
+- use available resources to learn about GRASS
+  - <!-- these two items need updates to 8.2 - e.g. GUI icons explanations does not match the screenshot
+              <li>
+                  use
+                  <a href="https://grass.osgeo.org/grass-stable/manuals/wxGUI.html">GUI help page</a>
+                  to learn how to work with the software using graphical user interface (GUI)
+              </li>
+              <li>
+                  use
+                  <a href="https://grass.osgeo.org/grass-stable/manuals/full_index.html">modules' manual pages</a>
+                  to understand modules (tools) and their options
+              </li>
+  -->
+    find [GRASS tutorial](https://grass-tutorials.osgeo.org/) for a topic you want
+    to learn about
+  - use [GRASS Quickstart](https://grass.osgeo.org/grass-stable/manuals/helptext.html) to learn how to get started
+  - use [GRASS 8.5.0 Reference Manual](https://grass.osgeo.org/grass-stable/manuals/index.html)
+    to access Introductions and Manuals for GRASS tools
+  - follow
+    [Geospatial Modeling with GRASS 8.4.0 videos](https://www.youtube.com/watch?v=kktp5gZLLCk&list=PLiNYVMuYqTHUZUa7t3874sBfWAuNMj4pZ) for assignments in GIS582
+  - see also [Open Source GIS: A GRASS GIS Approach](https://www.grassbook.org)
+    book which is available in printed and electronic form in NCSU libraries. It was written for GRASS6
+    but covers most of the assignments
+  - if you already know ArcGIS, you may want to have a look at
+    [Terminology comparison between ArcGIS and GRASS GIS](https://grasswiki.osgeo.org/wiki/Terminology_comparison_between_ArcGIS_and_GRASS_GIS)
+    <!--
+                    and
+                    <a href="https://grasswiki.osgeo.org/wiki/GRASS_GIS_for_ArcGIS_users">GRASS GIS for ArcGIS users</a> wiki pages (feel free to edit them)
+    -->
+  - explore various freely available video tutorials
+    [GRASS 8.0 Tutorials](https://www.youtube.com/playlist?list=PLSCH2IXZ2pHrUXXuOK7EBKWmMD7i6CTA-)
+    <!--<a href="https://www.youtube.com/channel/UCGc2WhP6M-rbgWItGriMexg">GRASS GIS Tutorials (Uses Older Version of GRASS)</a>
+                    or
+                    <a href="https://grasswiki.osgeo.org/wiki/Category:Videos">on GRASS GIS User wiki</a>-->
+  - or just learn when doing the first
+    [GRASS assignment](topics/topic_1_data_intro/assignments/grass_data_acquisition.qmd)
+
+### ArcGIS
+
+- ArcGIS Pro - Request AGOL account and download latest ArcGIS Pro software from the
+  [NCSU Software Licensing Management page](https://software.ncsu.edu)
+  (NCSU students only, read the licensing conditions)
+- Use [ESRI Academy (Formerly ESRI virtual campus)](https://www.lib.ncsu.edu/gis/virtcamp.html), available at NCSU,
+  to learn the software
+- Use help pages to understand tools and their options
+
+## How to Write an Issue(bug) Report {#issue_report}
+
+Please use the following template when submitting software specific issues.
+
+- **Subject/Title**
+  - Short description of the issue
+
+<!-- -->
+
+- **Describe the Bug**
+  - A clear and concise description of what the bug is.
+
+<!-- -->
+
+- **To Reproduce**
+
+  Steps to reproduce the behavior:
+
+  1.  Go to '...'
+  2.  Click on '....'
+  3.  Scroll down to '....'
+  4.  See error
+
+<!-- -->
+
+- **Expected Behavior**
+  - A clear and concise description of what you expected to happen.
+
+<!-- -->
+
+- **Screenshots or Video**
+  - If applicable, add screenshots or video to help explain your problem.
+
+<!-- -->
+
+- **System Description**
+
+  *Please complete the following information:*
+
+  - OS: \[e.g. Windows 10, macOS 10.15, Ubuntu 20.04\]
+  - GRASS version or ArcPro version: \[e.g. 8.5.0, 2.8.3\]
+
+<!-- -->
+
+- **Additional Context**
+
+  Add any other context about the problem here.
+
+## Data
+
+<!--
+Data are provided at three hierarchical levels:
+<ul>
+   <li>entire NC state with raster data at 500m resolution: region nc_500m</li>
+   <li>South-west Wake County with raster data at resolutions 30m-10m: region swwake_10m</li>
+   <li>small watershed in rural area with data resolutions of 1m-3m: rural_1m</li>
+   <li>See more at <a href="https://grassbook.org/datasets/datasets-3rd-edition/">GRASSbook datasets description</a></li>
+</ul>
+-->
+
+- Sample GRASS dataset:
+  - The dataset is provided during installation of GRASS on MS Windows under the name North_Carolina.
+  - If you don't have it, start GRASS. In the data management window,
+    click the icon *Download sample project to current database* and
+    select *Complete North Carolina dataset*, click *Download*,
+    close when finished. You should see a project *nc_spm_08_grass7* in your database.
+    See also
+    [GRASS Quickstart](https://grass.osgeo.org/grass-stable/manuals/helptext.html)
+    and [Screen capture for MS Windows](images/GRASS8.2_download_nc_sample_dataset.webm)
+  - <!-- add link to slides with screenshots and/or video - THIS MAY BE HARD TO DO WITHOUT VIDEO! -->
+    Alternatively, you can download and unzip
+    [*nc_spm_08_grass7*](https://grass.osgeo.org/sampledata/north_carolina/nc_spm_08_grass7.zip) into the *grassdata* directory and then start GRASS - you should see the dataset
+    in the Data catalog.
+    In this case it is **important** to make sure that your unziping software does
+    not create additional directory with the same name, e.g. on MS Windows make sure that you do not get
+    *nc_spm_08_grass7\\nc_spm_08_grass7*.
+- <!-- Fatra needs to be made https or we need to move downloads to github or google drive or some other cloud storage -->
+  <!-- <li>Sample ArcGIS Pro geodatabase <a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/gdbs.zip"> <em>gdbs.zip</em></a></li> -->
+  Sample ArcGIS Pro geodatabase [*gdbs.zip*](https://drive.google.com/file/d/1sWjiKpImy8IZgzdSdGLogglsjR3y68jN/view?usp=sharing)
+  - Create *arcdata* directory e.g. C:\\Users\\myname\\Documents\\arcdata
+  - After downloading, unpack ArcGIS geodatabase into *arcdata* directory
+
+<!--
+<p>
+Instructions:
+<ul>
+    <li>Create folders for your GIS data in a directory where you have permissions to write, for example:
+        <ul>
+            <li>MS Windows: C:\Users\myname\Documents\grassdata and C:\Users\myname\Documents\arcdata</li>
+            <li>Mac OS or Linux: ideally in your home directory, e.g. /home/myname/Documents/grassdata</li>
+        </ul>
+    </li>
+    <li>After downloading, unpack ArcGIS geodatabase into arcdata folder and, if using GRASS version &lt 8,
+    copy GRASS location into grassdata folder</li>
+    <li><strong>Important:</strong> make sure that your unziping software does
+    not create additional directory with the same name, e.g. on MS Windows make sure that you do not get nc_spm_08_grass7\nc_spm_08_grass7.
+    </li>
+</ul>
+
+<b>North Carolina data needed for assignments: </b><br>
+<a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/nc_spm_08_grass7.zip">
+GRASS LOCATION in State Plane, meters: nc_spm_08 (150MB),</a> <br>
+<a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/ncrast_geodatabase_08_31_09.zip">
+ArcGIS geodatabase, raster (53MB),</a>,
+<a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/ncshape_geodatabase02_15_10.zip">
+ArcGIS geodatabase, shape elevation for MR lidar stored as attribute (64MB) </a><br>
+GRASS MAPSET needed later for Temporal Terrain Analysis:<br>
+<a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/NagsHead_series.zip">
+ NagsHead time series</a>, requires LOCATION in NC State Plane, meters<br>
+Optional data sets for optional tasks in the assignments or for a project:
+<ul>
+    <li><a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/nc_ll.zip">GRASS LOCATION in Geographic coordinates WGS84. (55MB),</a>
+    <li><a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/nc_spf.zip">GRASS LOCATION in State Plane coordinates, in feet (8MB),</a>
+<a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/nc_utm18.zip">GRASS LOCATION in UTM18, meters - to be added</a> <br>
+    <li><a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/0793_016.las.zip">2013 Raleigh lidar survey, tile 073_016, point cloud in las format (22MB)</a>,
+    <li><a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/data/0793_016_xyzirnc_ncspf.zip">in asci xyzirnc format (22MB)</a>
+</ul>
+-->
+You can find additional data for your project in this list of [data repositories](resources/data_providers.qmd).
+
+## Attendance
+
+In the on-campus section, attendance is recommended.
+<!-- see also
+    <a href="https://policies.ncsu.edu/regulation/reg-02-20-03">
+    attendance regulations and university definitions of excused absences</a>-->
+
+## Academic Integrity
+
+Students are bound by the
+[Code of Student Conduct](https://policies.ncsu.edu/policy/pol-11-35-01),
+see also the
+[academic integrity overview](https://studentconduct.dasa.ncsu.edu/academic-integrity-overview/).
+
+Don’t cheat (e.g. use other person’s results),
+but you are encouraged to *collaborate and help each other with advice,*
+for example, through the message board.
+
+## Use of Large Language Models
+
+The use of LLMs (i.e., ChatGPT, Gemini, Claude, etc.) in this course is permitted
+for the purposes of completing assignments and projects.
+However, the use of LLMs for the purposes of completing exams is strictly prohibited. Students are also required
+to cite the use of LLMs in their assignments and projects. Failure to do so will result in a violation of the
+courses academic integrity policy.
+
+Students are also to be aware that the use of LLMs in this course is not a substitute for learning the material.
+Assignments and projects must be properly cited and contain no plagiarized materials.
+
+## Accommodations
+
+Reasonable accommodations are made for students with documented disabilities.
+Register with the [Disability Resources Office](https://dso.dasa.ncsu.edu/)
+and provide the accommodation letter as early in the semester as possible so
+arrangements can be made.
+
+## Student Support
+
+- [Counseling Center](https://counseling.dasa.ncsu.edu/)
+- [Academic Success Center](https://asc.dasa.ncsu.edu/)
+- [Pack Essentials](https://dasa.ncsu.edu/students/pack-essentials/) for food,
+  housing, and financial support
+- [NC State Libraries](https://www.lib.ncsu.edu/)
+- [OIT Help Desk](https://help.ncsu.edu/) for computing problems
+
+## Course Evaluations
+
+ClassEval opens near the end of the semester. The comments are read and used
+to improve the course.
+
+## Changes to This Document
+
+Anything that changes after the start of the term will be announced in Moodle
+and updated here. Changes to grading, assessment structure, course structure, or
+delivery will be communicated in writing at the time of the change.

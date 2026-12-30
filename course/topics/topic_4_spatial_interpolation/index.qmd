@@ -1,0 +1,27 @@
+---
+title: "4. Spatial Interpolation"
+description: "4.A Spatial interpolation: methods; 4.B Spatial interpolation: splines"
+order: 4
+aliases: 
+  - "/topics/spatial_interpolation.html"
+---
+
+## Content
+
+- [4.A Spatial interpolation: methods](part_a_interpolation_methods.qmd)
+- [4.B Spatial interpolation: splines](part_b_interpolation_splines.qmd)
+
+## Slides
+
+- [LECTURE:spatial_interp_methods](lectures/lecture_4a.qmd)
+- [LECTURE:spatial_interp_splines](lectures/lecture_4b.qmd)
+
+## Assignments
+
+- [Homework 4. A and B](assignments/assignment_4.qmd)
+  - [GRASS: Spatial interpolation and approximation I: methods](assignments/grass_interpolation_1.qmd)
+  - [GRASS: Spatial interpolation and approximation II: splines](assignments/grass_interpolation_2.qmd)
+  - [ArcGIS Pro: Spatial interpolation and approximation I: methods](assignments/arcpro_interpolation_1.qmd)
+  - [ArcGIS Pro: Spatial interpolation and approximation II](assignments/arcpro_interpolation_2.qmd)
+  - [ArcGIS: Spatial interpolation and approximation I: methods](assignments/arcgis_interpolation_1.qmd)
+  - [ArcGIS: Spatial interpolation and approximation II](assignments/arcgis_interpolation_2.qmd)

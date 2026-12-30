@@ -1,0 +1,518 @@
+---
+title: "Geospatial Analysis I: global, zonal and focal operations, map algebra"
+aliases: 
+  - "/grass/map_algebra.html"
+---
+
+Resources:
+
+- [GRASS overview and manual](https://grass.osgeo.org/grass-stable/manuals/index.html)
+- [Recommendations](../../topic_1_data_intro/assignments/grass_data_acquisition.qmd#commands)
+  and [tutorial](../../topic_1_data_intro/assignments/grass_intro.qmd)
+  how to use GUI from the first assignment
+
+<!-- TODO
+- try to redefine below into larger meaningful examples
+- improve the SRTM difference example to show the impact of 0, null on univar
+- test and improve the MASK examples
+-->
+
+To run [r.mapcalc]{.module} expressions, you can either
+run the entire command in the GUI *Console*, or in case of any
+problems, type or copy the expression (without the [r.mapcalc]{.module}) in the GRASS Raster Map Calculator
+which can be launched from *Layer Manager* toolbar.
+
+Text file with color rules:
+
+- <!-- <li><a href="data/rastcomposite_color.txt">rastcomposite_color.txt</a></li> -->
+  [srtmneddiff_color.txt](data/srtmneddiff_color.txt)
+
+## Start GRASS
+
+Create a new mapset (called e.g. assignment3 or HW_map_algebra) in *nc_spm_08_grass7* project and
+change working directory:\
+*Settings* \> *GRASS working environment* \> *Change working directory* \> select/create any directory\
+or type `cd` (stands for change directory) into the GUI
+*Console* and hit Enter:
+
+``` bash
+cd
+```
+
+Download text file with color rules "srtmneddiff_color.txt" (see above)
+to the selected directory. Now you can use the commands from the assignment requiring the text file
+without the need to specify the full path to the file.
+
+## Compute and map summarry statistics
+
+<!-- p.90
+Compute areas for each category at two different resolutions.
+<p>
+<span class="question">Are the area results computed at different resolutions equal? </span>
+Copy and paste the report from the output window or
+save the report in a text file: <em>Output window</em> > <em>Save</em>.
+Use fixed width font (e.g., Courier, Andale Mono  in your report to preserve formatting).
+
+<pre><code>
+g.region raster=landuse96_28m res=12 -ap
+r.report landuse96_28m unit=c,h,p
+g.region raster=landuse96_28m res=30 -ap
+r.report landuse96_28m unit=c,h,p
+</code></pre>
+
+<p>
+Compute areas for each category of land use for each zipcode.
+In your report compare land use distribution in 27601 Raleigh with 27511 Cary.
+Include only the relevant part of the table in your report.
+
+<pre><code>
+g.region rast=landuse96_28m -p
+r.report zipcodes,landuse96_28m unit=h,p
+</code></pre>
+-->
+
+Compute zonal statistics maps representing
+average slope for each basin, often needed for hydrologic modeling.\
+Add legends using *Add map elements* in Map Display toolbar.
+Reminder: [d.out.file]{.module} means Save to graphics file for your report.
+
+``` bash
+g.region raster=slope -p
+r.stats.zonal base=basin_50K cover=slope method=average output=slope_avgbasin
+r.colors slope_avgbasin color=gyr
+d.rast slope_avgbasin
+d.legend slope_avgbasin at=90,50,5,8
+d.vect streams color=15:25:110
+d.vect streets_wake color=grey
+d.out.file slope_avgbasin
+```
+
+Compute zonal statistics maps representing most common land use for each basin.\
+To get the best result, make sure you use all the flags from the example below.
+
+``` bash
+g.region raster=landuse96_28m -p
+r.mode base=basin_50K cover=landuse96_28m output=landuse96_modebasin
+d.rast landuse96_modebasin
+d.vect streams
+d.legend landuse96_modebasin at=40,20,2,5 -n -f -c
+d.out.file landuse96_modebasin
+```
+
+[What is the most common land use in the two basins with the steepest average slope?]{.question}
+You can use map query or map algebra to find out the naswer.
+
+## Apply neighborhood operators and map algebra
+
+<!-- p.127<br> -->
+
+### Map land use diversity
+
+Use neighborhood operator to compute land use diversity map and create a map of locations
+with the most homogeneous (single category) landuse where a land use diversification could be beneficial
+(e.g. by planting trees). Use 7x7 cells window to find areas which have single landuse within 200x200m.\
+<!--<span class="question">Explore how different sizes of the neighborhood used alter the results and why?</span><br>-->
+
+First, remove all previously added map layers from the *Layer Manager*, then compute
+and display the land use diversity map.
+Adjust the legend size and placement as needed using right click and mouse.
+
+``` bash
+d.erase
+g.region raster=landuse96_28m -p
+r.neighbors landuse96_28m output=lu_divers method=diversity size=7
+d.rast lu_divers
+d.legend lu_divers at=90,70,5,8 -v
+d.vect streets_wake co=white
+r.report lu_divers unit=p
+d.out.file lu_diversity_map
+```
+
+Use map algebra to extract the single category areas
+and find out the area totals for each category using the report tool.
+
+``` bash
+r.mapcalc "landuse_1cat = if(lu_divers == 1, landuse96_28m, null())"
+r.colors landuse_1cat raster=landuse96_28m
+r.category landuse_1cat raster=landuse96_28m
+r.report landuse_1cat unit=h,p -n
+d.rast landuse_1cat
+d.legend -c landuse_1cat
+d.out.file lu_signle_map
+```
+
+[Which land use covers the largest area with a single landuse category within 7x7
+moving windows (most homogeneous areas)?]{.question}\
+[Use map algebra to extract a map layer that represents homogeneous
+"Mixed hardwoods / Conifers" areas (category 18) from the "landuse_1cat" layer
+that we may target for protection. Include the command and a resulting map with extracted
+map displayed together with "streets_wake" in your report]{.question}
+
+### Smoothing elevation raster and analyzing differences between DEMs
+
+Use neighborhood operator to smooth the SRTM elevation map "elev_srtm_30m" and
+compare the summary statistics for the original and smoothed SRTM DEM.
+First, display the lidar-based "elev_ned_30m" map, assign the same colors to the "elev_srtm_30m"
+and compare their values using legends. Then use neighborhood operator
+applied to 5x5 window to smooth the "elev_srtm_30m" and compare the results
+using the r.univar tool.
+[How does the size of the neighborhood influence the resulting DEM?]{.question}
+(You can test different sizes yourself.)
+
+``` bash
+d.erase
+g.region raster=elev_srtm_30m -p
+d.rast elev_ned_30m
+d.legend elev_ned_30m
+r.colors elev_srtm_30m raster=elevation
+d.rast elev_srtm_30m
+d.legend elev_srtm_30m
+d.out.file srtm_dem_original
+r.neighbors elev_srtm_30m output=elev_srtm30m_sm5 method=average size=5
+d.rast elev_srtm30m_sm5
+d.out.file srtm_dem_smoothed
+r.univar elev_ned_30m
+r.univar elev_srtm_30m
+r.univar elev_srtm30m_sm5
+```
+
+Further explore the difference between the SRTM DEM "elev_srtm_30m" and lidar-based NED DEM "elev_ned_30m".
+First, compute the map of elevation differences using map algebra and find the range of differences:
+
+``` bash
+r.mapcalc "srtm_ned30_dif = elev_srtm_30m - elev_ned_30m"
+r.info -r srtm_ned30_dif
+```
+
+Assign a divergent color table
+to distinguish the negative and positive values,
+[srtmneddiff_color.txt](data/srtmneddiff_color.txt).\
+GUI: Right click on layer \> *Properties* \> *Set color table* \> *Colors* \> *Path to rules file*.
+
+``` bash
+r.colors srtm_ned30_dif rules=srtmneddiff_color.txt
+```
+
+Zoom to computational region and switch off previous map layers. Display the difference map layer:
+
+``` bash
+d.erase
+d.rast srtm_ned30_dif
+d.legend -d srtm_ned30_dif at=90,40,5,7
+d.out.file srtm_ned30_dif
+```
+
+[Are the elevations in "elev_srtm_30m" higher in most areas or lower than in "elev_ned_30m"?
+Which result will you use to answer the above question -
+the "srtm_ned30_dif" map or the numbers provided by [r.univar]{.module}?
+Are there any values in the elev_srtm_30m map that are not realistic? Where are they located?]{.question}
+
+## Patch multiple raster layers into a single raster
+
+<!-- p.124-125<br> -->
+Patch raster tiles for lidar based, 6m res. DEM for Centennial Campus.
+<!--Before displaying new data, remove older map layers from <em>Layer Manager</em>.-->
+<!-- on MS VISTA you need to have UAC (User Account Control) disabled to run r.patch<br> -->
+
+``` bash
+d.erase
+g.region raster=el_D793_6m,el_D783_6m,el_D782_6m,el_D792_6m -p
+r.patch input=el_D793_6m,el_D783_6m,el_D782_6m,el_D792_6m output=elevlidD_6m
+r.colors elevlidD_6m raster=elevation
+d.rast elevlidD_6m
+d.vect roadsmajor
+d.out.file patched_dem
+```
+
+[Using map algebra, Compute difference between the "elevlidD_6m" and "elevation" maps,
+assign it a diverging color ramp (e.g. "differences" provided by r.colors)
+and compute a summary statistics of the differences.
+Include the map and the statistics into your report and comment on the resulting pattern]{.question}
+<!--
+<p>
+Patching discrete raster layers over continuous raster:
+
+<pre><code>
+g.region raster=elev_ned_30m -p
+r.patch input=roadsmajor,facility,lakes,elevation output=composite
+</code></pre>
+
+<p>
+Assign colors to the composite based on raster values.
+First check the range of values in each raster.
+They are very different so custom color table is needed.
+
+<pre><code>
+r.info -r roadsmajor
+r.info -r facility
+r.info -r lakes
+r.info -r elevation
+</code></pre>
+
+<p>
+Assign the custom color table (<a href="data/rastcomposite_color.txt">rastcomposite_color.txt</a>).<br>
+GUI: Right click on layer > <em>Properties</em> > <em>Set color table</em> > <em>Define</em> > <em>Path to rules file</em>
+or just type <em class="module">r.colors</em> into <em>Console</em> and hit Enter.
+Browser will pick up the full path to your color rules file.
+<p>
+The command below assumes that the color table is in your working directory.<br>
+Zoom to computational region and switch off previous map layers.
+
+<pre><code>
+r.colors composite rules=rastcomposite_color.txt
+d.rast composite
+d.out.file composite
+</code></pre>
+-->
+
+## More Map Algebra
+
+See [r.mapcalc]{.module} manual page for syntax and functions.
+You can run r.mapcalc from console using command line or GUI (Raster map calculator).
+<!-- # <a href="mapcalcformats.html">See here for several ways on <b>how to run r.mapcalc</b></a>-->
+<!--If you are getting en error when running
+<em class="module">r.mapcalc</em> in GUI <em>Console</em> or the system
+command line, launch the GUI version from <em>Layer Manager</em>
+toolbar.-->
+
+### NDVI
+
+Compute Normalized Difference Vegetation Index (NDVI).\
+[Explain the difference between floating point and integer
+handling in ndvi1, ndvi2 and ndvi3 result]{.question}.
+Make sure to zoom into computational area after changing the region.
+
+``` bash
+d.erase
+g.region raster=lsat7_2002_40 -p
+r.mapcalc "ndvi1 = (lsat7_2002_40 - lsat7_2002_30) / (lsat7_2002_40 + lsat7_2002_30)"
+r.mapcalc "ndvi2 = 1.0 * (lsat7_2002_40 - lsat7_2002_30) / (lsat7_2002_40 + lsat7_2002_30)"
+r.mapcalc "ndvi3 = float(lsat7_2002_40 - lsat7_2002_30) / float(lsat7_2002_40 + lsat7_2002_30)"
+r.info -r ndvi1
+r.info -r ndvi2
+r.info -r ndvi3
+r.colors ndvi3 color=ndvi
+d.rast ndvi3
+d.legend ndvi3
+d.out.file ndvi3
+```
+
+Note that this is a simplified, map algebra example, for computing various vegetation indices
+in GRASS, we would use the [i.vi]{.module} tool
+after performing atmospheric corrections.
+<!--
+<font color="#000066">
+# check the impact of NULL on map algebra operation
+# create a copy of SRTM DSM map
+# replace cells with elevation=0 by NULL (NULLs will be transparent)
+# what is the mean and range of differences when using 0 and NULL?
+</font>
+g.copy rast=elev_srtm_30m,myelev_srtm_30m
+g.region raster=myelev_srtm_30m -p
+d.rast myelev_srtm_30m
+r.null myelev_srtm_30m setnull=0.
+r.mapcalc mysrtm_ned30_dif=myelev_srtm_30m-elev_ned_30m
+r.colors mysrtm_ned30_dif raster=srtm_ned30_dif
+d.rast srtm_ned30_dif
+d.rast mysrtm_ned30_dif
+r.univar myelev_srtm_30m
+-->
+<!-- p. 109<br> -->
+
+### Working with if statements and null()
+
+Create map of urban areas (high density and low density class)
+with 0 class elsewhere.
+
+``` bash
+g.region raster=landuse96_28m -p
+r.mapcalc "urban1_30m = if(landuse96_28m == 1,1,0) + if(landuse96_28m == 2,2,0)"
+d.rast urban1_30m
+d.legend urban1_30m at=10,30,5,8
+d.out.file urban12_nonurbanzero
+```
+
+Alternatively with logical 'or' operator and null elsewhere:
+
+``` bash
+d.erase
+r.mapcalc "urban2_30m = if(landuse96_28m == 1 || landuse96_28m == 2,landuse96_28m,null())"
+d.rast urban2_30m
+d.legend urban2_30m at=10,30,5,8
+d.out.file urban12_nonurbannull
+```
+
+[What is the difference between the two urban raster maps? ]{.question}
+
+## Optional - various additional useful tasks
+
+<!-- p. 110-111<br> -->
+
+### Handling null values and creating a mask
+
+<!--
+Replace lakes in the landclass96 map with more accurate representation.<br>
+From raster map lakes, we divide lakes by 1000 because the lake map has
+large numbers that would have required custom color table.
+
+<pre><code>
+r.mapcalc "luselakes = if(isnull(lakes), landclass96, lakes/1000)"
+d.rast luselakes
+d.out.file luselakes
+</code></pre>
+-->
+
+<!--
+<font color="#000066">
+# create a map of developed areas where all land use categories > 1 are set to null
+</font>
+r.mapcalc developed=if(landclass96 > 1, null(), 1)
+-->
+Create mask for low lying developed areas (e.g. vulnerable to flooding)
+with elevation between 60 and 100m and land use 1 or 2. We could use this mask to
+exclude this areas from future high density urbanization in an urban growth simulation.\
+Set the region, display the input maps and create a MASK.\
+Before you start new computations, remove or switch off previous map layers
+in the *Layer Manager*.
+You may also zoom to computational region in *Map Display*
+once you set a new one.
+
+``` bash
+g.region raster=elevation -p
+d.erase
+d.rast elevation
+d.rast landuse96_28m
+r.mapcalc "low_elev_developed = if((elevation < 100 && elevation > 60) && (landuse96_28m == 1 || landuse96_28m == 2),1,null())"
+r.mask raster=low_elev_developed
+```
+
+Command [r.mask]{.module} creates a raster map "MASK" in your mapset.
+
+Remove "low_elev_developed" layer if it was added.
+
+Display watersheds to see the mask effect:
+
+``` bash
+d.rast basin_50K
+d.out.file basin_masked
+```
+
+Disable mask, and display basin_50K again
+to show that the mask was removed.
+
+``` bash
+r.mask -r
+d.rast basin_50K
+```
+
+### Using coordinates of moving window in map algebra
+
+<!-- p. 114<br> -->
+Replace section of SRTM DSM with NED DEM elevation.\
+[Try to explain how this [r.mapcalc]{.module} expression works.]{.question}
+
+``` bash
+r.mapcalc "elev_combined = if(y() < 224274. && x() > 637455., elevation, elev_srtm_30m)"
+```
+
+### Tilted plane
+
+Create a raster map representing tilted plane (e.g., geologic fault):
+
+``` bash
+g.region rural_1m -p
+r.mapcalc "tiltplane = 0.2*(0.1*row()+col())+50"
+r.mapcalc "tiltpl_under = if(tiltplane < elev_lid792_1m + 2,tiltplane,null())"
+```
+
+View the elevation surface and subsurface plane in 3D.
+*Switch off all layers in the layer manager except for elev_lid792_1m and tiltpl_under*.
+Change display to 3D view, adjust viewing position to a view from South.
+Save an image for your report.
+<!-- p. 91<br> -->
+
+### Map subsets
+
+Use map algebra to create map subsets.\
+Change region to the airphoto tile 792 and resolution 10m.
+Since we will work in different area, it is a good idea to remove
+all previously used map layers from *Layers* in
+the *Layer Manager*.
+
+``` bash
+g.region raster=ortho_2001_t792_1m res=10 -ap
+d.erase
+d.rast ortho_2001_t792_1m
+```
+
+Create a subset of the map elevation for this subregion.
+
+``` bash
+r.mapcalc "elevation_792_10m = elevation"
+d.rast elevation_792_10m
+```
+
+Zoom out to see that it is a subset.
+<!--
+<h4>Work with NULL and MASK</h4>
+p. 103-104<br>
+Set the mask and check its effect.
+
+<pre><code>
+d.rast elevation
+d.vect streets_wake
+r.mask raster=urban maskcats=55
+d.rast elevation
+</code></pre>
+
+<p>
+Remove mask:
+
+<pre><code>
+r.mask -r
+</code></pre>
+
+<h4>Zonal statistics</h4>
+
+First, set the computational region:
+
+<pre><code>
+g.region raster=urban2_30m
+</code></pre>
+
+Then, compute % area for each category in each zipcode.
+<span class="question">Which zipcode has the most high density development?</span>
+
+<pre><code>
+r.stats -pl zipcodes,urban2_30m
+</code></pre>
+-->
+<!-- p. 113<br> -->
+
+### Working with relative coordinates
+
+Compute smoothed SRTM DEM using 3x3 moving window average.
+Enter the expression on a single line without \\\
+Again, it is a good idea to remove the previously used map layers
+before we start to work on a new task.
+
+``` bash
+g.region raster=elev_srtm_30m -p
+d.erase
+r.mapcalc "elev_srtm30m_smooth = (elev_srtm_30m[-1,-1]   \
+           + elev_srtm_30m[-1,0] + elev_srtm_30m[-1,1] \
+           + elev_srtm_30m[0,-1] + elev_srtm_30m[0,0]  \
+           + elev_srtm_30m[0,1]  + elev_srtm_30m[1,-1] \
+           + elev_srtm_30m[1,0]  + elev_srtm_30m[1,1])/9."
+```
+
+Assign the resulting map the same color table as the original.
+Compare global statistics
+
+``` bash
+r.colors elev_srtm30m_smooth raster=elev_srtm_30m
+r.univar elev_srtm_30m
+r.univar elev_srtm30m_smooth
+d.rast elev_srtm_30m
+d.rast elev_srtm30m_smooth
+```

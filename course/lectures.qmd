@@ -1,0 +1,325 @@
+---
+title: "Lectures"
+aliases: 
+  - "/lectures.html"
+---
+
+## Introduction and course logistics
+
+Outline:
+
+- introduction
+- read [Course Policies and Logistics](policies.qmd)
+
+## Geospatial data introduction {#data_acquisition}
+
+Outline:
+
+- mapping natural phenomena, concept of continuous fields and discrete sampling
+- on-ground/in-situ, airborne, satellite, and lidar data acquisition
+- projections, coordinate transformations, georeferencing
+
+Lecture:
+
+- [Lecture Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ldata.ppt) (#1-22)
+- [Lecture Mapping](https://youtu.be/lgAFtw7cIh4)
+- [Lecture Georeferencing](https://youtu.be/jXFncBsurwo)
+
+Supplemental materials:
+
+- [Cartographical Map Projections](https://www.progonos.com/furuti/MapProj/Normal/TOC/cartTOC.html)
+- [Introduction to Open Source for Geospatial Analysis and Modeling](https://ncsu-geoforall-lab.github.io/foss-for-geospatial-analysis/intro-to-foss.html) (material under development)
+- [How Open Source Geospatial Development Works](https://wenzeslaus.github.io/presentations/geoforum2014-foss.pdf)
+  ([recording](https://cnr.online.ncsu.edu/online/Play/84b7f46cff9c45afa812539109630cfd1d?catalog=b73459f2-e0a5-44fd-b940-ed9e529b2334)
+  from Geospatial Forum available at
+  [NCSU](https://cnr.online.ncsu.edu/online/Catalog/catalogs/geospatial-forum))
+- [Let the four freedoms paradigm apply to ecology](https://dx.doi.org/10.1016/j.tree.2012.03.009) (one page letter in TREE)
+- [Open Source Initiative: FAQ](https://opensource.org/faq)
+- Notes on [WGS84 and NAD83 difference](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/WGS84_NAD83.pdf)
+
+## Geospatial data models {#data_models}
+
+Outline:
+
+- raster and vector data models
+- raster-vector conversions and resampling
+- geospatial formats, conversions, geospatial data abstraction library
+- data repositories, metadata
+
+Lecture:
+
+- [Lecture Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ldata.ppt) (#23-60)
+- [Lecture Raster Model](https://youtu.be/6CU8AxC9eIE)
+- [Lecture Vector Model](https://youtu.be/bMhhyhNiXI8)
+- [Lecture Raster-Vector Conversions](https://youtu.be/fB-565j3w68)
+
+Supplemental materials:
+
+- [On-line geospatial data viewers and repositories](resources/data_providers.qmd)
+- [Links to additional material on resampling](resources/resampling.qmd)
+- [Brief introduction to GRASS Temporal Framework](http://fatra.cnr.ncsu.edu/temporal-grass-workshop/TGRASS_intro.pdf)
+  which contains a lot of general notes about spatio-temporal data
+- [Official GRASS time series tutorials.](https://grass-tutorials.osgeo.org/index.html#category=time%20series)
+
+## Data display and visualization {#data_visualization}
+
+Outline:
+
+- display of
+  continuous and discrete data, use of color, shading, symbols to
+  extract the spatial pattern and relationships
+- 3D visualization: multiple surfaces and volumes, 3D vector objects
+- visualization for data analysis (lighting, zscaling, transparency, cutting planes, animations)
+- Sharing data on-line
+
+Lecture:
+
+- [Lecture slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lvisual.ppt)
+- <!--<a href="TanGeoMS2014.pptx">TanGeoMS</a>-->
+  [Lecture Display Raster and Vector](https://youtu.be/vMW3z8nS-wc)
+- [Lecture Display Color](https://youtu.be/ggok5bDDOEE)
+- [Lecture 3D visualization](https://youtu.be/OABxOgHPA9s)
+- [Lecture 3D animation](https://youtu.be/FY4nlJXA-vs)
+
+Supplemental materials:
+
+- [Dynamic GIS](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/dynamicgis)
+  (html slides)
+- [Relief shading](https://www.reliefshading.com/)
+- [ColorBrewer](https://colorbrewer2.org/)
+- [Tangible Landscape](https://geospatial.ncsu.edu/geoforall/tangible-landscape.html)
+  (NCSU GeoForAll Lab project)
+- [Dynamic and wrap-around visualizations](https://geospatial.ncsu.edu/geoforall/multidim-geovis.html)
+
+## Geospatial Analysis: Global, zonal and focal operations, map algebra {#map_algebra}
+
+Outline:
+
+- global and zonal statistics
+- neighborhood (focal) operations
+- raster map algebra
+  - expressions, operators, functions and variables
+  - basic calculations, integer and floating point data
+  - "if" conditions, handling NULLs and creating masks
+- raster map patching and overlay
+- raster map reclassification and rescaling
+
+Lecture:
+
+- [Lecture Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lmalgebra.ppt)
+- <!--
+Optional: <a href="Mitasova_TanGIS_MEA592b.ppt"> TanGIS slides</a> and <a href="">short video</a>, on visualization and model interaction</p>-->
+  [Lecture Global, Zonal, and Focal Statistics](https://youtu.be/QiwfaPf1dKo)
+- [Lecture Map Algebra and Reclassification](https://youtu.be/TSNvEu6USjU)
+  <!--
+  <li><a href="https://youtu.be/6Ih6Orya7NY"> Presentation_TangibleGIS,</a>
+  -->
+
+## Geospatial Analysis: buffers, cost surfaces, least cost path {#buffers_cost}
+
+Outline:
+
+- measuring distance, proximity operators
+- point, line, and area buffers
+- cost surfaces, least cost path
+
+Lecture:
+
+- [Lecture Slides used in the video](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lcost_surf.ppt)
+- [Lecture Slides with updates](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lcost_surf2012.pptx)
+- [Lecture Measuring distance](https://youtu.be/bGDC-0qKFKg)
+- [Lecture Buffers](https://youtu.be/1qdQTjdlaBA)
+- [Lecture Cost surfaces](https://youtu.be/4r8HP9WvzBo)
+
+Supplemental materials:
+
+- [Example feature extraction using least cost path](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/LCP_feature_extraction.pptx)
+- [Additional material](https://gracilis.carleton.ca/CUOSGwiki/index.php/Comparative_Analysis_of_Cost_Path_Analysis_In_Grass_GIS_and_ArcMap) on least cost path analysis in both GRASS and ArcGIS from Carleton University
+
+------------------------------------------------------------------------
+
+The following lectures are about *Geomorphometry and modeling of processes*.
+
+## Spatial interpolation and approximation: methods {#interpolation_1}
+
+Outline:
+
+- definitions, principles and applications
+- selected methods and their properties
+- <!--Outline:
+<ul> <li>Voronoi polygons, TIN-based method <li>Inverse distance weighting <li>Splines, kriging)</li> </ul>-->
+  influence of interpolation parameters
+
+Lecture:
+
+- [Lecture slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Linterp.ppt) (methods)
+- [Equations](resources/interpolation_notes.pdf)
+- [Equations for additional functions](https://www.spatialanalysisonline.com/output/)
+  (see section 6.6.1-3,6.6.6)
+- [Lecture Interpolation Definitions](https://youtu.be/VO2e0MhtYKI)
+- [Lecture Interpolation Methods](https://youtu.be/pigHe9nKaR8)
+
+## Spatial interpolation and approximation: splines, point selection {#interpolation_2}
+
+Outline:
+
+- influence of spline interpolation parameters: tension/range and smoothing
+- implementation - point selection techniques
+- special cases: contours, profiles, anisotropy
+- trivariate interpolation of volumes and topo-climatology
+- evaluating interpolation accuracy, crossvalidation
+
+Lecture:
+
+- [Lecture slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LinterpS2f.ppt) (splines, point selection)
+- [Lecture Interpolation Splines](https://youtu.be/eLYsx-ADOGI)
+- [Lecture Interpolation Point selection](https://youtu.be/73c_1BD-ztI)
+
+Supplemental materials:
+
+- [Overview of interpolation methods](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/mitas_mitasova_1999_2005.pdf) (book chapter)
+- [Equations for additional functions](https://www.spatialanalysisonline.com/output/)
+  (see section 6.6.4)
+
+## Terrain modeling {#terrain_modeling}
+
+Outline:
+
+- 3D mapping technologies: topography and bathymetry
+- mathematical and digital terrain models
+- point clouds, multiple return data, CLICK, LDART
+- triangular irregular networks
+- regular grid (raster), NED, SRTM, CRM
+- isolines
+
+Lecture:
+
+- [Lecture Slides used in the video](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lterrain.pptx)
+- [Lecture Slides with updates](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LterrainJan2014.pptx)
+- [Lecture Terrain Mapping](https://youtu.be/PLby6Hb6Euw)
+- [Lecture Terrain Modeling](https://youtu.be/mEFqaLN15E0)
+- [Lecture Terrain Binning](https://youtu.be/h-TBWaNcEv4)
+
+Supplemental materials:
+
+- [Links to elevation data repositories](resources/data_providers.qmd)
+  <!--<li><a href="https://www.geodynamicsgroup.com/">Geodynamics - coastal mapping company</a>-->
+
+## Spatial and temporal terrain analysis {#terrain_analysis}
+
+Outline:
+
+- summary parameters: volumes, surface areas
+- first and second order point parameters: general approach
+- methods for slope, aspect and curvatures using polynomial and spline approximation
+- combining parameters to map landforms and terrain features
+- computing parameters from noisy data, accuracy and uncertainty, scale and level of detail
+- raster time series analysis, quantification of coastal change
+
+Lecture:
+
+- [Lecture Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ltopoanal.ppt)
+- [Lecture Topoanalysis Gradient parameters](https://youtu.be/nVFxj-sSNY4)
+- [Lecture Topoanalysis Curvature parameters](https://youtu.be/sIhzzKyRfsI)
+- [Lecture Topoanalysis Time Series](https://youtu.be/0bbcis1PVxY)
+
+Supplemental materials:
+
+- Landscape dynamics from lidar:
+  [Slides](http://www4.ncsu.edu/~hmitaso/publwork/Mitasova_geomorph2011.pptx) and
+  [Keynote Video (56 minutes)](https://proceedings.esri.com/library/userconf/geomorphometry11/videos/1-mitasova-lg.html)
+  from [Geomorphometry 2011 conference](https://geomorphometry.org/content/geomorphometry-2011-programme)
+- [Jockey's Ridge Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/JR_DucthD_pres3.pptx)
+  (ongoing research project on coastal landscape dynamics)
+
+## Viewshed, solar energy potential analysis {#viewshed_solar}
+
+Outline:
+
+- line of sight, viewshed and cumulative viewshed: principle and applications
+- solar radiation: components and dynamics
+- solar radiation in complex terrain, cast shadows
+- cumulative solar irradiation, solar energy potential
+
+Lecture:
+
+- [Lecture slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lsolar.ppt)
+- [Lecture Viewshed](https://youtu.be/TTABgcJNmvs)
+- [Lecture Solar](https://youtu.be/rtc94rH3xoc)
+
+Supplemental materials:
+
+- [GeoModel Solar Website](https://geomodelsolar.eu/)
+
+## Flow tracing, watershed analysis {#hydrology}
+
+Outline:
+
+- cumulative terrain parameters based on flow tracing: definitions and general approach
+  (flow path length, flow accumulation, stream networks, watershed boundaries, ridge lines)
+- methods for computing flow direction (D8, Dinf), flow tracing (SFD, MFD, uniform, weighted)
+- methods for flow tracing through depressions and flat areas
+  (filling, carving, hybrid, least cost path)
+
+Lecture:
+
+- [Lecture slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lflow.ppt)
+- [Lecture Flow accumulation](https://youtu.be/QBudJw9axSM)
+- [Lecture Stream extraction and watersheds](https://youtu.be/DoHH3yyLL-U)
+
+<!--<hr><h3>Midterm </h3><hr>-->
+
+## Modeling Geospatial Processes: Hydrologic and erosion modeling {#hydrology_2}
+
+Outline:
+
+- spatially explicit modeling: principles and applications, role of GIS
+- geospatial aspects of models: spatially averaged and distributed models
+- general approaches and methods: empirical and physics based components of models
+- steady state, continuous time and dynamic models and related modeling tools
+- spatial hydrologic modeling: processes and methods
+
+Lecture:
+
+- [Lecture slides: Geospatial modeling and hydrology](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LHydroSpr2010.ppt)
+- [Lecture Geospatial Modeling](https://youtu.be/MovxE_73os8)
+- [Lecture Geospatial Hydrologic Modeling](https://youtu.be/v0jj4UKJmoQ)
+
+## Modeling Geospatial Processes: Erosion modeling {#hydrology_erosion}
+
+Outline:
+
+- spatial modeling of erosion, sediment transport and landscape evolution
+- deriving input parameters, analysis and visualization of modeling results
+- simulating impact of landuse and climate change
+
+Lecture:
+
+- [Lecture slides: Erosion modeling](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LErosionSpr2011.ppt)
+- <!--<li><a href="giserosion5.pdf">Review paper: Geospatial Erosion Modeling</a>-->
+  [Lecture Geospatial Erosion Modeling](https://youtu.be/9OwjmOuS8gs)
+- [Lecture Geospatial Erosion Modeling applications](https://youtu.be/2uFhPzIvoXk)
+
+Supplemental materials:
+
+- [Soil erosion and deposition modeling tutorial](https://ncsu-geoforall-lab.github.io/erosion-modeling-tutorial/) (material under development)
+- [Erosion modeling tutorial](http://www4.ncsu.edu/~hmitaso/gmslab/reports/CerlErosionTutorial/denix/denixstart.html) (old but useful document)
+
+<!--
+<hr>
+
+<h3 id="osgeo">GIS Analysis and Modeling with Open Source GIS</h3>
+
+Outline:
+<ul>
+    <li>Principles of open source software development and use</li>
+    <li>Open source geospatial foundation and its projects</li>
+    <li>Interoperability, OGC standards, combining open source and proprietary systems</li>
+    <li>Contributing to open source as developer and/or user</li>
+    <li>Examples of systems and applications</li>
+</ul>
+Lecture:
+<ul>
+    <li><a href="GIS_Anal_Losgeo.odp">Slides</a>
+</ul>
+-->

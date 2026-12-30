@@ -1,0 +1,12 @@
+---
+topic: "Topic 3: Geospatial Analysis"
+title: "Homework 3. A and B"
+date: "2/10/2027"
+activity: "Assignment Due"
+assignment-due-date: "2/10/2027"
+---
+
+Prepare a paper on applications of global and zonal statistics,
+neighborhood operations and map algebra for analysis of continuous and discrete geospatial data.
+In this paper also explain and demonstrate the use of buffers and cost surfaces
+for solving proximity problems. Comment on specific results for the study area and given tasks.

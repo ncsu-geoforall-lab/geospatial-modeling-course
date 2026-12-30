@@ -1,0 +1,42 @@
+---
+topic: "Topic 4A: Spatial Interpolation"
+title: "4.A Spatial interpolation: methods"
+date: "2/8/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "2/24/2027"
+---
+
+Outline:
+
+- definitions, principles and applications
+- selected methods and their properties
+- <!--Outline:
+<ul> <li>Voronoi polygons, TIN-based method <li>Inverse distance weighting <li>Splines, kriging)</li> </ul>-->
+  influence of interpolation parameters
+
+## Lecture
+
+[Lecture slides: Spatial Interpolation methods](lectures/lecture_4a.qmd)
+
+Supplemental materials:
+
+- Interactive [Voronoi diagram generator](https://alexbeutel.com/webgl/voronoi.html) with WebGL by Alex Beutel
+- [Overview of interpolation methods](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/mitas_mitasova_1999_2005.pdf) by
+  Mitas, L., Mitasova, H., 1999, Spatial Interpolation. In: P.Longley, M.F. Goodchild, D.J. Maguire, D.W.Rhind (Eds.), Geographical Information Systems: Principles, Techniques, Management and Applications, GeoInformation International, Wiley, 481-492.
+- [Equations for additional functions](https://www.spatialanalysisonline.com/HTML/index.html)
+  in Geospatial Analysis - 5th Edition, 2015, by de Smith, Goodchild, and Longley (see sections 6.6.1, 6.6.5, 6.6.6, 6.6.7)
+- Original lecture:[Slides (methods)](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Linterp.ppt),
+  [Equations](../../resources/interpolation_notes.pdf), videos:
+  [Interpolation Definitions](https://youtu.be/VO2e0MhtYKI),
+  [Interpolation Methods](https://youtu.be/pigHe9nKaR8).
+  <!--<li><a href="https://doi.org/10.1016/j.envsoft.2013.12.008">Review of interpolation methods in environmental sciences</a>-->
+
+## Assignment part A
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](assignments/grass_interpolation_1.qmd),
+    [ArcGIS Pro solution (Optional)](assignments/arcpro_interpolation_1.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#interpolation_1)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/4AB%20-%20Interpolation/README.md)

@@ -1,0 +1,56 @@
+---
+title: "Schedule and links to the course material"
+search: true
+sidebar: false
+format:
+  html:
+    toc: false
+listing:
+- id: topics
+  type: table
+  categories: true
+  contents:
+    - topics/**/part_*.qmd
+    - topics/**/assignments/assignment_*.qmd
+    - content/special_dates.yml
+  exclude:
+    hide-from-listing: true
+  table-striped: true
+  field-display-names:
+    title: "Lecture/Assignment Topic and Project Tasks"
+    topic: "Topic"
+    activity: "Activity"
+    assignment-due-date: "Assignment due date"
+  date-format: short
+  fields: [date, topic, activity, title, assignment-due-date]
+  sort:
+    - "date"
+    - "topic desc"
+  sort-ui: [date, assignment-due-date, activity, topic]
+aliases:
+  - /schedule.html
+---
+
+GIS/MEA582-001 (in-person section) meets on Tuesdays 11:45 am - 2:30 pm.
+
+*Schedule will be adjusted as needed during the semester.
+Assignments, which are due at the same date, should be delivered in a single report.*
+
+:::{#topics}
+:::
+
+## Project presentations
+
+- [Project presentation and paper requirements](projects.qmd#Requirements)
+- To record your presentation, use
+  Zoom, MS Powerpoint, or any other software with similar recording functionality.
+  Do NOT submit recordings in SWF format!
+- Post the presentation on Moodle.
+  Keep the presentation to **10 minutes** and name your file
+  `LastnameFirstname_Presentation.mp4`,
+  (or whatever format you use).
+
+## Related courses
+
+If you are looking for what is the next step, here are some
+[related courses](https://geospatial.ncsu.edu/geoforall/courses.html).

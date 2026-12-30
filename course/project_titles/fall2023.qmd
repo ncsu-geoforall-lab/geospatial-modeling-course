@@ -1,0 +1,66 @@
+---
+title: "Projects Fall 2023"
+aliases: 
+  - "/project_titles/fall2023.html"
+---
+
+## Project Presentations
+
+## Project Titles
+
+<!-- <p>
+MEA582-601
+<ul>
+
+</ul>
+
+<p>GIS582-601 -->
+
+- Milke, Kathryn: Erosion Analysis of Historic Cherokee Archaeological Sites caused by Yearly Lake Drawdown within Cherokee County, NC
+- Regmi, Pratikshya: Redesign Geomorphometry: terrain modelling unit (GIS 582-assignment 5A) using Jupyter notebook.
+- Hossain, Javed: Future exploration sites for Perseverance rover in Jezero crater, Mars
+- Exploring potential land area for tree planting in North Carolina, under the influence of plant nursery locations.
+- Hile, Isabella: Determining Locations for Sustainable Development and Increasing Interconnectivity in Black Mountain, North Carolina
+- Butzler, Emma: Simulating urbanization patterns to understand future septic system risk within Durham County
+- Merrill, Nate: Measuring Growth of the Las Vegas Metropolitan Area using Landsat Imagery
+- Watt, Macy: Mapping Forest Growth in Great Smoky Mountain National Park
+- Vanderford, Margaret: Ranking Flood Risk for Pender County Hog Waste Lagoons
+- Arrigo, Nicole:Exploring the Effects of Sea Level Rise on the Barrier Island of Vilano Beach, Florida
+- Dahal, Bini: Tree Species Identification Using Aerial LiDAR
+- Yates, Collin: Tracing AFFF Pathways: Assessing Potential Environmental Impact on Stream Networks from Fire Station Emissions
+- Pieu, Nahruma Mehzabeen: Dune Crest Location Delineation for Coastal Flood Modeling using 1m resolution LiDAR
+- Davis, Dillon: Sea Level Rise and Risk Assessment of Hatteras Island & Roanoke Island
+- Woodburn, Margaret: Mapping Pedestrian Access to Bus Stops in Bromley, London, UK
+- Inthisarath, Sabrina: LiDAR-Documented Historical Coastal Evolution and Erosion Time-Series Analysis
+- Makens, Jacob: Analysis of Agricultural Water Use in Montrose County, CO
+- Dhaliwal, Amandeep: Assessment of Green Index and Erosion Risk Along Greenway Trails in Raleigh, North Carolina, USA: A Socio-Economic Perspective
+- Miller, Mary: Preliminary Hydrologic Modeling of Beaver Dam Analogues for Potential Placement
+- Holberg, Sam: Evaluating Sediment Transport in and around Ward Creek, NC
+- Erlick, Justin: Sand Dune Migration at Jockey’s Ridge State Park
+- King, Tasha: Post-Wildfire Landslide Hazard Prediction in Santa Barbara, CA
+- Richardson, Taylor: Accessing Public Wi-Fi in Rural North Carolina
+- Uthe, Sophia: Phosphorus and Nitrogen Yields in the Neuse River Basin
+- Planning New Trails in Rocky Mountain National Park
+- Jessie, Matthews: Determining Solar Potential of County Buildings, Sampson County, NC
+- Evaluating Homestead Potential of Land Parcels in NC
+- Haynes, Desirae: Creating a New Hiking Trail in the Rocky Mountain National Park
+- Sachs, Christina:
+- Vorbach, David:
+
+<!-- <p>
+MEA582_001
+<ul> -->
+<!-- <li>Ali,Muhammad Shehzaib Anjum : The increased risk of Wildfires on a Warming Earth -->
+<!-- </ul> -->
+<!-- <p>GIS582_001
+<ul>
+</ul>
+
+
+<p>MISSING TITLES
+<ul>
+</ul> -->
+<!--
+get the previous topics using (-h: - - no-filename)
+grep -hE "<h3>" project_titles/* | sort | uniq
+-->

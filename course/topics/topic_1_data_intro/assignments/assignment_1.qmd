@@ -1,0 +1,23 @@
+---
+topic: "Topic 1: Geospatial Data Introduction"
+title: "Assignment: Explore the provided North Carolina data set"
+date: "1/20/2027"
+activity: "Assignment Due"
+assignment-due-date: "1/20/2027"
+---
+
+Prepare a short paper describing general properties of the provided NC data set
+(coordinate system, resolutions, spatial extents, etc.). Document the properties with the output and images created
+following the assignment instructions and include answers to questions (highlighted in red).
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](grass_data_acquisition.qmd),
+  - [ArcGIS Pro solution (Optional)](arcpro_data_acquisition.qmd)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/1AB%20-%20Introduction%20to%20Jupyter%20Notebooks/README.md)
+- See also
+  [Assignment paper instructions](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/policies.html#assignments) and
+  [Comments/answers to HW questions](../../../faq.qmd#data_acquisition)
+  <!--    <li> <a href="https://www.youtube.com/watch?v=9fcBvYetIsM"> Getting started with GRASS</a>.
+  Note: video recorded with GRASS 7.2, some details can differ. Switch on annotations.-->

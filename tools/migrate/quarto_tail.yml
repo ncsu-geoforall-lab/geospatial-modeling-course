@@ -1,0 +1,44 @@
+        - section: Midterm
+          href: course/topics/midterm/index.qmd
+
+  page-footer:
+    center:
+      - href: https://creativecommons.org/licenses/by-sa/4.0/
+        text: "© 2008-2026 CC BY-SA"
+      - href: https://geospatial.ncsu.edu/geoforall/
+        text: NCSU GeoForAll Lab
+
+    left:
+      - href: "{{< var course_params.moodle_link >}}"
+        text: Moodle site
+      - href: https://help.ncsu.edu/
+        text: Computing Help
+      - href: https://geospatial.ncsu.edu/
+        text: GIST Home
+      - href: https://policies.ncsu.edu/overview/
+        text: Disclaimer
+      - href: https://accessibility.oit.ncsu.edu/
+        text: Accessibility
+
+    right:
+      - icon: github
+        href: https://github.com/ncsu-geoforall-lab/geospatial-modeling-course
+
+# The legacy pages were written with straight quotes and literal double
+# hyphens (command flags); smart typography would alter that text.
+from: markdown-smart
+
+grass-manual-url: "https://grass.osgeo.org/grass-stable/manuals/"
+
+filters:
+  - filters/grass-module.lua
+
+format:
+  html:
+    theme: [simple, theme.scss]
+    toc: true
+    toc-title: Table of Contents
+    include-before-body: includes/banner.html
+
+execute:
+  freeze: auto

@@ -1,0 +1,141 @@
+---
+title: "GRASS GIS 7 GUI intro"
+aliases: 
+  - "/grass/grass_intro.html"
+---
+
+Note: The screenshots were done for GRASS GIS 7.0, there might be therefore slight differences for newer versions of GRASS.
+
+## Start
+
+### GRASS data structure
+
+For this introduction we create new mapset intro to keep data organized.
+
+![](../images/intro/intro.png)
+
+## Display
+
+### GRASS GUI: Add raster map elev_lid792_1m
+
+![](../images/intro/add_elev_lid.png)
+
+Set the computational extent and resolution of the mapset to match map `elev_lid792_1m`.
+Computational region will be explained later.
+
+![](../images/intro/region_set.png)
+
+### Display elevation in 3D view
+
+![](../images/intro/elev_3D_1.png)
+
+![](../images/intro/elev_3D_2.png)
+
+![](../images/intro/elev_3D_3.png)
+
+![](../images/intro/elev_3D_4.png)
+
+### Display elevation legend
+
+![](../images/intro/legend.png)
+
+## GRASS modules
+
+GRASS functionality is available through modules (tools). Modules
+respect following naming conventions:
+
+|           |        |                                         |
+|-----------|--------|-----------------------------------------|
+| group     | prefix | examples                                |
+| general   | g.\*   | g.list, g.remove, g.copy                |
+| raster    | r.\*   | r.univar, r.neighbors, r.contour        |
+| vector    | v.\*   | v.info, v.generalize, v.db.select       |
+| 3D raster | r3.\*  | r3.info, r3.to.rast, r3.colors          |
+| temporal  | t.\*   | t.list, t.rast.aggregate, t.vect.univar |
+| ...       | ...    | ...                                     |
+
+### Finding and running a module
+
+Type name or keyword in Search:
+
+![](../images/intro/module_search.png)
+
+Raster \> Reports and statistics \> Basic raster metadata
+
+![](../images/intro/module_menu.png)
+
+Type beginning of command in Command console
+
+![](../images/intro/module_type.png)
+
+Command console supports auto-completion of maps and parameters.
+
+![](../images/intro/module_complete.png)
+
+Browse command history using up and down arrows.
+
+![](../images/intro/module_history.png)
+
+## Region settings
+
+Before we use a module to compute a new raster map,
+we must set properly computational region.
+All raster computations will be performed in the specified
+extent and with the given resolution.
+
+``` text
+
+g.region -p
+
+north:      220750
+south:      220000
+west:       638300
+east:       639000
+nsres:      1
+ewres:      1
+rows:       750
+cols:       700
+cells:      525000
+```
+
+![](../images/intro/region.png)
+
+We can set it to match a raster map like this:
+
+![](../images/intro/region_set.png)
+
+## Running modules
+
+### Module example: r.slope.aspect
+
+Raster \> Terrain analysis \> Slope and aspect
+
+![](../images/intro/rslope_1.png)\
+![](../images/intro/rslope_2.png)\
+![](../images/intro/rslope_3.png)\
+![](../images/intro/rslope_4.png)
+
+## 3D view
+
+Uncheck newly created maps:
+
+![](../images/intro/uncheck.png)
+
+Add vector map streams:
+
+![](../images/intro/streams.png)
+
+Set resolution and map draped over the surface:
+
+![](../images/intro/3d_elev.png)\
+![](../images/intro/3d_ortho.png)\
+![](../images/intro/3d_slope.png)
+
+Save picture as TIF or PPM file and then quit GUI:
+
+![](../images/intro/3d_save.png)\
+![](../images/intro/3d_quit.png)
+
+### Quit GRASS session
+
+![](../images/intro/terminal_quit.png)

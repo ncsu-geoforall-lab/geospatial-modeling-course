@@ -1,0 +1,296 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "!tools/"
+    - "!tests/"
+  resources:
+    - "course/topics/**/assignments/data/**"
+    - "course/data/**"
+    - "course/resources/*.pdf"
+    - "course/resources/*.docx"
+    - "course/resources/*.odt"
+    - "course/resources/*.tex"
+    - "course/images/*.webm"
+  post-render:
+    - tools/legacy_paths.py
+
+website:
+  favicon: favicon.ico
+  title: "Geospatial Modeling and Analysis"
+  bread-crumbs: true
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: course/schedule.qmd
+        text: Schedule
+      - href: course/policies.qmd
+        text: Logistics & Policies
+      - href: course/topics/index.qmd
+        text: Topics
+      - href: course/projects.qmd
+        text: Projects
+      - href: course/faq.qmd
+        text: FAQs
+
+  sidebar:
+    - id: topics
+      title: Topics
+      collapse-level: 1
+      contents:
+        - href: course/topics/index.qmd
+          text: Overview
+        - section: "1. Geospatial Data Introduction"
+          href: course/topics/topic_1_data_intro/index.qmd
+          contents:
+            - text: "1. Geospatial Data Introduction"
+              href: course/topics/topic_1_data_intro/part_a_geospatial_data_intro.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Assignment: Explore the provided North Carolina data set"
+                  href: course/topics/topic_1_data_intro/assignments/assignment_1.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Geospatial Data Introduction"
+                      href: course/topics/topic_1_data_intro/assignments/grass_data_acquisition.qmd
+                    - text: "GRASS GIS 7 GUI intro"
+                      href: course/topics/topic_1_data_intro/assignments/grass_intro.qmd
+                    - text: "Import and export of data from different sources in GRASS"
+                      href: course/topics/topic_1_data_intro/assignments/grass_import.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Geospatial Data Introduction"
+                      href: course/topics/topic_1_data_intro/assignments/arcpro_data_acquisition.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Geospatial Data Introduction"
+                      href: course/topics/topic_1_data_intro/assignments/arcgis_data_acquisition.qmd
+        - section: "2. Geospatial Data Models and Visualization"
+          href: course/topics/topic_2_data_models_visualization/index.qmd
+          contents:
+            - text: "2. Geospatial Data Models and Visualization"
+              href: course/topics/topic_2_data_models_visualization/part_a_data_models_visualization.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 2"
+                  href: course/topics/topic_2_data_models_visualization/assignments/assignment_2.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Geospatial data models"
+                      href: course/topics/topic_2_data_models_visualization/assignments/grass_data_models.qmd
+                    - text: "Data display and visualization"
+                      href: course/topics/topic_2_data_models_visualization/assignments/grass_data_visualization.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Data models"
+                      href: course/topics/topic_2_data_models_visualization/assignments/arcpro_data_models.qmd
+                    - text: "Data display and visualization"
+                      href: course/topics/topic_2_data_models_visualization/assignments/arcpro_data_visualization.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Data models"
+                      href: course/topics/topic_2_data_models_visualization/assignments/arcgis_data_models.qmd
+                    - text: "Data display and visualization"
+                      href: course/topics/topic_2_data_models_visualization/assignments/arcgis_data_visualization.qmd
+        - section: "3. Geospatial Analysis"
+          href: course/topics/topic_3_geospatial_analysis/index.qmd
+          contents:
+            - text: "3.A Global, zonal and neighborhood operations, map algebra"
+              href: course/topics/topic_3_geospatial_analysis/part_a_map_algebra.qmd
+            - text: "3.B Buffers, cost surfaces, least cost path"
+              href: course/topics/topic_3_geospatial_analysis/part_b_buffers_cost.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 3. A and B"
+                  href: course/topics/topic_3_geospatial_analysis/assignments/assignment_3.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Geospatial Analysis I: global, zonal and focal operations, map algebra"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/grass_map_algebra.qmd
+                    - text: "Geospatial Analysis II: buffers, cost surfaces, least cost path"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/grass_buffers_cost.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Geospatial Analysis I: global, zonal and focal operations, map algebra"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/arcpro_map_algebra.qmd
+                    - text: "Buffers, cost surfaces, least cost path"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/arcpro_buffers_cost.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Geospatial Analysis I: global, zonal and focal operations, map algebra"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/arcgis_map_algebra.qmd
+                    - text: "Buffers, cost surfaces, least cost path"
+                      href: course/topics/topic_3_geospatial_analysis/assignments/arcgis_buffers_cost.qmd
+        - section: "4. Spatial Interpolation"
+          href: course/topics/topic_4_spatial_interpolation/index.qmd
+          contents:
+            - text: "4.A Spatial interpolation: methods"
+              href: course/topics/topic_4_spatial_interpolation/part_a_interpolation_methods.qmd
+            - text: "4.B Spatial interpolation: splines"
+              href: course/topics/topic_4_spatial_interpolation/part_b_interpolation_splines.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 4. A and B"
+                  href: course/topics/topic_4_spatial_interpolation/assignments/assignment_4.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Spatial interpolation and approximation I: methods"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/grass_interpolation_1.qmd
+                    - text: "Spatial interpolation and approximation II: splines"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/grass_interpolation_2.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Spatial interpolation and approximation I: methods"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/arcpro_interpolation_1.qmd
+                    - text: "Spatial interpolation and approximation II"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/arcpro_interpolation_2.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Spatial interpolation and approximation I: methods"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/arcgis_interpolation_1.qmd
+                    - text: "Spatial interpolation and approximation II"
+                      href: course/topics/topic_4_spatial_interpolation/assignments/arcgis_interpolation_2.qmd
+        - section: "5. Geomorphometry"
+          href: course/topics/topic_5_geomorphometry/index.qmd
+          contents:
+            - text: "5.A Terrain modeling"
+              href: course/topics/topic_5_geomorphometry/part_a_terrain_modeling.qmd
+            - text: "5.B Spatial and temporal terrain analysis"
+              href: course/topics/topic_5_geomorphometry/part_b_terrain_analysis.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 5. A and B"
+                  href: course/topics/topic_5_geomorphometry/assignments/assignment_5.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Geomorphometry I: Terrain Modeling"
+                      href: course/topics/topic_5_geomorphometry/assignments/grass_terrain_modeling.qmd
+                    - text: "Geomorphometry I: Terrain Modeling (data in ASCII files)"
+                      href: course/topics/topic_5_geomorphometry/assignments/grass_terrain_modeling_ascii.qmd
+                    - text: "Geomorphometry II: Spatial and Temporal Terrain Analysis"
+                      href: course/topics/topic_5_geomorphometry/assignments/grass_terrain_analysis.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Geomorphometry I: Terrain Modeling"
+                      href: course/topics/topic_5_geomorphometry/assignments/arcpro_terrain_modeling.qmd
+                    - text: "Compute basic topographic parameters from 10m NED"
+                      href: course/topics/topic_5_geomorphometry/assignments/arcpro_terrain_analysis.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Geomorphometry I: Terrain Modeling"
+                      href: course/topics/topic_5_geomorphometry/assignments/arcgis_terrain_modeling.qmd
+                    - text: "Geomorphometry II: Spatial and Temporal Terrain Analysis"
+                      href: course/topics/topic_5_geomorphometry/assignments/arcgis_terrain_analysis.qmd
+        - section: "6. Viewshed, solar energy potential analysis"
+          href: course/topics/topic_6_viewshed_solar/index.qmd
+          contents:
+            - text: "6. Viewshed, solar energy potential analysis"
+              href: course/topics/topic_6_viewshed_solar/part_a_viewshed_solar.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 6"
+                  href: course/topics/topic_6_viewshed_solar/assignments/assignment_6.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Viewshed and solar energy potential analysis"
+                      href: course/topics/topic_6_viewshed_solar/assignments/grass_viewshed_solar.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Viewshed and solar radiation analysis"
+                      href: course/topics/topic_6_viewshed_solar/assignments/arcpro_viewshed_solar.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Viewshed and solar radiation analysis"
+                      href: course/topics/topic_6_viewshed_solar/assignments/arcgis_viewshed_solar.qmd
+        - section: "7. Flow modeling"
+          href: course/topics/topic_7_flow_modeling/index.qmd
+          contents:
+            - text: "7.A Flow routing, watershed analysis"
+              href: course/topics/topic_7_flow_modeling/part_a_flow_routing.qmd
+            - text: "7.B Hydrologic and Erosion modeling"
+              href: course/topics/topic_7_flow_modeling/part_b_hydrologic_erosion_modeling.qmd
+            - section: Slides
+              contents:
+            - section: Assignments
+              contents:
+                - text: "Homework 7 A and B:"
+                  href: course/topics/topic_7_flow_modeling/assignments/assignment_7.qmd
+                - section: GRASS
+                  contents:
+                    - text: "Flow routing and watershed analysis"
+                      href: course/topics/topic_7_flow_modeling/assignments/grass_hydrology.qmd
+                    - text: "Erosion modeling"
+                      href: course/topics/topic_7_flow_modeling/assignments/grass_hydrology_erosion.qmd
+                    - text: "Surface water flow and erosion simulation"
+                      href: course/topics/topic_7_flow_modeling/assignments/grass_simwe.qmd
+                - section: ArcGIS Pro
+                  contents:
+                    - text: "Flow routing and watershed analysis"
+                      href: course/topics/topic_7_flow_modeling/assignments/arcpro_hydrology.qmd
+                    - text: "Erosion modeling"
+                      href: course/topics/topic_7_flow_modeling/assignments/arcpro_hydrology_erosion.qmd
+                - section: ArcGIS
+                  contents:
+                    - text: "Flow routing and watershed analysis"
+                      href: course/topics/topic_7_flow_modeling/assignments/arcgis_hydrology.qmd
+                    - text: "Erosion modeling"
+                      href: course/topics/topic_7_flow_modeling/assignments/arcgis_hydrology_erosion.qmd
+        - section: Midterm
+          href: course/topics/midterm/index.qmd
+
+  page-footer:
+    center:
+      - href: https://creativecommons.org/licenses/by-sa/4.0/
+        text: "© 2008-2026 CC BY-SA"
+      - href: https://geospatial.ncsu.edu/geoforall/
+        text: NCSU GeoForAll Lab
+
+    left:
+      - href: "{{< var course_params.moodle_link >}}"
+        text: Moodle site
+      - href: https://help.ncsu.edu/
+        text: Computing Help
+      - href: https://geospatial.ncsu.edu/
+        text: GIST Home
+      - href: https://policies.ncsu.edu/overview/
+        text: Disclaimer
+      - href: https://accessibility.oit.ncsu.edu/
+        text: Accessibility
+
+    right:
+      - icon: github
+        href: https://github.com/ncsu-geoforall-lab/geospatial-modeling-course
+
+# The legacy pages were written with straight quotes and literal double
+# hyphens (command flags); smart typography would alter that text.
+from: markdown-smart
+
+grass-manual-url: "https://grass.osgeo.org/grass-stable/manuals/"
+
+filters:
+  - filters/grass-module.lua
+
+format:
+  html:
+    theme: [simple, theme.scss]
+    toc: true
+    toc-title: Table of Contents
+    include-before-body: includes/banner.html
+
+execute:
+  freeze: auto

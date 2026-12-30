@@ -1,0 +1,155 @@
+/*-- scss:defaults --*/
+// Base document colors
+$primary: #006600;
+$secondary: #660066;
+$body-bg: #f2f2f2;
+$no-class: hsl(0, 84%, 57%);
+$body-color: rgb(62, 62, 62);
+$link-color: $primary;
+$presentation-heading-color: $primary;
+$presentation-h1-font-size: 1.9em;
+
+$custom-mermaid-body-color: #adb0b0;
+$mermaid-bg-color: $body-bg;
+$mermaid-edge-color: $secondary;
+$mermaid-node-fg-color: $custom-mermaid-body-color;
+$mermaid-fg-color: $custom-mermaid-body-color;
+$mermaid-fg-color--lighter: lighten($custom-mermaid-body-color, 10%);
+$mermaid-fg-color--lightest: lighten($custom-mermaid-body-color, 20%);
+$mermaid-label-bg-color: $body-bg;
+$mermaid-label-fg-color: $primary;
+$mermaid-node-bg-color: rgba($primary, 0.1);
+$mermaid-node-fg-color: $primary;
+
+.text-center {
+    text-align: center;
+}
+
+.banner-image {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+  
+.banner-image img {
+    width: 100%;
+    height: auto;
+}
+
+.float-left {
+    float: left;
+    margin-right: 10px;
+}
+
+.float-right {
+    float: right;
+    margin-left: 10px;
+}
+
+/* Accented definition cards for lecture slides */
+.term-card {
+    border-left: 5px solid $primary;
+    background: rgba($primary, 0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 0.45em 0.7em;
+    margin-bottom: 0.7em;
+}
+
+.term-card p {
+    margin: 0;
+}
+
+.term-card strong {
+    color: $primary;
+}
+
+/* Slide tables */
+.reveal table {
+    border-collapse: collapse;
+    margin: 0.5em auto;
+}
+
+.reveal table {
+    font-size: 0.85em;
+}
+
+.reveal table th {
+    background: $primary;
+    color: #fff;
+    border-bottom: none;
+    padding: 0.25em 0.55em;
+}
+
+.reveal table td {
+    padding: 0.25em 0.55em;
+    border-bottom: 1px solid rgba($primary, 0.15);
+}
+
+.reveal table tbody tr:nth-child(even) {
+    background: rgba($primary, 0.06);
+}
+
+/* Section divider slides: pair with background-color="#e9f2e9" on the slide heading */
+.reveal .section-divider h1,
+.reveal .section-divider h2 {
+    color: $primary;
+    border-bottom: 3px solid rgba($primary, 0.35);
+    padding-bottom: 0.2em;
+    display: inline-block;
+}
+
+.reveal .section-divider p,
+.reveal .section-divider a {
+    color: $body-color;
+}
+
+/* Mermaid diagrams on slides: add .mermaid-wide to a slide heading to center
+   the diagram and scale it to 85% of the slide width */
+.reveal .mermaid-wide svg.mermaid-js {
+    display: block;
+    margin: 0 auto;
+    width: 85%;
+    max-width: 85% !important;
+    height: auto;
+}
+
+/* Title slide: smaller author line under the subtitle */
+.reveal .quarto-title-block .quarto-title-author-name {
+    font-size: 0.6em;
+    color: $body-color;
+}
+
+/* Question sentences in assignments (graded in the reports) */
+.question {
+    color: #FF5900;
+}
+
+/* Tool names linked to the GRASS manual */
+.module a {
+    font-style: italic;
+}
+
+/* FAQ question and answer lists */
+.qa dt {
+    font-weight: bold;
+}
+
+.qa dd {
+    padding: 4px;
+    margin-left: 2.5em;
+}
+
+/* Slide helpers carried over from the original reveal.js decks */
+.reveal .credit {
+    font-size: 0.5em;
+    color: #888;
+}
+
+.reveal .small {
+    font-size: 0.7em;
+}
+
+.reveal .title-foot {
+    font-size: 0.6em;
+    margin-top: 2em;
+}

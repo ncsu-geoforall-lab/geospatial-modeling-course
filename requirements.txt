@@ -1,0 +1,10 @@
+jupyter
+nbformat
+nbclient
+numpy
+pandas
+matplotlib
+seaborn
+folium
+Pillow
+pyyaml

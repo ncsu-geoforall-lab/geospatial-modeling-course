@@ -1,0 +1,142 @@
+---
+topic: "Topic 2: Geospatial Data Models and Visualization"
+title: "2. Geospatial Data Models and Visualization"
+date: "1/18/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "1/27/2027"
+aliases: 
+  - "/topics/data_models_visu.html"
+---
+
+<!-- <h3 id="data_models" class="subtopic">2. Geospatial data models</h3>-->
+Outline:
+
+- raster data resampling
+- raster and vector data conversions
+- display of continuous and discrete data,
+- use of color and shading to extract spatial patterns and relationships
+- 3D visualization: single and multiple surfaces
+- dynamic visualization
+- tangible geospatial modeling
+- data repositories
+
+## Lecture
+
+[Lecture slides: Geospatial data models conversions](lectures/lecture_2a.qmd)\
+[Lecture slides: Geospatial data visualization](lectures/lecture_2b.qmd)
+
+Supplemental materials:
+
+- [Links to additional material on resampling](../../resources/resampling.qmd)
+- Colors:
+  - [Sequential color scheme generator](https://eyetracking.upol.cz/color/),
+  - [ColorBrewer](https://colorbrewer2.org/),
+  - [Matplotlib colormaps reference](https://matplotlib.org/examples/color/colormaps_reference.html)
+  - [Color for science](https://eos.org/features/visualizing-science-how-color-determines-what-we-see)
+- [Tangible Landscape](https://tangible-landscape.github.io/) (NCSU GeoForAll Lab project, see
+  [slides](https://ncsu-geoforall-lab.github.io/tangible-landscape-talk))
+  and a book
+  [Petrasova, A. et al. 2018.
+  Tangible Modeling with Open Source GIS. Second edition. Springer International Publishing.](https://doi.org/10.1007/978-3-319-89303-7)
+- [Cesium](https://cesium.com), an open source JavaScript library for 3D globes and maps
+- [Dynamic and wrap-around visualizations](https://geospatial.ncsu.edu/geoforall/multidim-geovis.html)
+- [On-line geospatial data viewers and repositories](../../resources/data_providers.qmd)
+  - [Import NOAA US coastline data into GRASS](https://grasswiki.osgeo.org/wiki/CUSP_Coastline)
+  - [Import NLCD Land cover data into GRASS](https://grasswiki.osgeo.org/wiki/NLCD_Land_Cover)
+- Original lecture Data Models:
+  [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ldata.ppt) and videos:
+  [Raster Model](https://youtu.be/6CU8AxC9eIE),
+  [Vector Model](https://youtu.be/bMhhyhNiXI8),
+  [Raster-Vector Conversions](https://youtu.be/fB-565j3w68).
+- Original lecture Geovisualization: [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lvisual.ppt)
+  and videos:
+  [Raster and Vector data display](https://youtu.be/vMW3z8nS-wc),
+  [Color](https://youtu.be/ggok5bDDOEE),
+  [3D visualization](https://youtu.be/OABxOgHPA9s),
+  [3D animation](https://youtu.be/FY4nlJXA-vs).
+
+## Assignment
+
+- Approaches:
+- Track 1 - GUI
+  - Data models, raster resampling, raster-vector conversions:
+    [GRASS solution](assignments/grass_data_models.qmd),
+    [ArcGIS Pro solution (Optional)](assignments/arcpro_data_models.qmd)
+  - Data display and visualization:
+    [GRASS solution](assignments/grass_data_visualization.qmd),
+    [ArcGIS Pro solution (Optional)](assignments/arcpro_data_visualization.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#data_visualization)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/2AB%20-%20Geospatial%20Data/README.md)
+
+<!--
+<h3 id="data_visualization" class="subtopic">2.B Data display and visualization</h3>
+Outline:
+<ul>
+    <li>display of continuous and discrete data,
+    <li>use of color and shading to extract spatial patterns and relationships
+    <li>3D visualization: single and multiple surfaces
+    <li>dynamic visualization
+    <li>tangible geospatial modeling
+</ul>
+<h4>Lecture</h4>
+<p>
+<a href="../lectures/geovisual.html">Lecture slides: Geospatial data visualization</a>
+<p>
+Supplemental materials:
+<ul>
+  <li><a href="https://earth.nullschool.net/">Visualization of global weather conditions</a>
+  <li><a href="https://www.reliefshading.com/">Relief shading</a>
+    <li>Colors:
+        <ul>
+        <li><a href="https://soliton.vm.bytemark.co.uk/pub/cpt-city/">cpt-city</a> (archive of color gradients)
+        <li><a href="https://eyetracking.upol.cz/color/">Sequential color scheme generator</a>,
+        <li><a href="https://colorbrewer2.org/">ColorBrewer</a>,
+        <li><a href="https://matplotlib.org/examples/color/colormaps_reference.html">Matplotlib colormaps reference</a>
+        <li><a href="https://eos.org/features/visualizing-science-how-color-determines-what-we-see">Color for science</a>
+    </ul>
+    <li><a href="https://tangible-landscape.github.io/">Tangible Landscape</a> (NCSU GeoForAll Lab project, see
+        <a href="https://ncsu-geoforall-lab.github.io/tangible-landscape-talk">slides</a>)
+        and a book
+        <a href="https://doi.org/10.1007/978-3-319-89303-7">Petrasova, A. et al. 2018.
+        Tangible Modeling with Open Source GIS. Second edition. Springer International Publishing.</a>
+    <li><a href="https://cesium.com">Cesium</a>, an open source JavaScript library for 3D globes and maps
+    <li><a href="https://github.com/ptabriz/geodesign_with_blender">Geoesign with Blender</a>
+        <a href="https://github.com/domlysz/BlenderGIS">BlenderGIS</a>,
+        a GIS plugin for open source 3D creation suite
+        <a href="https://www.blender.org/">Blender</a>
+        (<a href="https://go.ncsu.edu/geospatial-studio-blender">introduction video from NCSU</a>)
+    <li><a href="https://geospatial.ncsu.edu/geoforall/multidim-geovis.html">Dynamic and wrap-around visualizations</a>
+-->
+<!--
+    <li><a href="https://www.mdpi.com/2220-9964/8/12/559">Petrasova A. et al. 2019.
+    Visualization of pedestrian density dynamics using data extracted from public webcams.
+    ISPRS Int. Journal of Geo-Information 8 (12), 559 </a>
+    <li><a href="https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0021-8">
+    Petras V. et al. 2017, Generalized 3D fragmentation index derived from lidar point clouds,
+    Open Geospatial Data, Software and Standards 2(9), DOI: 10.1186/s40965-017-0021-8</a>
+
+    <li>Original lecture: <a href="http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lvisual.ppt">Slides</a>
+    and videos:
+    <a href="https://youtu.be/vMW3z8nS-wc">Raster and Vector data display</a>,
+    <a href="https://youtu.be/ggok5bDDOEE">Color</a>,
+    <a href="https://youtu.be/OABxOgHPA9s">3D visualization</a>,
+    <a href="https://youtu.be/FY4nlJXA-vs">3D animation</a>.
+</ul>
+<h4>Assignment part B: Data display and visualization</h4>
+<ul>
+    <li>Approach:
+        <a href="../grass/data_visualization.html">GRASS solution</a>,
+        <a href="../arcpro/data_visualization.html">ArcGIS Pro solution</a>
+-->
+<!--
+    <li>Screen captures for 3D visualization with 3D view (wxNVIZ) in GRASS 6.4.3RC2
+        (similar to GRASS 7 and 8, however, adding legend as in video II is not supported)
+        <ul>
+            <li><a href="https://youtu.be/TRNUJy_ctc0">Visualization in GRASS I: surface</a></li>
+            <li><a href="https://youtu.be/yaf4Bzv7F-c">Visualization in GRASS II: draping points and lines</a></li>
+            <li><a href="https://youtu.be/xo_jJHgtbR4">Visualization in GRASS III: cutting planes</a></li>
+        </ul>
+    <li><a href="../faq.html#data_visualization">Comments/answers to HW questions</a>
+</ul>
+-->

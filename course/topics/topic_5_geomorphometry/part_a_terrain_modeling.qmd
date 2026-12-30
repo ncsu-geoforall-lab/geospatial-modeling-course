@@ -1,0 +1,50 @@
+---
+topic: "Topic 5A: Geomorphometry"
+title: "5.A Terrain modeling"
+date: "2/22/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "3/10/2027"
+---
+
+Outline:
+
+- 3D mapping technologies: topography and bathymetry
+- digital elevation data representation
+- regular grid DEM and TIN-based elevation models
+- point cloud properties and analysis
+
+## Lecture
+
+[Lecture slides: Elevation surface modeling,](lectures/lecture_5a.qmd)
+
+Supplemental materials:
+
+- [Links to elevation data repositories](../../resources/data_providers.qmd)
+- Point cloud viewers [potree](https://potree.org/potree/examples/viewer.html),
+  [plas.io](https://plas.io/)
+- [Petras, V.et al., (2023). Point Density Variations in Airborne Lidar Point Clouds. Sensors, 23(3). https://doi.org/10.3390/s23031593](https://doi.org/10.3390/s23031593)
+- [Guth, P.L., et al. 2021 - Digital Elevation Models: Terminology and Definitions. Remote Sensing, 13(18):3581. https://doi.org/10.3390/rs13183581](https://doi.org/10.3390/rs13183581)
+- [Starek MJ, et al., 2011, Modeling and analysis of landscape evolution using airborne, terrestrial, and laboratory laser scanning, Geosphere, 7(6), p. 1340-1356, doi:10.1130/GES00699.1.](https://pubs.geoscienceworld.org/gsa/geosphere/article/7/6/1340/132498/Modeling-and-analysis-of-landscape-evolution-using)
+- [Petrasova, A., Mitasova, H., Petras, V., Jeziorska, J., 2017, Fusion of high-resolution DEMs for water flow modeling, Open Geospatial Data, Software and Standards 2(6), DOI: 10.1186/s40965-017-0019-2](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0019-2)
+- [Processing lidar and UAV point clouds in GRASS GIS workshop 2017](https://grasswiki.osgeo.org/wiki/Processing_lidar_and_UAV_point_clouds_in_GRASS_GIS_(workshop_at_FOSS4G_Boston_2017))
+- [Freeman, Ch., et al. 2004, Rapid response 3D survey techniques for seamless topo/bathy modeling: 2003 Hatteras Breach, North Carolina, Shore and Beach, 72(2), p. 25-30.](https://www.academia.edu/download/54615977/afreeman_pdf.pdf)
+- <!--
+    <li><a href="https://geografia.science.upjs.sk/webshared/Laspublish/Tokaj/Tokaj.html">Explore shared point cloud data with  potree </a>
+-->
+  Original lecture:
+  [Slides in the video](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lterrain.pptx),
+  [Slides with 2014 updates](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LterrainJan2014.pptx),
+  videos: [Terrain Mapping](https://youtu.be/PLby6Hb6Euw),[Terrain Modeling](https://youtu.be/mEFqaLN15E0),
+  [Point cloud binning](https://youtu.be/h-TBWaNcEv4).
+
+## Assignment A:
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](assignments/grass_terrain_modeling.qmd),
+    [ArcGIS Pro solution](assignments/arcpro_terrain_modeling.qmd).
+  - The assignments use standard GIS tools to analyze the point clouds. Updates and links to
+    specialized lidar data processing tools are provided in GRASS and ArcGIS solution webpages.
+  - [Comments/answers to HW questions](../../faq.qmd#terrain_modeling)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/5AB%20-%20Geomorphology/README.md)

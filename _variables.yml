@@ -1,0 +1,14 @@
+course_params:
+  term: "Spring 2027"
+  # TODO Spring 2027: these two links still point at the Fall 2026 course.
+  syllabus_link: "https://webappprd.acs.ncsu.edu/php/coursecat/syllabus.php?strm=2268&class_nbr=5640"
+  moodle_link: "https://moodle-courses2527.wolfware.ncsu.edu/course/view.php?id=12590&bp=s"
+
+software:
+  grass:
+    website: "https://grass.osgeo.org/"
+    version: "8.6"
+    manuals: "https://grass.osgeo.org/grass-stable/manuals/"
+
+data:
+  nc_spm_08_grass7: "https://grass.osgeo.org/sampledata/north_carolina/nc_spm_08_grass7.zip"

@@ -1,0 +1,64 @@
+---
+title: "Projects Fall 2021"
+aliases: 
+  - "/project_titles/fall2021.html"
+---
+
+## Project Titles
+
+Flow, hydrology, flooding and groundwater modeling
+
+- Kolcusky,Katherine Anne - "Watershed Delineation and Hydrography Analysis of The Great Smoky Mountains National Park"
+- Tuohy,Robin Michele: Developing and testing geospatial models of effusive lava flow behavior for the 2021 Fagradalsfjall (Reykjanes Peninsula, Iceland) eruption
+
+Coastal mapping and hurricane impacts modeling
+
+- Gorski,Jessica Frances - Developing Transect Interpolation Method for 1D Morphological Modeling along East and Gulf Coast
+- Knowles,Jenero Shaquille - "Comparison of Digital Elevation Models for Unstructured Grids in OceanMesh2D"
+- Thelen,Thomas Harrison: Modelling of catchment areas to inform a stormwater model for Carolina Beach, NC
+- Quackenbush,Alyssa - "Sea Level Rise Impacts to Sarasota County, FL"
+
+Least cost path applications and siting analysis
+
+- An,Deirdre Clare - Rock Quarry Road- least cost paths for an area of new developments
+- Hinton III,Curtis Alvin - Optimal Site Suitable Analysis for an Elder-Care Facility in Wayne County, NC
+- Rosenbaum,Rachel Lynn: Modeling ideal locations for Mountain Lion travel corridors in Northeastern, Washington using a least cost path analysis.
+- Rhodes,Rebekah Leigh - Site selection for field studies of the Green River Formation in the Green River Basin, Wyoming
+- Thomas, Alexis - Site Selection through LiDAR and Barrier Analysis in Raleigh, NC
+- Van Wagener,Benjamin Edward - Suitability for New Parks and Park Entrances in Raleigh, NC
+
+Climate, weather and human activities
+
+- Adams,Eric Wayne - Afghanistan Violence - A Seasonal Study
+- Van Wyk,Brian - Sidewalk Heat Vulnerability in Raleigh, NC
+
+Vegetation, habitat, land use analysis
+
+- Gelletich,Amy Beth - Characterizing the Impact of a Novel Arctic Wildfire Season in Greenland
+- Herzig,William Andrew - Land Use Change and its Impact on the Neuse River Basin
+- Kist,David - Ruffed Grouse Habitat Suitability Analysis in Western North Carolina
+- Nastase,Emily Annette: Assessing the effects of prescribed fire on Henslow's Sparrow breeding habitat at the Voice of America Game Land
+- Norcross,Christopher Orrison - "Modeling Potential Beaver Habitat Locations in Piedmont Stream Systems"
+- Whitney,Devin Matthew - Hazardous Vegetation Analysis for Power Transmission Lines Near Alexander, NC
+
+MISSING TITLES
+
+- Belwolff,Ashley Wileman
+- Davis,Samuel Perry
+- Dumke
+- Fulmer,Chandler Matthew
+- Hill,Russell Samuel
+- Johnson,Mary Elizabeth
+- Terry,Andrew Douglas
+
+<!--
+<p>Missing
+<li>Jacob,Hackman
+<li>Chanelle,McArthur
+<li>Jonathan,Schwartz
+</ul>
+-->
+<!--
+get the previous topics using (-h: - - no-filename)
+grep -hE "<h3>" project_titles/* | sort | uniq
+-->

@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "!tools/"
+    - "!tests/"
+  resources:
+    - "course/topics/**/assignments/data/**"
+    - "course/data/**"
+    - "course/resources/*.pdf"
+    - "course/resources/*.docx"
+    - "course/resources/*.odt"
+    - "course/resources/*.tex"
+    - "course/images/*.webm"
+  post-render:
+    - tools/legacy_paths.py
+
+website:
+  favicon: favicon.ico
+  title: "Geospatial Modeling and Analysis"
+  bread-crumbs: true
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: course/schedule.qmd
+        text: Schedule
+      - href: course/policies.qmd
+        text: Logistics & Policies
+      - href: course/topics/index.qmd
+        text: Topics
+      - href: course/projects.qmd
+        text: Projects
+      - href: course/faq.qmd
+        text: FAQs
+
+  sidebar:
+    - id: topics
+      title: Topics
+      collapse-level: 1
+      contents:
+        - href: course/topics/index.qmd
+          text: Overview

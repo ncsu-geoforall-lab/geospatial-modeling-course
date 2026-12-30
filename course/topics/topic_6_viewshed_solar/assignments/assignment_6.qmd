@@ -1,0 +1,10 @@
+---
+topic: "Topic 6: Viewshed, solar energy potential analysis"
+title: "Homework 6"
+date: "3/24/2027"
+activity: "Assignment Due"
+assignment-due-date: "3/24/2027"
+---
+
+Prepare a paper on the results of viewshed computation and solar irradiation mapping.
+Note that this is a single assignment paper.

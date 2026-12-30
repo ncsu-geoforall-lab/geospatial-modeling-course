@@ -1,0 +1,14 @@
+---
+topic: "Topic 7: Flow modeling"
+title: "Homework 7 A and B:"
+date: "4/7/2027"
+activity: "Assignment Due"
+assignment-due-date: "4/7/2027"
+---
+
+Prepare a paper where you compare different methods for flowrouting and watershed analysis, compute flooded area, and
+explain and discuss impact of model parameters and land use scenarios on
+spatial pattern and magnitude of erosion as simulated by simple GIS-based models.
+If you are doing the notebook, there is no separate paper, just complete the Jupyter Notebook questions
+and tasks and submit the notebook as a PDF file.
+<!--You must also submit the assignment survey located on Moodle.-->

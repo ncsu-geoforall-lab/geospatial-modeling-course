@@ -1,0 +1,12 @@
+---
+topic: "Topic 5: Geomorphometry"
+title: "Homework 5. A and B"
+date: "3/10/2027"
+activity: "Assignment Due"
+assignment-due-date: "3/10/2027"
+---
+
+Prepare a paper on properties of lidar data and on computing topographic parameters from
+digital elevation models.
+Discuss how the topographic analysis methods and types of DEM influence the result.
+Describe results of elevation time series analysis.

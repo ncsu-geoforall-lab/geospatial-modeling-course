@@ -1,0 +1,49 @@
+---
+title: "Projects Fall 2016"
+aliases: 
+  - "/project_titles/fall2016.html"
+---
+
+- Allen, Jessica: Least Cost Path Analysis for Wildlife Corridor Planning in North Carolina
+- Ayres, Matthew: Assessing Site Suitability for Solar Panels on Urban Structures in Downtown Wilmington, NC
+- Borgstrom,Nicole: Least Cost Path Analysis: A new Pipeline
+- Boyle Samantha: Using Spatial Interpolation Techniques to Analyze the Presence of Ozone Pollution in the State of Pennsylvania
+- Christie, David: Solar Power Potential for Fort Collins, CO
+- DiMattina, Meredith: Urban vs. Suburban Solar Energy Potential in Greensboro, NC
+- Flemming, Michelle: Area Analysis for the future Cross Charlotte Trail in Charlotte, NC
+- Hellgeth, Curran: Least Cost Path for delivery service production in Raleigh NC
+- Jacobus, Kimberly: Solar Energy Potential Analysis of NCSU Campus in Raleigh, NC
+- Miller, Rebecca: Analysis of August 2016 Flood in Baton Rouge, Louisiana
+- Nutter Eric: Least Cost Path Water Pipeline Routing in Albemarle County, Virginia
+- Phillips, Charles: Eligible Areas for Greenway Expansion in Raleigh, NC
+- Piccone, Chelsea: Least cost path of bike routes in Rocky Mountain National Park, Colorado
+- Rosenbaum, Daniel: An Object-based Land Cover Classification of the Northgate Park Neighborhood, Durham, NC
+- Schmahl, Kyle: Evaluating Solar Potential of Existing Structures using LIDAR in Springboro, OH
+- Stubblefield, Rashonda: Automated Mapping of Martian Geomorpholgy: A Machine Vision Approach
+- Tabrizian, Payam: Analyzing landscape metrics for panoramic viewsheds: Case of Dix park.
+
+<!--
+<h3>Atmospheric science</h3>
+<ul>
+</ul>
+
+<h3>Management of Natural Resources</h3>
+<ul>
+</ul>
+
+<h3>Applications of proximity / cost surface analysis</h3>
+<ul>
+</ul>
+
+<h3>Topographic analysis </h3>
+<ul>
+</ul>
+
+<h3>GIS development</h3>
+<ul>
+</ul>
+-->
+<!--
+get the previous topics using (-h: - - no-filename)
+grep -hE "<h3>" project_titles/* | sort | uniq
+-->

@@ -1,0 +1,47 @@
+---
+topic: "Topic 3B: Geospatial Analysis"
+title: "3.B Buffers, cost surfaces, least cost path"
+date: "2/1/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "2/10/2027"
+---
+
+Outline:
+
+- measuring distance, proximity operators
+- point, line, and area buffers
+- cost surfaces, least cost path
+
+## Lecture
+
+[Lecture slides: Buffers, cost surfaces, least cost path](lectures/lecture_3b.qmd)
+
+Supplemental materials:
+
+- [Trail Planning](https://link.springer.com/chapter/10.1007/978-3-319-89303-7_10)
+  chapter from Petrasova et al., 2018, Tangible Modeling with Open Source GIS. Second edition. Springer.
+  ([NCSU Library link](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-3-319-89303-7_10))
+- [Topographic feature extraction using least cost path](https://link.springer.com/chapter/10.1007/978-1-4939-1835-5_4)
+  a chapter from Hardin et al. 2014,GIS-based Analysis of Coastal Lidar Time-Series, Springer Briefs in Computer Science, Springer, New York, 84 p.
+  ([NCSU Library link](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-1-4939-1835-5_4))
+  [Petrasova et al. 2017, Fusion of high-resolution DEMs for water flow modeling, DOI: 10.1186/s40965-017-0019-2](https://link.springer.com/article/10.1186/s40965-017-0019-2), application of spatially variable buffer for DEM fusion.
+- [Firefighters escape route planning](https://www.smithsonianmag.com/innovation/this-mapping-tool-could-help-wilderness-firefighters-plan-escape-routes-180965253/)
+- [Fractals by Hausdorff dimension](https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension)
+- Original lecture:
+  [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lcost_surf.ppt)
+  and videos:
+  [Measuring distance](https://youtu.be/bGDC-0qKFKg),
+  [Buffers](https://youtu.be/1qdQTjdlaBA),
+  [Cost surfaces](https://youtu.be/4r8HP9WvzBo).
+
+## Assignment part B
+
+Approaches:
+
+- Track 1 - GUI
+  - Approach:
+    [GRASS solution](assignments/grass_buffers_cost.qmd),
+    [ArcGIS Pro solution (Optional)](assignments/arcpro_buffers_cost.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#buffers_cost)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/tree/main/3AB%20-%20Analysis)

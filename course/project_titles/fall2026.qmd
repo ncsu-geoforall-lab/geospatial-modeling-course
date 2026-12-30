@@ -1,0 +1,40 @@
+---
+title: "Projects Fall 2026"
+aliases: 
+  - "/project_titles/fall2026.html"
+---
+
+## Project Titles
+
+- Alsafari, Ibrahim - Spatial Patterns of PM2.5 and Ozone Across the Los Angeles Basin, 2018-2023: Interpolation of EPA Monitoring Data in GRASS GIS
+- Brocco, Penelope - Using GIS to quantify potential hydrologic connectivity across five stream networks in high-elevation, tropical peatlands in the Andean mountains
+- Bucci, Ellie - Forecasted Exotic Plant Species Locations in Great Smoky Mountains National Park
+- Buchanan, Joleen - Quantifying Coastal Dune Evolution and Volume Change on the North Carolina Outer Banks using Multi-Temporal Lidar
+- Byun, Jae Yoon - Historic Urban Fabric and Surface Heat during the June 2026 European Heatwave: Urban Morphology, Building Age, and Land Surface Temperature in Paris
+- Carroll, Todd - The Effects of Topography and Land Cover on Wildlife Corridors in Wake County, North Carolina
+- Chapman, Sam - Canopy Height Modeling of Lake Lure, North Carolina, Pre- and Post-Hurricane Helene
+- Elkan, Max - Mapping Eastern Box Turtle Habitat Suitability and iNaturalist Observations in Greensboro, NC Reservoir Watersheds
+- Finch, Abigail - Where to, whitetails? Predicting dispersal of brainworm-infected white-tailed deer in Alberta, Canada
+- Floyd, Hannah - The influence of land use on the categorization of watersheds throughout the United States
+- Folsom, Caroline - Exploring the Role of Spatial & Aspatial Access in Grocery Store Preference
+- Hogarth, Kaitlyn - Application of QSWAT to Simulate Impacts of Land Cover Change in Paired Watersheds
+- Hu, Yue - Delineation and Characterization of Upstream Watersheds for 175 Surface-Water Drinking-Water Sources in North Carolina
+- Jackson, Annette - Neuse River Water Quality and Anthropogenic Influences
+- Kamber, Lacy - Residential Development Patterns and Least Cost Path Analysis for Pedestrian Bicycle Trail Connectivity in Aberdeen, North Carolina
+- Kerr, Jordan - Sea level rise impact on barrier islands: Vulnerability to rising sea levels in the Outer Banks of North Carolina
+- LaBarbera, Matthew - Expanding Bicyle Infrastructure in Durham, NC
+- Landaverde, Andrea - Identifying risk areas for sea level rise in Beaufort/Morehead City in Carteret County, North Carolina
+- Leonard, Jude - A Cost Analysis for the Implementation of Wildlife Corridors in Durham County
+- Mandal, Arindam - Evaluating Public Soil Data for Regional Topsoil pH Mapping: Spatial Interpolation and SSURGO Validation in Central North Carolina
+- Mosteller, Madeline - Hydrogeological Modeling of Groundwater Vulnerability to PFAS Contamination from Aqueous Film-Forming Foam (AFFF) Releases: A Continuous DRASTIC Approach in Pleasant Garden, North Carolina
+- Muscato, Molly - Development and Evaluation of Path Planning, Data Processing, and Spatial Interpolation Algorithms in GRASS GIS for a Bathymetric Mapping Unmanned Surface Vehicle
+- Pelonero, Victoria - Identifying Suitable Areas for Utility-Scale Solar Farms in Western North Carolina
+- Rajakumar, Dushyanthi - Mapping potential cattle contamination pathways in the Headwaters South Yadkin River watershed
+- Roberts, Ellie - Comparison of LiDAR Ground Classification Methods for Digital Terrain Modeling in a Forested Stand at Hofmann Forest, North Carolina
+- Saperstein, Whit - ?
+- Scavo, Kyle - Wildfire Burn Severity and the Impact to Water Supply in the South Platte River Basin, Colorado
+- Staten, Spencer - DEM of Hickory Nut Gorge Before and After Hurricane Helene
+- Strecker, Paige - GIS-Based Assessment of Hurricane Florence Flooding in the Cape Fear River Basin, North Carolina
+- Stubbs, Robert - Mapping Urban Flood Hazard in the Nakivubo Catchment, Kampala, Uganda: A GRASS GIS Approach to Coninuous Hydrological Field Analysis for Climate Adaptation Planning
+- Williams, Jesse - Weighted Flood Hazard Calculation and Flood Risk Analysis in Kinston, NC
+- Williams, Rachel - Identifying Actions to Prevent Electrical Outages in Fayetteville, North Carolina

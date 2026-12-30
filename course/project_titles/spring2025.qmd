@@ -1,0 +1,31 @@
+---
+title: "Projects Spring 2025"
+aliases: 
+  - "/project_titles/spring2025.html"
+---
+
+## Project Titles
+
+- Angel, Matthew - Hurricane Helene's Impact on Land Cover in Buncombe County, NC
+- Badgett, Connor - Identifying Low-Income Areas Susceptible to Flooding in Statesville, North Carolina
+- Bert, Steve - Finding the Most Suitable Locations for Bicycle and Pedestrian Infrastructure in Wake County
+- Bowen Chen - Planning Sustainable Hiking and Biking Routes in Cary, NC Using GIS and Least Cost Path Analysis
+- Clinton, Robert - Increasing traffic congestion on Interstate Highways will result in a loss of family owned farm land in Will County, Illinois
+- Dale, Bridget - Analysis of Glacier Location, Rock Type, and Erosion Volume Through Time of the Olympic Mountains
+- Diez, Mary - Risk Assessment of Current Population and Potential Future Release Site for an Endangered Puerto Rican Frog
+- Grimes, Benjamin - Solar Energy on Mining Sites in North Macedonia
+- Ha, Juwan - Assessment of Rooftop Photovoltaic Solar Energy Potential at Wake County, North Carolina Using GIS and AI Technology
+- Hester, Bryson - Predicting High-Risk Crash Zones in North Carolina Using Geospatial Machine Learning
+- Lowry, Alex - Assessment of downy mildew risk in the Haw River Valley AVA
+- Massey, Olivia - Hurricane Isabel's Impact on Land Use and Infrastructure: A Post-Disaster Analysis of Recovery and Adaptation Using Current Land Use Data
+- Montague, Lizzie - Modeling Soil Erosion in Central Wake County, NC; Assessing Risk across Land Uses
+- Parker-Ortiz, Michelle - Assessing Changes in Rincon, PR Coastline Before and After Hurricane Maria
+- Gresham, Redman - Deriving Forest Metrics from LiDAR Data
+- Rhodes, Kristen - Coastal Erosion of Folly Beach
+- Schunk, Nathan - Ghost Forest Proliferation in the Neuse River Estuary: Using Sea Level Rise and Satellite Imagery as Indicators
+- Sossover, Daniel - Using ArcGIS Pro and RStudio to investigate coyote space use on the Outer Banks of North Carolina
+- Starr, Mark - Beekeeping and Pollinator Habitat Suitability Analysis in Michigan
+- Turner, Daniel - Modeling Broadband Availability and Expansion Costs
+- Vessey, Madeline - Modeling Potential Latent Risk for the Transmission of Rocky Mountain Spotted Fever
+- Wilson, Emma - Identifying Sub-Canopy Inundation Using a Topographic Wetness Index and Spectral Characteristics with Varying Uncertainty
+- Worley, Terry - Identifying vulnerable populations and their access to Evacuation routes in Orleans Parish, Louisiana

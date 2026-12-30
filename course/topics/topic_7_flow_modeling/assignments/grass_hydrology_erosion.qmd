@@ -1,0 +1,255 @@
+---
+title: "Erosion modeling"
+aliases: 
+  - "/grass/hydrology_erosion.html"
+---
+
+Resources:
+
+- [GRASS overview and manual](https://grass.osgeo.org/grass-stable/manuals/index.html)
+- [Recommendations](../../topic_1_data_intro/assignments/grass_data_acquisition.qmd#commands)
+  <!--and <a href="./grass_intro.html">tutorial</a>-->
+  how to use GUI from the first assignment
+- [Brief theoretical background, equations, units](../../../resources/erosion_notes.pdf)
+- [C-factor values](data/cfactor.txt)
+- [K-factor](../../../resources/kfactor.qmd)
+- [R-factor](https://www.ars.usda.gov/ARSUserFiles/64080530/RUSLE/AH_703.pdf) (page 47)
+
+Text files with recode, color, and label rules:
+
+- Land use category description ([lu_labels.txt](data/lu_labels.txt))
+- C-factor recode table ([cfac_rules.txt](data/cfac_rules.txt))
+- C-factor color table ([cfac_color.txt](data/cfac_color.txt))
+- Soil loss color table ([soilloss_color.txt](data/soilloss_color.txt))
+- Erosion/deposition color table ([erdep_color.txt](data/erdep_color.txt))
+- Erosion/deposition classes ([erdep_class.txt](data/erdep_class.txt))
+- Erosion/deposition class labels ([erdep_label.txt](data/erdep_label.txt))
+
+## Start GRASS
+
+Create a new mapset (called e.g. HW_erosion) in nc_spm_08_grass7 project and
+change working directory:\
+*Settings* \> *GRASS working environment* \> *Change working directory* \> select/create any directory\
+or type `cd` (stands for change directory) into the GUI
+*Console* and hit Enter:
+
+``` bash
+cd
+```
+
+Download all text files with recode rules, color rules and labels (see above)
+to the selected directory. Now you can use the commands from the assignment requiring the text file
+without the need to specify the full path to the file.
+<!-- # compute length-based LS-factor (topographic potential for erosion)
+# for SW Wake area at 10m resolution
+</font>
+g.region swwake_10m -p
+r.watershed -s elevation=elevation thresh=50000 accum=flowaccum_10m length=lsfac2d
+r.colors lsfac2dfp co=gyr -e
+# <b>erase and zoom display to computational region</b>
+d.erase
+d.rast lsfac2dfp
+d.legend lsfac2dfp at=2,50,2,6
+d.out.file lsfac2d
+r.mapcalc "lsfac3d = 1.2 * pow(flowaccum_10m * 100,0.2) * sin(slope)"
+r.colors lsfac3d co=gyr -e
+d.rast lsfac3d
+d.legend lsfac3d at=2,50,2,6
+d.out.file lsfac3d
+nviz elevation co=lsfac3d
+<font color="#000066"># when you zoom-in and explore the result
+# can you comment on where is the highest topographic potential
+# for erosion predicted by the 2d and 3d models?  -->
+
+Equations and units used in this assignment are explained in this
+[Brief theoretical background for GIS-based erosion modeling with RUSLE3D and USPED](https://ncsu-geoforall-lab.github.io/geospatial-modeling-course/resources/erosion_notes.pdf)
+
+## Compute soil detachment using USLE3D
+
+First, we compute topographic potential (LS factor) for soil erosion and
+compare impact of the power function exponents on the erosion pattern.\
+[Which equation represents conditions when contributing area has greater impact
+and which models stronger influence of slope? Which result predicts higher erosion rates?]{.question}
+
+``` bash
+g.region raster=elev_lid792_1m -p
+r.slope.aspect elevation=elev_lid792_1m slope=slope_1m aspect=aspect_1m
+r.flow elevation=elev_lid792_1m flowaccumulation=flowaccum_1m
+r.mapcalc "lsfac3d_1m = 1.2 * pow(flowaccum_1m * 1./22.1,0.2) * pow(sin(slope_1m)/0.09,1.3)"
+r.mapcalc "lsfac3d_s1_1m = 1.5 * pow(flowaccum_1m * 1./22.1,0.5) * pow(sin(slope_1m)/0.09,1.0)"
+r.colors lsfac3d_s1_1m color=gyr -e
+r.colors lsfac3d_1m raster=lsfac3d_s1_1m
+```
+
+Display layers and save outputs:
+
+``` bash
+d.erase
+d.rast lsfac3d_1m
+d.vect elev_lid792_cont1m
+d.legend -d lsfac3d_1m at=2,30,2,6
+d.barscale
+d.out.file lsfac_s13
+
+d.rast lsfac3d_s1_1m
+d.vect elev_lid792_cont1m
+d.legend -d lsfac3d_s1_1m at=2,30,2,6
+d.out.file lsfac_s10
+```
+
+### Compute soil detachment for spatially variable land cover
+
+Recode landcover_1m to land cover erosion factor C values given in the
+[cfac_rules.txt](data/cfac_rules.txt) table
+using the [r.recode]{.module} module.
+Assign a custom color table and display result.\
+
+``` bash
+r.recode landcover_1m output=cfactor_1m rules=cfac_rules.txt
+r.colors map=cfactor_1m rules=cfac_color.txt
+d.rast cfactor_1m
+d.legend cfactor_1m
+d.out.file cfactor_bare
+```
+
+<!--r.category cfactor_1m rules=cfac_labels.txt-->
+
+Compute the USLE3D equation using map algebra,
+cfactorbare_1m is the same as cfactor_1m with bare agricultural fields,
+cfactorgrow_1m has landuse recoded for growing season conditions.
+We use rainfall intensity factor R=270 and soil erodibility factor K
+extracted from the soils database.\
+Assign custom color ramp using the provided rules
+and specify units of the raster maps using
+the [r.support]{.module} module.\
+[Compare erosion rates and distribution
+for bare and growing season conditions.]{.question}
+
+``` bash
+r.mapcalc "soillossbare_1m = 270. * soils_Kfactor * lsfac3d_1m * cfactorbare_1m"
+r.mapcalc "soillossgrow_1m = 270. * soils_Kfactor * lsfac3d_1m * cfactorgrow_1m"
+r.colors soillossbare_1m rules=soilloss_color.txt
+r.colors soillossgrow_1m raster=soillossbare_1m
+r.support map=soillossbare_1m units="ton/(acre.year)"
+r.support map=soillossgrow_1m units="ton/(acre.year)"
+```
+
+Remove previous layers, display the soil loss maps for two different seasons
+and compute the summary statistics for erosion rates:
+
+``` bash
+d.erase
+d.rast soillossbare_1m
+d.legend soillossbare_1m at=2,40,2,6
+d.out.file soillossbare
+d.rast soillossgrow_1m
+d.legend soillossgrow_1m at=2,40,2,6
+d.out.file soillosgrow
+r.univar soillossbare_1m
+r.univar soillossgrow_1m
+```
+
+## Compute net erosion/deposition maps using USPED model
+
+Compute net erosion/deposition maps as divergence of sediment flow (USPED).
+
+First compute sediment flow and its x, y components in the steepest slope
+(aspect) direction:
+
+``` bash
+r.mapcalc "sedflow_1m = 270. * soils_Kfactor * cfactorgrow_1m * flowaccum_1m * sin(slope_1m)"
+r.colors sedflow_1m raster=soillossbare_1m
+d.rast sedflow_1m
+r.mapcalc "qsx = sedflow_1m * cos(aspect_1m)"
+r.mapcalc "qsy = sedflow_1m * sin(aspect_1m)"
+```
+
+Compute change of sediment flow in the x and y directions as partial derivatives
+of sediment flow component surfaces. We are using qsx and dsy surfaces (rasters)
+instead of elevation raster as input and partial derivatives dx and dy as output
+of the r.slope.aspect tool.
+The change of sediment flow in the direction of flow (aspect) is then computed as
+divergence resulting in net erosion and deposition map erdep.
+Display the map of erosion and deposition pattern using custom color ramp.\
+
+``` bash
+r.slope.aspect elevation=qsx dx=qsx_dx
+r.slope.aspect elevation=qsy dy=qsy_dy
+r.mapcalc "erdep = qsx_dx + qsy_dy"
+r.info -r erdep
+r.colors erdep rules=erdep_color.txt
+d.rast erdep
+d.legend erdep at=2,50,2,6 range=-5,5
+d.out.file erosion_deposition
+```
+
+Optional: Display elev_lid792_1m in 3D and drape over erdep as color (switch off all layers except for elev_lid792_1m).\
+
+### Compute summary statistics
+
+Use [r.recode]{.module} to classify erosion/deposition and [r.category]{.module}
+to add labels (stable, high erosion, etc) to individual categories:
+
+``` bash
+r.recode erdep output=erdep_class rules=erdep_class.txt
+r.category erdep_class rules=erdep_label.txt sep=:
+r.report erdep_class unit=p,h,a
+r.colors -n erdep_class color=differences
+d.rast erdep_class
+d.legend -c erdep_class at=60,80,2,6
+d.out.file erdep_classes
+```
+
+Example output:
+
+``` text
+
+[...]
+| #| description         |  %  | hectares |  acres  |
+|-4| severe erosion . . .| 0.19|  0.101300|  0.25031|
+|-3| high erosion . . . .| 1.34|  0.701600|  1.73365|
+|-2| moderate erosion . .| 3.89|  2.042600|  5.04726|
+|-1| low erosion . . . . |19.74| 10.366000| 25.61438|
+| 0| stable . . . . . . .|61.32| 32.192000| 79.54643|
+| 1| low deposition . . .| 8.40|  4.407600| 10.89118|
+| 2| moderate deposition | 2.49|  1.307500|  3.23083|
+| 3| high deposition . . | 1.29|  0.676900|  1.67262|
+| 4| severe deposition . | 0.24|  0.126100|  0.31159|
+| *|no data. . . . . . . | 1.10|  0.578400|  1.42922|
+|---------------------------------------------------|
+|TOTAL                   |100.00| 52.500000|129.7275|
+```
+
+[Comment on advantages, disadvantages and risks of
+classifying erosion/deposition data into categories.]{.question}
+
+## Optional
+
+### Estimate amount of excess sediment transported out of the studied site.
+
+Compute univariate statistics for the erdep map and extract the line with sum:
+
+``` bash
+r.univar erdep
+```
+
+``` text
+
+sum: -2374.473814
+```
+
+The units are tons/(acre.year), but our cells are 1 m^2^.
+Therefore we have to divide by 4046 (1 acre = 4046 m^2^)
+to get total ton per year transported from the watershed.
+You can use the Python shell in the *Python* tab do the division.
+
+### Compute new DEM with erosion carved-in
+
+``` bash
+r.mapcalc "elev_erodedb_1m = elev_lid792_1m-(soillossbare_1m/100.)"
+```
+
+Display elev_erodedb_1m in 3D and drape over soillossbare_1m as color.\
+To view it in 3D switch off everything except elev_erodedb_1m.\
+Drape soillossbare_1m as color and don't forget to set fine resolution to 1.\
+Use lighting from SW, z-exag at least 2.0\

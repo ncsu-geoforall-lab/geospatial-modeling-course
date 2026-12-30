@@ -1,0 +1,23 @@
+---
+title: "1. Geospatial Data Introduction"
+order: 1
+---
+
+## Content
+
+- [1. Geospatial Data Introduction](part_a_geospatial_data_intro.qmd)
+
+## Slides
+
+- [LECTURE:about](lectures/lecture_0.qmd)
+- [LECTURE:geospatialdata](lectures/lecture_1a.qmd)
+- [LECTURE:grass](lectures/lecture_1b.qmd)
+
+## Assignments
+
+- [Assignment: Explore the provided North Carolina data set](assignments/assignment_1.qmd)
+  - [GRASS: Geospatial Data Introduction](assignments/grass_data_acquisition.qmd)
+  - [GRASS: GRASS GIS 7 GUI intro](assignments/grass_intro.qmd)
+  - [GRASS: Import and export of data from different sources in GRASS](assignments/grass_import.qmd)
+  - [ArcGIS Pro: Geospatial Data Introduction](assignments/arcpro_data_acquisition.qmd)
+  - [ArcGIS: Geospatial Data Introduction](assignments/arcgis_data_acquisition.qmd)

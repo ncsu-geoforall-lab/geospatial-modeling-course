@@ -1,0 +1,54 @@
+---
+topic: "Topic 7B: Flow modeling"
+title: "7.B Hydrologic and Erosion modeling"
+date: "3/29/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "4/7/2027"
+---
+
+Outline:
+
+- geospatial aspects of models: spatially averaged and distributed models
+- spatial hydrologic modeling
+- spatial modeling of erosion and sediment transport
+- deriving input parameters, analysis and visualization of modeling results
+- modeling impact of landuse change
+
+## Lecture
+
+[Lecture slides: Hydrologic and Erosion Modeling,](lectures/lecture_7b.qmd)
+
+Supplemental materials:
+
+- <!--<li><a href="giserosion5.pdf">Review paper: Geospatial Erosion Modeling</a>-->
+  [Surface Water Flow Modeling](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-3-319-89303-7_7)
+  and [Soil Erosion Modeling](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-3-319-89303-7_8)
+  chapters from Petrasova et al., 2018, Tangible Modeling with Open Source GIS. Second Edition. Springer.
+  [Available free through NCSU library.](https://link-springer-com.prox.lib.ncsu.edu/book/10.1007/978-3-319-89303-7)
+  or [through Springer](https://link.springer.com/book/10.1007%2F978-3-319-89303-7)
+- [Mitasova et al., 2013, GIS-based soil erosion modeling,](https://www-sciencedirect-com.prox.lib.ncsu.edu/science/article/pii/B978012374739600052X) In: Treatise on Geomorphology. Academic Press, San Diego, CA, vol. 3,
+  Remote Sensing and GIScience in Geomorphology, pp. 228–258
+- [Soil erosion and deposition modeling tutorial](https://ncsu-geoforall-lab.github.io/erosion-modeling-tutorial/) (material under development)
+- [Erosion modeling tutorial](http://www4.ncsu.edu/~hmitaso/gmslab/reports/CerlErosionTutorial/denix/denixstart.html) (old but useful document)
+- Original lectures:
+  [Slides I: Geospatial modeling and hydrology](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LHydroSpr2010.ppt),
+  [Slides II: Erosion modeling](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LErosionSpr2011.ppt),
+  videos:
+  [Geospatial Modeling](https://youtu.be/MovxE_73os8),
+  [Hydrologic Modeling](https://youtu.be/v0jj4UKJmoQ),
+  [Erosion Modeling](https://youtu.be/9OwjmOuS8gs),
+  [Erosion Modeling applications](https://youtu.be/2uFhPzIvoXk).
+
+## Assignment B:
+
+- Approaches:
+- Track 1 - GUI
+  - [Brief theoretical background](../../resources/erosion_notes.pdf)
+    (equations used to write map algebra expressions)
+  - Approach:
+    [GRASS solution](assignments/grass_hydrology_erosion.qmd),
+    [ArcGIS Pro solution](assignments/arcpro_hydrology_erosion.qmd)
+  - Optional: process based hydrologic modeling using path sampling method (SIMWE)
+    - [GRASS solution: SIMWE](assignments/grass_simwe.qmd)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/tree/main/7AB%20-%20Flow%20Modeling)

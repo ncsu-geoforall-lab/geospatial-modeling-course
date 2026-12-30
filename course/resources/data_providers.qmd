@@ -1,0 +1,77 @@
+---
+title: "Free on-line geospatial data and web GIS"
+aliases: 
+  - "/resources/data_providers.html"
+---
+
+*See licensing for every product.*
+
+- General sources
+  - [GeoPlatform](https://www.geoplatform.gov/)FGDC platform for sharing open data
+  - [Data.gov](http://www.data.gov/), a general U.S. Government open data catalog
+  - <!--<li><a href="http://www.geodata.gov/">Geodata.gov: U.S. Maps and data portal</a>-->
+    [USGS National map](http://nationalmap.usgs.gov/)
+  - <!-- broken            <li><a href="http://viewer.nationalmap.gov/example/services/serviceList.html">USGS National map URLs for services</a> -->
+    [NC OneMap](http://nconemap.gov/)
+  - [NC Spatial Data Download](https://sdd.nc.gov): QL2 2014 LiDAR data
+  - [Resource Watch: geospatial data for sustainable future](https://resourcewatch.org/)
+  - [Google Earth](http://earth.google.com/)
+  - [Google Earth Engine](http://earthengine.google.org/)
+  - [USGS ScienceBase-Catalog](https://www.sciencebase.gov/catalog/): includes
+    [NC Geographic Data, canopy height](https://www.sciencebase.gov/catalog/item/5a54d59ce4b01e7be241b208)
+- Topography
+  - [USGS NED, NLCD from National Map Viewer](http://nationalmap.gov/viewer.html)
+    (NED – National Elevation Data, NLCD – National Land Cover Data)
+  - [OpenTopography](http://www.opentopography.org/),
+  - [EarthDEM](https://www.pgc.umn.edu/data/earthdem/)High-resolution Digital Surface Models (DSM) in non-polar regions at 2-meter spatial resolution.
+  - [Elevation derivatives for National Applications (EDNA)](http://edna.usgs.gov/)
+  - <!--Retired        <li><a href="https://lta.cr.usgs.gov/lidar_digitalelevation">USGS LIDAR Products</a>-->
+    [Digital Coast](http://www.coast.noaa.gov/digitalcoast/)
+  - [SRTM Shuttle Radar Topography Mission](http://www.jpl.nasa.gov/srtm/dataprod.htm)
+    - [SRTM V4 Data:](http://srtm.csi.cgiar.org/) Global DEM
+    - [NASADEM - modernized SRTM (\~30m resolution)](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.032021.4326.2/)
+  - <!-- replaced by NC spatial data download <li><a href="http://www.ncfloodmaps.com/">NC digital flood maps and lidar elevation data</a>-->
+    [Copernicus DEM (30m res global DSM](https://portal.opentopography.org/dataSearch?search=Copernicus%20DEM) based on TenDEM-X Mission data
+    see also [FABDEM with forests and buildings removed](https://data.bris.ac.uk/data/dataset/25wfy0f9ukoge2gs7a5mqpq2j7)
+  - [Lidar online: sharing lidar data from all over the world](https://www.lidar-online.com/)
+- Natural and environmental conditions
+  - <!--            <li><a href="http://landcover.usgs.gov/landcoverdata.php">USGS Global Land cover data portal</a>-->
+    [Open Land service (China, GEO, ISPRS) Global Land cover data portal](http://www.globallandcover.com/GLC30Download/index.aspx)
+  - [LANDEX: map locations with similar land cover pattern](http://sil.uc.edu/webapps/landex_usa/)
+  - [MeritHydro: global hydrography data](http://hydro.iis.u-tokyo.ac.jp/~yamadai/MERIT_Hydro/)
+  - [LANDSAT imagery: global locator](http://glovis.usgs.gov/)
+  - <!--<li><a href="http://edcsns17.cr.usgs.gov/EarthExplorer/">Earth explorer: LANDSAT etc.</a>-->
+    [USGS Emergency Response (HDDS)](http://hdds.usgs.gov/), hazards data
+  - [State Climatology Office](http://www.nc-climate.ncsu.edu/)
+  - [Synoptic meteorological data](https://mesowest.utah.edu/)
+  - [North Carolina groundwater data](http://www.ncwater.org/Data_and_Modeling/Ground_Water_Databases/)
+  - [Real-time water data (streams and lakes)](http://water.usgs.gov/waterwatch)
+  - [EPA surf your watershed](http://www.epa.gov/surf/)
+  - [EPA Air quality](http://www.airnow.gov/)
+  - [USDA natural resources data](http://datagateway.nrcs.usda.gov/)
+  - [MODIS (Moderate Resolution Imaging Spectroradiometer)](http://modis.gsfc.nasa.gov/)
+- Socio-economic conditions, energy, transportation
+  - [OpenStreetMap](http://www.openstreetmap.org)
+  - [City Data](http://www.city-data.com)
+  - [Census data](http://www.census.gov/2010census/)
+  - [ORNL Global/US population data (1km/90m resolution)](https://landscan.ornl.gov/)
+  - [Renewable energy calculator](http://pvwatts.nrel.gov/)
+  - [Project sunroof by Google](https://www.google.com/get/sunroof/data-explorer/)
+  - [Photovoltaic WebGIS](http://geomodelsolar.eu/)
+  - [iMAPS: Wake county GIS](http://www.wakegov.com/gis/imaps/Pages/default.aspx)
+  - [Real-time tracking of wolfline buses](http://ncsu.transloc.com/)
+
+<!--
+    <P>
+    <li>Other
+    <ul>
+    <li><a href="http://webgis.wr.usgs.gov/">Planetary WebGIS</a>
+    <li><a href=" http://viewers.globexplorer.com/prtViewer/2D3DViewer/Viewer.jsp">
+    Aerial and satellite photos</a> seamless, multiscale delivery through
+    <a href="http://www.globexplorer.com/">GlobeXplorer</a>
+    <li> <a href="http://www.gisdatadepot.com/">GIS Data Depot:</a>
+    Wide range of georeferenced data (topo, DEMs, etc)
+    </ul>
+    -->
+
+*Updated September 1, 2019*

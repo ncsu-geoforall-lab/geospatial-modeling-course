@@ -1,0 +1,14 @@
+---
+title: "More about bilinear and bicubic interpolation"
+aliases: 
+  - "/resources/resampling.html"
+---
+
+- [Bilinear interpolation](https://en.wikipedia.org/wiki/Bilinear_interpolation)
+- [Bicubic interpolation](https://en.wikipedia.org/wiki/Bicubic_interpolation),
+  includes nice comparison of Nearest-neighbor, Bilinear and Bicubic
+- [Image resampling](https://en.wikipedia.org/wiki/Resampling_(bitmap))
+- Implementation in GRASS GIS 6.4.2 (source code):
+  - [functions for a given point](https://trac.osgeo.org/grass/browser/grass/branches/releasebranch_6_4/lib/gis/interp.c)
+  - called from here:
+    [r.resamp.interp/main.c](https://trac.osgeo.org/grass/browser/grass/branches/releasebranch_6_4/raster/r.resamp.interp/main.c) (see lines 154-290)

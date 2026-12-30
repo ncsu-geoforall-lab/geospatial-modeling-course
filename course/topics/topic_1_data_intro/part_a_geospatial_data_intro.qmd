@@ -1,0 +1,39 @@
+---
+topic: "Topic 1: Geospatial Data Introduction"
+title: "1. Geospatial Data Introduction"
+date: "1/11/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "1/20/2027"
+aliases: 
+  - "/topics/data_intro.html"
+---
+
+Outline:
+
+- on-ground/in-situ, airborne, and satellite data acquisition
+- coordinate reference systems
+- geospatial data models and formats
+- getting started with open source GRASS
+
+## Lecture
+
+- [Lecture slides: Geospatial Data Acquisition](lectures/lecture_1a.qmd), use arrow keys to forward the slides
+- [Introduction to GRASS:](lectures/lecture_1b.qmd) overview of the open source software principles and GRASS used in the Assignments
+
+Supplemental materials:
+
+- Coordinate referenced systems
+  - <!--<li><a href="https://thetruesize.com/">The true size</a> - explore the size of countries and their distortions in Pseudo Mercator-->
+    <!-- Notes on <a href="https://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/WGS84_NAD83.pdf">WGS84 and NAD83 difference</a>-->
+    [Coordinate systems and EPSG codes](https://epsg.io/), also available at
+    [Spatial Reference](https://spatialreference.org/)
+  - <!--    <li><a href="https://confluence.qps.nl/pages/viewpage.action?pageId=29855153">North American Datums explained</a>-->
+    [New NA datum in 2022](https://geodesy.noaa.gov/datums/newdatums/index.shtml)
+  - [Map projections](https://web.archive.org/web/20160122040117/progonos.com/furuti/mapproj/normal/toc/carttoc.html),
+- Open source geospatial software
+  - [Intro to Geoprocessing with GRASS](https://learning.openplains.com/content/workshops/smackhack25/ncssm_workshop.html){target="_blank"}
+  - [Official GRASS Tutorials](https://grass-tutorials.osgeo.org/){target="_blank"}
+  - [Petras, V., Mitasova, H., and Petrasova, A. (2021). Open Source Software Development. The Geographic Information Science & Technology Body of Knowledge (2nd Quarter 2021 Edition), John P. Wilson (ed.). DOI: 10.22224/gistbok/2021.2.4](https://gistbok-ltb.ucgis.org/page/20/concept/5798)
+  - [Introduction to GRASS](https://www.youtube.com/watch?v=QldQuhxS4X8&list=PLOZRfOojyTZooO3HMd8dTp8Wk37cdbY6C&index=2)
+    by Brendan Harmon
+- Original lecture material: [Lecture Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Ldata.ppt) and videos: [Mapping](https://youtu.be/lgAFtw7cIh4) and [Georeferencing](https://youtu.be/jXFncBsurwo)

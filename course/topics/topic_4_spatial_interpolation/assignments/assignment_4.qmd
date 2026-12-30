@@ -1,0 +1,10 @@
+---
+topic: "Topic 4: Spatial Interpolation"
+title: "Homework 4. A and B"
+date: "2/24/2027"
+activity: "Assignment Due"
+assignment-due-date: "2/24/2027"
+---
+
+Prepare a paper on impact of interpolation method and its parameters on the resulting surface
+including the properties of spline interpolation method, its parameters and measures of accuracy.

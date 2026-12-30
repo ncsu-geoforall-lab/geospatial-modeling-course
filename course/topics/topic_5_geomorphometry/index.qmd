@@ -1,0 +1,29 @@
+---
+title: "5. Geomorphometry"
+description: "5.A Terrain modeling; 5.B Spatial and temporal terrain analysis"
+order: 5
+aliases: 
+  - "/topics/geomorphometry_basics.html"
+---
+
+## Content
+
+- [5.A Terrain modeling](part_a_terrain_modeling.qmd)
+- [5.B Spatial and temporal terrain analysis](part_b_terrain_analysis.qmd)
+
+## Slides
+
+- [LECTURE:geomorph_terrain](lectures/lecture_5a.qmd)
+- [LECTURE:topoanalysis](lectures/lecture_5b.qmd)
+- [LECTURE:multitemp_analysis](lectures/lecture_5c.qmd)
+
+## Assignments
+
+- [Homework 5. A and B](assignments/assignment_5.qmd)
+  - [GRASS: Geomorphometry I: Terrain Modeling](assignments/grass_terrain_modeling.qmd)
+  - [GRASS: Geomorphometry I: Terrain Modeling (data in ASCII files)](assignments/grass_terrain_modeling_ascii.qmd)
+  - [GRASS: Geomorphometry II: Spatial and Temporal Terrain Analysis](assignments/grass_terrain_analysis.qmd)
+  - [ArcGIS Pro: Geomorphometry I: Terrain Modeling](assignments/arcpro_terrain_modeling.qmd)
+  - [ArcGIS Pro: Geomorphometry II: Spatial and Temporal Terrain Analysis](assignments/arcpro_terrain_analysis.qmd)
+  - [ArcGIS: Geomorphometry I: Terrain Modeling](assignments/arcgis_terrain_modeling.qmd)
+  - [ArcGIS: Geomorphometry II: Spatial and Temporal Terrain Analysis](assignments/arcgis_terrain_analysis.qmd)

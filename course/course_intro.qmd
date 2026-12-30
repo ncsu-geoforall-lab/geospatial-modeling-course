@@ -1,0 +1,17 @@
+---
+title: "Introduction to the Course"
+aliases: 
+  - "/topics/course_intro.html"
+---
+
+The material for this course is provided on our [GIS/MEA582](../index.qmd) website.
+
+Important information about the course:
+
+- Course overview: [video](https://www.youtube.com/watch?v=fIfxZ9q32tw) and [slides](topics/topic_1_data_intro/lectures/lecture_0.qmd)
+- [Schedule](schedule.qmd) provides links to the weekly topics material (lectures, assignments) with due dates and suggests project activity
+- [Course Policies and Logistics](policies.qmd) provides links to software and data used in the assignments and
+  describes the structure of assignment papers
+- <!-- TODO: update to Fall 2026 Moodle course id -->
+  [Moodle site]({{< var course_params.moodle_link >}}){.term-changes} is used to upload your assignments, read our feedback, post your questions to forum and discuss your projects
+- [Introduction to GRASS:](topics/topic_1_data_intro/lectures/lecture_1b.qmd) overview of the open source software principles and the GRASS that we will be using in the course

@@ -1,0 +1,19 @@
+---
+title: "6. Viewshed, solar energy potential analysis"
+order: 6
+---
+
+## Content
+
+- [6. Viewshed, solar energy potential analysis](part_a_viewshed_solar.qmd)
+
+## Slides
+
+- [LECTURE:viewshed_solar](lectures/lecture_6a.qmd)
+
+## Assignments
+
+- [Homework 6](assignments/assignment_6.qmd)
+  - [GRASS: Viewshed and solar energy potential analysis](assignments/grass_viewshed_solar.qmd)
+  - [ArcGIS Pro: Viewshed and solar radiation analysis](assignments/arcpro_viewshed_solar.qmd)
+  - [ArcGIS: Viewshed and solar radiation analysis](assignments/arcgis_viewshed_solar.qmd)

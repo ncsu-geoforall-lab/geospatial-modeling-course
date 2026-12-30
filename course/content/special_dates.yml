@@ -1,0 +1,85 @@
+# One-off schedule rows: course overview, holidays, and project milestones.
+# Same fields as the frontmatter of part_*.qmd and assignment_*.qmd pages.
+
+- date: 1/11/2027
+  topic: "Course Overview"
+  activity: "Lecture"
+  title: "[Course Overview](../index.qmd)"
+
+- date: 1/18/2027
+  topic: "Martin Luther King Jr. Day"
+  activity: "No Class"
+  title: "Martin Luther King Jr. Day &ndash; no classes Monday, classes resume Tuesday, January 19"
+
+- date: 2/1/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Read [Project proposal instructions, project resources](projects.qmd), think about your topic"
+
+- date: 2/8/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Project proposal (2 pages), submit on Moodle in the Project Proposal section (PDF file named `LastnameFirstname_Proposal.pdf.`Post project title on Project Forum."
+  assignment-due-date: "Proposal: 2/27/2027"
+
+- date: 2/15/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Work on the project: acquire data (see [data providers](resources/data_providers.qmd)), process into a consistent data set"
+
+- date: 2/16/2027
+  topic: "Wellness Day"
+  activity: "No Class"
+  title: "Wellness Day &ndash; no classes. Explore [Project resources](projects.qmd)"
+
+- date: 2/22/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Work on the project: analyze and visualize data, start developing workflow"
+
+- date: 3/1/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Work on the project: Test preliminary workflow for your analysis/modeling, identify missing data or tools"
+
+- date: 3/8/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Work on [the project:](projects.qmd) post a brief project progress report on the Project Discussion Forum by March 22"
+
+- date: 3/15/2027
+  topic: "Spring Break"
+  activity: "No Class"
+  title: "Spring Break (3/15-3/19) &ndash; no classes, classes resume Monday, March 22"
+
+- date: 3/22/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Project: Complete preliminary results, evaluate what is missing or causing problems. [Spring 2027 project titles](project_titles/spring2027.qmd)"
+
+- date: 3/29/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Project: Work on results, visualization, statistical summaries, graphical output"
+
+- date: 4/5/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Project Work"
+
+- date: 4/12/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Project Work"
+
+- date: 4/19/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Work on project presentations and paper. [Spring 2027 project titles &ndash; final](project_titles/spring2027.qmd)"
+  assignment-due-date: "Presentation: 4/27/2027"
+
+- date: 4/26/2027
+  topic: "Project"
+  activity: "Project"
+  title: "Post Project presentations, finish and submit project paper"
+  assignment-due-date: "Last day to submit a project paper: 5/4/2027"

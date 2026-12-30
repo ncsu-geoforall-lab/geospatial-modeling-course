@@ -1,0 +1,44 @@
+---
+topic: "Topic 4B: Spatial Interpolation"
+title: "4.B Spatial interpolation: splines"
+date: "2/15/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "2/24/2027"
+---
+
+Outline:
+
+- influence of spline interpolation parameters: tension/range and smoothing
+- evaluating interpolation accuracy, crossvalidation
+- special cases: contours, profiles, anisotropy
+- trivariate interpolation of volumes and topo-climatology
+- implementation - point selection techniques
+
+## Lecture
+
+[Lecture slides: Spatial Interpolation with splines](lectures/lecture_4b.qmd)
+
+Supplemental materials:
+
+- [Overview of interpolation methods](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/resources/mitas_mitasova_1999_2005.pdf) by Mitas, L., Mitasova, H., 1999, Spatial Interpolation.
+  In: P.Longley, M.F. Goodchild, D.J. Maguire, D.W.Rhind (Eds.), GIS: Principles, Techniques, Management and Applications,
+  GeoInformation International, Wiley, 481-492.
+- [Mitasova, H., Mitas, L. and Harmon, R.S., 2005, Simultaneous spline interpolation and topographic analysis for lidar elevation data: methods for Open source GIS, IEEE GRSL 2(4), 375- 379.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/IEEEGRSL2005.pdf)
+- [Hofierka J., Parajka J., Mitasova H., Mitas L., 2002, Multivariate Interpolation of Precipitation Using Regularized Spline with Tension.
+  TGIS 6(2), 135-150.](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/papers/TGIS2002_Hofierka_et_al.pdf)
+- Hutchinson, MF, 1995, Interpolating mean rainfall using thin plate smoothing splines, Int. Journal of Geographical Information Systems 9(4), 385-403.
+- Original lecture: [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_LinterpS2f.ppt), videos:
+  [Interpolation with Splines](https://youtu.be/eLYsx-ADOGI),
+  [Interpolation Point selection](https://youtu.be/73c_1BD-ztI).
+  <!--    <li><a href="https://www.alatown.com/spline/">History of splines for design</a>, note that these are mesh-based splines, different from
+  the thin plate splines with smoothing and tension used for gridding in GIS-->
+
+## Assignment part B
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](assignments/grass_interpolation_2.qmd),
+    [ArcGIS Pro solution (Optional)](assignments/arcpro_interpolation_2.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#interpolation_2)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/4AB%20-%20Interpolation/README.md)

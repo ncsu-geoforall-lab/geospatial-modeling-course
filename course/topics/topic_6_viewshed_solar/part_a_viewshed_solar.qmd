@@ -1,0 +1,47 @@
+---
+topic: "Topic 6: Viewshed, solar energy potential analysis"
+title: "6. Viewshed, solar energy potential analysis"
+date: "3/8/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "3/24/2027"
+aliases: 
+  - "/topics/viewsheds_solar.html"
+---
+
+Outline:
+
+- line of sight, viewshed and cumulative viewshed: principle and applications
+- solar radiation: components and dynamics
+- solar radiation in complex terrain, cast shadows
+- cumulative solar irradiation, solar energy potential
+
+## Lecture
+
+[Lecture slides: Viewsheds and solar radiation](lectures/lecture_6a.qmd)
+
+Supplemental materials:
+
+- [Starek, M.J., et al., 2020, Viewshed simulation
+  and optimization for digital terrain modelling with terrestrial laser scanning, International Journal of Re-mote Sensing, 41:16, 6409-6426](https://doi.org/10.1080/01431161.2020.1752952)
+- [Tabrizian et al. 2020, High Resolution Viewscape Modeling Evaluated Through Immersive Virtual Environments. ISPRS Int. J. Geo-Inf. 9, 445.](https://doi.org/10.3390/ijgi9070445)
+- [Viewshed Analysis,](https://link.springer.com/chapter/10.1007/978-3-319-89303-7_9) and
+  [Solar Radiation Dynamics,](https://link-springer-com.prox.lib.ncsu.edu/chapter/10.1007/978-3-319-89303-7_11)
+  chapters from Petrasova et al., 2018, Tangible Modeling with Open Source GIS. Second edition. Springer.
+  [Available free through NCSU library.](https://link-springer-com.prox.lib.ncsu.edu/book/10.1007/978-3-319-89303-7)
+  or [through Springer](https://link.springer.com/book/10.1007%2F978-3-319-89303-7)
+- [GIS solar data from NREL](https://www.nrel.gov/gis/data-solar.html)
+- [Project Sunroof by Google,](https://www.google.com/get/sunroof#p=0) see Data explorer
+- <!-- <li><a href="https://www.google.com/get/sunroof/data-explorer/data-explorer-methodology.pdf">Methodology used by Project Sunroof</a>-->
+  [PVWatts Calculator](https://pvwatts.nrel.gov/)
+- [Solargis Website](https://solargis.com/)
+- Original lecture: [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lsolar.ppt), videos:
+  [Viewshed](https://youtu.be/TTABgcJNmvs), [Solar](https://youtu.be/rtc94rH3xoc).
+
+## Assignment
+
+- Approaches:
+- Track 1 - GUI
+  - [GRASS solution](assignments/grass_viewshed_solar.qmd),
+    [ArcGIS Pro solution](assignments/arcpro_viewshed_solar.qmd)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/blob/main/6%20-%20Viewshed%2C%20solar%20energy%20potential%20analysis/README.md)

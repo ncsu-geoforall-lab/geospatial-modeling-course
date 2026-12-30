@@ -1,0 +1,27 @@
+---
+title: "3. Geospatial Analysis"
+description: "3.A Global, zonal and neighborhood operations, map algebra; 3.B Buffers, cost surfaces, least cost path"
+order: 3
+aliases: 
+  - "/topics/raster_analysis.html"
+---
+
+## Content
+
+- [3.A Global, zonal and neighborhood operations, map algebra](part_a_map_algebra.qmd)
+- [3.B Buffers, cost surfaces, least cost path](part_b_buffers_cost.qmd)
+
+## Slides
+
+- [LECTURE:basicraster](lectures/lecture_3a.qmd)
+- [LECTURE:costsurfaces](lectures/lecture_3b.qmd)
+
+## Assignments
+
+- [Homework 3. A and B](assignments/assignment_3.qmd)
+  - [GRASS: Geospatial Analysis I: global, zonal and focal operations, map algebra](assignments/grass_map_algebra.qmd)
+  - [GRASS: Geospatial Analysis II: buffers, cost surfaces, least cost path](assignments/grass_buffers_cost.qmd)
+  - [ArcGIS Pro: Geospatial Analysis I: global, zonal and focal operations, map algebra](assignments/arcpro_map_algebra.qmd)
+  - [ArcGIS Pro: Buffers, cost surfaces, least cost path](assignments/arcpro_buffers_cost.qmd)
+  - [ArcGIS: Geospatial Analysis I: global, zonal and focal operations, map algebra](assignments/arcgis_map_algebra.qmd)
+  - [ArcGIS: Buffers, cost surfaces, least cost path](assignments/arcgis_buffers_cost.qmd)

@@ -1,0 +1,25 @@
+---
+title: "Topics"
+listing:
+  - id: topics-list
+    type: default
+    contents:
+      - topic_*/index.qmd
+    sort: "order"
+    fields: [title, description]
+    sort-ui: false
+    filter-ui: false
+aliases:
+  - /topics/index.html
+---
+
+:::{#topics-list}
+:::
+
+## Related courses
+
+To learn more about these topics, here are some
+[related courses](https://geospatial.ncsu.edu/geoforall/courses.html)
+which may be useful for you.
+
+![](../images/graphics.png){style="max-width: 90%;"}

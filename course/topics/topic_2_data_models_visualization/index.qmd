@@ -1,0 +1,23 @@
+---
+title: "2. Geospatial Data Models and Visualization"
+order: 2
+---
+
+## Content
+
+- [2. Geospatial Data Models and Visualization](part_a_data_models_visualization.qmd)
+
+## Slides
+
+- [LECTURE:geodata_models](lectures/lecture_2a.qmd)
+- [LECTURE:geovisual](lectures/lecture_2b.qmd)
+
+## Assignments
+
+- [Homework 2](assignments/assignment_2.qmd)
+  - [GRASS: Geospatial data models](assignments/grass_data_models.qmd)
+  - [GRASS: Data display and visualization](assignments/grass_data_visualization.qmd)
+  - [ArcGIS Pro: Data models](assignments/arcpro_data_models.qmd)
+  - [ArcGIS Pro: Data display and visualization](assignments/arcpro_data_visualization.qmd)
+  - [ArcGIS: Data models](assignments/arcgis_data_models.qmd)
+  - [ArcGIS: Data display and visualization](assignments/arcgis_data_visualization.qmd)

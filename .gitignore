@@ -7,3 +7,16 @@ build
 # Claude
 .remember/
 CLAUDE.local.md
+
+# Quarto
+docs/
+_site/
+.quarto/
+/.quarto/
+_freeze/
+*.quarto_ipynb*
+__pycache__/
+.venv/
+tests/output/
+
+**/*.quarto_ipynb

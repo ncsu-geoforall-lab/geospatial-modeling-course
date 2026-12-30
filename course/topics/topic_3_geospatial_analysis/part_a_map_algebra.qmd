@@ -1,0 +1,42 @@
+---
+topic: "Topic 3A: Geospatial Analysis"
+title: "3.A Global, zonal and neighborhood operations, map algebra"
+date: "1/25/2027"
+activity: "Lecture & Lab"
+assignment-due-date: "2/10/2027"
+---
+
+Outline:
+
+- global and zonal statistics, neighborhood operations
+- raster map algebra
+  - expressions, operators, functions and variables
+  - basic calculations, integer and floating point data
+  - "if" conditions, handling NULLs and creating masks
+- raster map patching and overlay
+- raster map reclassification and rescaling
+
+## Lecture
+
+[Lecture slides: Neighborhood operations, map algebra](lectures/lecture_3a.qmd)
+
+Supplemental materials:
+
+- [Statistical measures and related formulas](https://www.spatialanalysisonline.com/HTML/index.html?statistical_measures_and_relat.htm)
+- [Petras V. et al., 2017, Generalized 3D fragmentation index derived from lidar point clouds, DOI: 10.1186/s40965-017-0021-8](https://opengeospatialdata.springeropen.com/articles/10.1186/s40965-017-0021-8), example of complex neighborhood operations on 2D and 3D raster
+- Original lecture:
+  [Slides](http://fatra.cnr.ncsu.edu/geospatial-modeling-course/slides/GIS_Anal_Lmalgebra.ppt), videos:
+  [Global, Zonal, and Focal Statistics](https://youtu.be/QiwfaPf1dKo),
+  [Map Algebra and Reclassification](https://youtu.be/TSNvEu6USjU).
+
+## Assignment part A
+
+Approaches:
+
+- Track 1 - GUI
+  - Approach:
+    [GRASS solution](assignments/grass_map_algebra.qmd),
+    [ArcGIS Pro solution](assignments/arcpro_map_algebra.qmd)
+  - [Comments/answers to HW questions](../../faq.qmd#map_algebra)
+- Track 2 - Jupyter Notebook
+  - [Follow instructions on GitHub](https://github.com/ncsu-geoforall-lab/GIS582-assignments/tree/main/3AB%20-%20Analysis)

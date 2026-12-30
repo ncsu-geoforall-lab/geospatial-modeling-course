@@ -1,0 +1,28 @@
+---
+title: "7. Flow modeling"
+description: "7.A Flow routing, watershed analysis; 7.B Hydrologic and Erosion modeling"
+order: 7
+aliases: 
+  - "/topics/flow_modeling.html"
+---
+
+## Content
+
+- [7.A Flow routing, watershed analysis](part_a_flow_routing.qmd)
+- [7.B Hydrologic and Erosion modeling](part_b_hydrologic_erosion_modeling.qmd)
+
+## Slides
+
+- [LECTURE:flow](lectures/lecture_7a.qmd)
+- [LECTURE:hydro_erosion](lectures/lecture_7b.qmd)
+
+## Assignments
+
+- [Homework 7 A and B:](assignments/assignment_7.qmd)
+  - [GRASS: Flow routing and watershed analysis](assignments/grass_hydrology.qmd)
+  - [GRASS: Erosion modeling](assignments/grass_hydrology_erosion.qmd)
+  - [GRASS: Surface water flow and erosion simulation](assignments/grass_simwe.qmd)
+  - [ArcGIS Pro: Flow routing and watershed analysis](assignments/arcpro_hydrology.qmd)
+  - [ArcGIS Pro: Erosion modeling](assignments/arcpro_hydrology_erosion.qmd)
+  - [ArcGIS: Flow routing and watershed analysis](assignments/arcgis_hydrology.qmd)
+  - [ArcGIS: Erosion modeling](assignments/arcgis_hydrology_erosion.qmd)
