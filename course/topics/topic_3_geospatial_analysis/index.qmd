@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [**Geospatial Analysis**: Basic raster operations](lectures/lecture_3a.qmd)
-- [**Geospatial Analysis**: proximity, buffers, cost surfaces](lectures/lecture_3b.qmd)
+- [Geospatial Analysis: Basic raster operations](lectures/lecture_3a.qmd)
+- [Geospatial Analysis: proximity, buffers, cost surfaces](lectures/lecture_3b.qmd)
 
 ## Assignments
 
@@ -25,3 +25,8 @@ aliases:
   - [ArcGIS Pro: Buffers, cost surfaces, least cost path](assignments/arcpro_buffers_cost.qmd)
   - [ArcGIS: Geospatial Analysis I: global, zonal and focal operations, map algebra](assignments/arcgis_map_algebra.qmd)
   - [ArcGIS: Buffers, cost surfaces, least cost path](assignments/arcgis_buffers_cost.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 3. Geospatial Analysis](assignments/notebooks.qmd)
+    - [3AB_Assignment.ipynb](assignments/3AB_Assignment.ipynb)
+    - [3A_Tutorial.ipynb](assignments/3A_Tutorial.ipynb)
+    - [3B.ipynb](assignments/3B.ipynb)
+    - [3B_Tutorial.ipynb](assignments/3B_Tutorial.ipynb)

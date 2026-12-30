@@ -9,8 +9,8 @@ order: 2
 
 ## Slides
 
-- [**Geospatial data models**](lectures/lecture_2a.qmd)
-- [**Geovisualization**](lectures/lecture_2b.qmd)
+- [Geospatial data models](lectures/lecture_2a.qmd)
+- [Geovisualization](lectures/lecture_2b.qmd)
 
 ## Assignments
 
@@ -21,3 +21,6 @@ order: 2
   - [ArcGIS Pro: Data display and visualization](assignments/arcpro_data_visualization.qmd)
   - [ArcGIS: Data models](assignments/arcgis_data_models.qmd)
   - [ArcGIS: Data display and visualization](assignments/arcgis_data_visualization.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 2. Geospatial Data Models and Visualization](assignments/notebooks.qmd)
+    - [2A_Assignment.ipynb](assignments/2A_Assignment.ipynb)
+    - [2A_Tutorial.ipynb](assignments/2A_Tutorial.ipynb)

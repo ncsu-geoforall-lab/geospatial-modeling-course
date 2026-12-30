@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [**Flow routing and watershed analysis**](lectures/lecture_7a.qmd)
-- [**Hydrologic and Erosion Modeling**](lectures/lecture_7b.qmd)
+- [Flow routing and watershed analysis](lectures/lecture_7a.qmd)
+- [Hydrologic and Erosion Modeling](lectures/lecture_7b.qmd)
 
 ## Assignments
 
@@ -26,3 +26,9 @@ aliases:
   - [ArcGIS Pro: Erosion modeling](assignments/arcpro_hydrology_erosion.qmd)
   - [ArcGIS: Flow routing and watershed analysis](assignments/arcgis_hydrology.qmd)
   - [ArcGIS: Erosion modeling](assignments/arcgis_hydrology_erosion.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 7 Flow Modeling](assignments/notebooks.qmd)
+    - [7A.ipynb](assignments/7A.ipynb)
+    - [7A_Tutorial.ipynb](assignments/7A_Tutorial.ipynb)
+    - [7B.ipynb](assignments/7B.ipynb)
+    - [7B_Tutorial.ipynb](assignments/7B_Tutorial.ipynb)
+    - [Optional_SIMWE.ipynb](assignments/Optional_SIMWE.ipynb)

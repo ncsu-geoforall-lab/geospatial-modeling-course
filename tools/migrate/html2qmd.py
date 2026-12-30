@@ -433,6 +433,12 @@ def write_topic_indexes(info, pages, anchors):
                         f"  - [{SOFTWARE_LABEL[software]}: {title}]"
                         f"({posixpath.relpath(dst, base)})"
                     )
+        notebook_page = ROOT / base / "assignments" / "notebooks.qmd"
+        if notebook_page.exists():
+            match = re.search(r'^title: (".*")$', notebook_page.read_text(), re.MULTILINE)
+            lines.append(f"  - [Jupyter Notebook: {json.loads(match.group(1))}](assignments/notebooks.qmd)")
+            for notebook in sorted((ROOT / base / "assignments").glob("*.ipynb")):
+                lines.append(f"    - [{notebook.name}](assignments/{notebook.name})")
         meta = {
             "title": data["title"],
             "description": "; ".join(title for _, title in data["parts"])

@@ -51,4 +51,7 @@ for number, topic in TOPICS.items():
         if pages:
             out.append(f"                - section: {LABEL[software]}\n                  contents:")
             out.extend(pages)
+    path = f"{base}/assignments/notebooks.qmd"
+    if (ROOT / path).exists():
+        out.append(item("Jupyter Notebooks", path, 16))
 print("\n".join(out))

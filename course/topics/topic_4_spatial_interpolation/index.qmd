@@ -13,8 +13,8 @@ aliases:
 
 ## Slides
 
-- [**Spatial Interpolation: Methods**](lectures/lecture_4a.qmd)
-- [**Spatial Interpolation: Splines**](lectures/lecture_4b.qmd)
+- [Spatial Interpolation: Methods](lectures/lecture_4a.qmd)
+- [Spatial Interpolation: Splines](lectures/lecture_4b.qmd)
 
 ## Assignments
 
@@ -25,3 +25,7 @@ aliases:
   - [ArcGIS Pro: Spatial interpolation and approximation II](assignments/arcpro_interpolation_2.qmd)
   - [ArcGIS: Spatial interpolation and approximation I: methods](assignments/arcgis_interpolation_1.qmd)
   - [ArcGIS: Spatial interpolation and approximation II](assignments/arcgis_interpolation_2.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 4. Spatial Interpolation](assignments/notebooks.qmd)
+    - [4AB_Assignment.ipynb](assignments/4AB_Assignment.ipynb)
+    - [4A_Tutorial.ipynb](assignments/4A_Tutorial.ipynb)
+    - [4B_Tutorial.ipynb](assignments/4B_Tutorial.ipynb)

@@ -13,9 +13,9 @@ aliases:
 
 ## Slides
 
-- [**Geomorphometry I:**: **Elevation surface modeling**](lectures/lecture_5a.qmd)
-- [**Geomorphometry II:**: **Basic topographic analysis**](lectures/lecture_5b.qmd)
-- [**Geomorphometry II:**: **Multitemporal DEM analysis**](lectures/lecture_5c.qmd)
+- [Geomorphometry I:: **Elevation surface modeling**](lectures/lecture_5a.qmd)
+- [Geomorphometry II:: **Basic topographic analysis**](lectures/lecture_5b.qmd)
+- [Geomorphometry II:: **Multitemporal DEM analysis**](lectures/lecture_5c.qmd)
 
 ## Assignments
 
@@ -27,3 +27,7 @@ aliases:
   - [ArcGIS Pro: Geomorphometry II: Spatial and Temporal Terrain Analysis](assignments/arcpro_terrain_analysis.qmd)
   - [ArcGIS: Geomorphometry I: Terrain Modeling](assignments/arcgis_terrain_modeling.qmd)
   - [ArcGIS: Geomorphometry II: Spatial and Temporal Terrain Analysis](assignments/arcgis_terrain_analysis.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 5. Geomorphometry](assignments/notebooks.qmd)
+    - [5A_ASCII.ipynb](assignments/5A_ASCII.ipynb)
+    - [5A_Tutorial.ipynb](assignments/5A_Tutorial.ipynb)
+    - [5B_Tutorial.ipynb](assignments/5B_Tutorial.ipynb)

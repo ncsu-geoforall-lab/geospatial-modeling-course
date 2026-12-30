@@ -9,7 +9,7 @@ order: 6
 
 ## Slides
 
-- [**Viewshed analysis and solar radiation**](lectures/lecture_6a.qmd)
+- [Viewshed analysis and solar radiation](lectures/lecture_6a.qmd)
 
 ## Assignments
 
@@ -17,3 +17,6 @@ order: 6
   - [GRASS: Viewshed and solar energy potential analysis](assignments/grass_viewshed_solar.qmd)
   - [ArcGIS Pro: Viewshed and solar radiation analysis](assignments/arcpro_viewshed_solar.qmd)
   - [ArcGIS: Viewshed and solar radiation analysis](assignments/arcgis_viewshed_solar.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 5. Geomorphometry](assignments/notebooks.qmd)
+    - [6.ipynb](assignments/6.ipynb)
+    - [6A_Tutorial.ipynb](assignments/6A_Tutorial.ipynb)

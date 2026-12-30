@@ -9,8 +9,8 @@ order: 1
 
 ## Slides
 
-- [**Geospatial Modeling**: GIS/MEA582](lectures/lecture_0.qmd)
-- [**Geospatial data acquisition**](lectures/lecture_1a.qmd)
+- [Geospatial Modeling: GIS/MEA582](lectures/lecture_0.qmd)
+- [Geospatial data acquisition](lectures/lecture_1a.qmd)
 - [Introduction to\ GRASS](lectures/lecture_1b.qmd)
 
 ## Assignments
@@ -21,3 +21,8 @@ order: 1
   - [GRASS: Import and export of data from different sources in GRASS](assignments/grass_import.qmd)
   - [ArcGIS Pro: Geospatial Data Introduction](assignments/arcpro_data_acquisition.qmd)
   - [ArcGIS: Geospatial Data Introduction](assignments/arcgis_data_acquisition.qmd)
+  - [Jupyter Notebook: NCSU GIS582 — 1. Geospatial Data Introduction](assignments/notebooks.qmd)
+    - [1A_Assignment.ipynb](assignments/1A_Assignment.ipynb)
+    - [1A_Tutorial.ipynb](assignments/1A_Tutorial.ipynb)
+    - [1B_Assignment.ipynb](assignments/1B_Assignment.ipynb)
+    - [1B_Tutorial.ipynb](assignments/1B_Tutorial.ipynb)

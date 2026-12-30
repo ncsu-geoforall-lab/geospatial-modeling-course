@@ -79,6 +79,8 @@ website:
                   contents:
                     - text: "Geospatial Data Introduction"
                       href: course/topics/topic_1_data_intro/assignments/arcgis_data_acquisition.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_1_data_intro/assignments/notebooks.qmd
         - section: "2. Geospatial Data Models and Visualization"
           href: course/topics/topic_2_data_models_visualization/index.qmd
           contents:
@@ -112,6 +114,8 @@ website:
                       href: course/topics/topic_2_data_models_visualization/assignments/arcgis_data_models.qmd
                     - text: "Data display and visualization"
                       href: course/topics/topic_2_data_models_visualization/assignments/arcgis_data_visualization.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_2_data_models_visualization/assignments/notebooks.qmd
         - section: "3. Geospatial Analysis"
           href: course/topics/topic_3_geospatial_analysis/index.qmd
           contents:
@@ -147,6 +151,8 @@ website:
                       href: course/topics/topic_3_geospatial_analysis/assignments/arcgis_map_algebra.qmd
                     - text: "Buffers, cost surfaces, least cost path"
                       href: course/topics/topic_3_geospatial_analysis/assignments/arcgis_buffers_cost.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_3_geospatial_analysis/assignments/notebooks.qmd
         - section: "4. Spatial Interpolation"
           href: course/topics/topic_4_spatial_interpolation/index.qmd
           contents:
@@ -182,6 +188,8 @@ website:
                       href: course/topics/topic_4_spatial_interpolation/assignments/arcgis_interpolation_1.qmd
                     - text: "Spatial interpolation and approximation II"
                       href: course/topics/topic_4_spatial_interpolation/assignments/arcgis_interpolation_2.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_4_spatial_interpolation/assignments/notebooks.qmd
         - section: "5. Geomorphometry"
           href: course/topics/topic_5_geomorphometry/index.qmd
           contents:
@@ -221,6 +229,8 @@ website:
                       href: course/topics/topic_5_geomorphometry/assignments/arcgis_terrain_modeling.qmd
                     - text: "Geomorphometry II: Spatial and Temporal Terrain Analysis"
                       href: course/topics/topic_5_geomorphometry/assignments/arcgis_terrain_analysis.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_5_geomorphometry/assignments/notebooks.qmd
         - section: "6. Viewshed, solar energy potential analysis"
           href: course/topics/topic_6_viewshed_solar/index.qmd
           contents:
@@ -246,6 +256,8 @@ website:
                   contents:
                     - text: "Viewshed and solar radiation analysis"
                       href: course/topics/topic_6_viewshed_solar/assignments/arcgis_viewshed_solar.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_6_viewshed_solar/assignments/notebooks.qmd
         - section: "7. Flow modeling"
           href: course/topics/topic_7_flow_modeling/index.qmd
           contents:
@@ -283,6 +295,8 @@ website:
                       href: course/topics/topic_7_flow_modeling/assignments/arcgis_hydrology.qmd
                     - text: "Erosion modeling"
                       href: course/topics/topic_7_flow_modeling/assignments/arcgis_hydrology_erosion.qmd
+                - text: "Jupyter Notebooks"
+                  href: course/topics/topic_7_flow_modeling/assignments/notebooks.qmd
         - section: Midterm
           href: course/topics/midterm/index.qmd
 
