@@ -19,7 +19,6 @@ Use your judgement to decide which maps to include in your report.
 Fill the sinks in DEM:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'elev'
@@ -33,7 +32,6 @@ Click 'Run'
 Compute flow direction:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Flow Direction' tool
 Set 'Input surface raster' to 'Fill_elev1'
 Set 'Output flow direction raster' to 'FlowDir_fill1'
@@ -43,7 +41,6 @@ Click 'Run'
 Compute flow accumulation:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Flow Accumulation' tool
 Set 'Input flow direction raster' to 'FlowDir_fill1'
 Set 'Output accumulation raster' to 'FlowAcc_fill1'
@@ -57,7 +54,6 @@ zoom-in to see the detail.\
 Compare with streams digitized from high resolution orthophoto:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select 'streams'
@@ -69,7 +65,6 @@ Change color to red: [how do the derived streams fit with the digitized data?]{.
 Derive drainage basins:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Basin' tool
 Set 'Input d8 flow direction raster' to 'FlowDir_fill1'
 Set 'Output Raster' to 'Basins_fill1'
@@ -79,7 +74,6 @@ Click 'Run'
 Derive flow path length:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Flow Length' tool
 Set 'Input flow direction raster' to 'FlowDir_fill1'
 Set 'Output Raster' to 'flowlength'
@@ -97,7 +91,6 @@ This is done when you set up the project in arcpro-->
 First check whether we have sinks, if yes, fill them in.
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'elev_ned'
@@ -120,7 +113,6 @@ Click 'Run'
 Compute flow direction and flow accumulation
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Flow Direction' tool
 Set 'Input surface raster' to 'Fill_elev30'
 Set 'Output flow direction raster' to 'FlowDir_fil30'
@@ -135,7 +127,6 @@ Click 'Run'
 Extract streams from flow accumulation using map algebra
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression= Con( "Flowacc_fil30" > 10000, 1, 0 ) output=Streams_der30
 Click 'Run'
@@ -144,7 +135,6 @@ Click 'Run'
 Create stream links from the stream raster and derive watersheds draining into these stream links:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Stream Link' tool
 Set 'Input stream raster' to 'Streams_der30'
 Set 'Input flow dir raster' to 'FlowDir_fil30'

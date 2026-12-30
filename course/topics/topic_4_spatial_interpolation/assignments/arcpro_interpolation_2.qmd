@@ -23,7 +23,6 @@ For the first interpolation, you'll leave the Weight field blank, accepting the 
 In subsequent interpolations, you'll enter the explicit weights.
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select elev_lid792_randpts
@@ -43,7 +42,6 @@ Evaluate impact of interpolation function parameters on the resulting surface
 using hillshade.
 
 ``` text
-
 Top ribbon->Analysis->Geoprocessing Group->Raster Analysis->cell size
 enter '2' for cell size
 Click 'OK'
@@ -67,7 +65,6 @@ In the first surface you'll use the RBF multi-quadric method.\
 In the second, you'll choose Regularized Spline.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Radial Basis Functions' tool
 Set the 'input features' to 'elev_lid792_randpts'
 Set the 'Z value' to 'value_'

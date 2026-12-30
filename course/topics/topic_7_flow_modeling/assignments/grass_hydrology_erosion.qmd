@@ -203,7 +203,6 @@ d.out.file erdep_classes
 Example output:
 
 ``` text
-
 [...]
 | #| description         |  %  | hectares |  acres  |
 |-4| severe erosion . . .| 0.19|  0.101300|  0.25031|
@@ -234,7 +233,6 @@ r.univar erdep
 ```
 
 ``` text
-
 sum: -2374.473814
 ```
 

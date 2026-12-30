@@ -177,7 +177,6 @@ v.out.ascii input=myfirestations separator=space precision=3 columns=ID,LOCATION
 You should get something like the following:
 
 ``` text
-
 635775.565 228121.693 19 19 4021 District Dr 0.076
 635940.262 225912.796 20 0 5001 Western Blvd 0.037
 637386.831 222569.152 21 0 1721 Trailwood Dr 0.071

@@ -84,7 +84,6 @@ All raster computations will be performed in the specified
 extent and with the given resolution.
 
 ``` text
-
 g.region -p
 
 north:      220750

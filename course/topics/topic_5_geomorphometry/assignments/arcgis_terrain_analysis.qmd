@@ -12,7 +12,6 @@ Start ArcMap.\
 Disable background processing.
 
 ``` text
-
 Start->Programs->ArcGIS->ArcMap
 Geoprocessing -> Geoporocessing Options... -> Uncheck "Enable" Background Processing
 ```
@@ -20,7 +19,6 @@ Geoprocessing -> Geoporocessing Options... -> Uncheck "Enable" Background Proces
 ## Compute basic topographic parameters from 10m NED
 
 ``` text
-
 In ArcMap
 Select File->Add Data->Add Data...
 Select ncrast.mdb/elev
@@ -40,7 +38,6 @@ with two color shades and light color in the middle.
 ## Compute topographic parameters from SRTM DEM and compare with NED
 
 ``` text
-
 In ArcMap
 Select File->Add Data->Add Data...
 Select ncrast.mdb/elev_srt
@@ -63,7 +60,6 @@ Use a previously created TIN or create a new one,\
 see the first assignment of two covering the topic of Spatial interpolation.
 
 ``` text
-
 In ArcMap
 Select File->Add Data->Add Data...
 Select ncshape.mdb/elev_lid792_randpts
@@ -72,7 +68,6 @@ Select ncshape.mdb/elev_lid792_randpts
 Create TIN 'tin' in 3D Analyst from these points if you don't have it already:
 
 ``` text
-
 Open ArcToolbox (if it's not already open)
 Select 3D Analyst Tools->Data Management->TIN->Create TIN
 Set 'Output TIN' to .\Analysis\lid792_tin
@@ -100,7 +95,6 @@ The default (ESRI) breaks (bins) are at 0.57, 1.43, 2.66, 5.71, 12.13, 24.89,
 45.0, 90.0.
 
 ``` text
-
 Open the ArcToolbox (if it's not already open)
 Select '3D Analyst Tools-> Triangulated Surface -> Surface Slope'
 Set 'Input Surface' to 'lid792_tin'
@@ -119,7 +113,6 @@ Assign suitable colors to the slope and aspect polygons.
 Derive slope from 1m raster DEM:
 
 ``` text
-
 Select File->Add Data->Add Data...
 Select ncrast.mdb/elid_792
 Open the ArcToolbox (if it's not already open)
@@ -132,7 +125,6 @@ Click 'OK'
 Choose similar color table as for the TIN. To get more continuous color table:
 
 ``` text
-
 right mouse click 'Slope_elid72'
 Select 'Properties -> Symbology"
 Change Classes to 32

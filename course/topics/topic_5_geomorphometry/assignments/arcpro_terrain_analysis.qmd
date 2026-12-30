@@ -17,7 +17,6 @@ Use your judgement to decide which maps to include in your report.
 ## Compute basic topographic parameters from 10m NED
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'elev'
@@ -36,7 +35,6 @@ with two color shades and light color in the middle.
 ## Compute topographic parameters from SRTM DEM and compare with NED
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'elev_srt'
@@ -60,7 +58,6 @@ Use a previously created TIN or create a new one,\
 see the first assignment of two covering the topic of Spatial interpolation.
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select elev_lid792_randpts
@@ -70,7 +67,6 @@ select elev_lid792_randpts
 Create TIN 'tin' in 3D Analyst from these points if you don't have it already:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Create TIN' tool
 Set 'Output TIN' to 'lid792_TIN'
 Set Input Feature Class to 'elev_lid792_randpts'
@@ -82,7 +78,6 @@ Click 'Run'
 Compute slope.\
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Surface Slope' tool
 Set 'Input Surface' to 'lid792_tin'
 Set 'Output Feature Class' as 'tin_SurfaceSlope'
@@ -95,7 +90,6 @@ Do the same for Surface Aspect to create: 'tin_SurfaceAspect'.\
 Derive slope from 1m raster DEM:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'e_lid_792'
@@ -108,7 +102,6 @@ Click 'Run'
 Choose similar color table as for the TIN. To get more continuous color table:
 
 ``` text
-
 right mouse click 'Slope_elid72'
 Select 'Symbology'
 Method "Natural Breaks'

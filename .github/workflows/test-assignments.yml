@@ -1,0 +1,81 @@
+name: Test assignments
+
+# Runs the command examples of the GRASS assignment pages (Track 1) and
+# executes the notebooks (Track 2) against the North Carolina sample dataset.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'course/topics/**/assignments/**'
+      - 'tests/**'
+      - '.github/workflows/test-assignments.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # Keep in step with grass.version in _variables.yml.
+    container: osgeo/grass-gis:8.6.0-ubuntu
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [track1, notebooks]
+    env:
+      GRASSDATA: /grassdata
+    steps:
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git unzip curl ca-certificates python3-venv build-essential
+
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Cache sample datasets
+        uses: actions/cache@v4
+        with:
+          path: /grassdata
+          key: nc-sample-data-v1
+
+      - name: Download sample datasets
+        run: |
+          mkdir -p "$GRASSDATA"
+          for name in nc_spm_08_grass7 nc_basic_spm_grass7; do
+            if [ ! -d "$GRASSDATA/$name" ]; then
+              grass --tmp-project XY --exec g.download.project \
+                url="https://grass.osgeo.org/sampledata/north_carolina/$name.tar.gz" path="$GRASSDATA"
+            fi
+          done
+
+      - name: Run Track 1 (GRASS assignment pages)
+        if: matrix.track == 'track1'
+        run: tests/run_track1.sh
+
+      - name: Run Track 2 (notebooks)
+        if: matrix.track == 'notebooks'
+        run: |
+          python3 -m venv --system-site-packages /opt/venv
+          /opt/venv/bin/pip install -r tests/requirements.txt
+          /opt/venv/bin/python tests/run_notebooks.py
+
+      - name: Upload maps and logs
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: assignment-tests-${{ matrix.track }}
+          path: |
+            tests/output/
+            !tests/output/notebooks/*/nc_*
+          retention-days: 14

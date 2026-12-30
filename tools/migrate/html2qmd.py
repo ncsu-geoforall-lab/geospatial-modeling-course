@@ -153,7 +153,8 @@ def preprocess(html):
     # name under another key so the page text does not change.
     html = re.sub(r"<pre data-filename=", '<pre class="text" data-file=', html)
     html = re.sub(r"<pre>", '<pre class="text">', html)
-    html = re.sub(r"(<pre[^>]*><code[^>]*>)\n", r"\1", html)
+    # Browsers drop a newline right after <pre>; pandoc keeps one after <code>.
+    html = re.sub(r"(<pre[^>]*>(?:<code[^>]*>)?)\n", r"\1", html)
     html = re.sub(r'<dl class="qa">', '<div class="qa"><dl>', html)
     if '<div class="qa"><dl>' in html:
         html = html.replace("</dl>", "</dl></div>")

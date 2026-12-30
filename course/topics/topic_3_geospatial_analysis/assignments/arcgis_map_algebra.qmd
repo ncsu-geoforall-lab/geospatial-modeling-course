@@ -13,7 +13,6 @@ Include resulting maps into your report
 Start ArcMap:
 
 ``` text
-
 Start->Programs->ArcGIS->ArcMap
 ```
 
@@ -22,7 +21,6 @@ Start->Programs->ArcGIS->ArcMap
 Add landuse feature class data.
 
 ``` text
-
 File->Add Data->Add Data...  ./ncrast.mdb/landcl96
 right click landcl96->Open Attribute Table
 ```
@@ -30,7 +28,6 @@ right click landcl96->Open Attribute Table
 Add a field (column) to the attribute table:
 
 ``` text
-
 left click Table Options menu (upper right corner of Table window) icon->Add Field...
 
 Set Name to 'area_sq_meters' and Type to 'Double'
@@ -39,7 +36,6 @@ Set Name to 'area_sq_meters' and Type to 'Double'
 Calculate area (populate the area_sq_meters field):
 
 ``` text
-
 right click the column heading and select 'Field Calculator'
 ```
 
@@ -48,7 +44,6 @@ You may see the pop-up window with the warning:
 Click YES
 
 ``` text
-
 double left click on Count to populate equation in the bottom menu
 Click on Multiply * button
 Type in 812.25 (i.e. area of each cell in square meters)
@@ -61,14 +56,12 @@ Compute %area for each category in each zipcode zone.
 Add zipcode data:
 
 ``` text
-
 File->Add Data->Add Data... ./ncrast.mdb/zipcodes
 ```
 
 Check out a Spatial Analyst Extension license:
 
 ``` text
-
 left click Customize Menu->Extensions...  check Spatial Analyst
 
 Open the ArcToolbox
@@ -85,7 +78,6 @@ Click 'OK'
 View the Tabulate results:
 
 ``` text
-
 Click on the 'List by Source' button at the top of the Table of Contents (TOC)
 right click zip_sum->Open
 ```
@@ -97,7 +89,6 @@ right click zip_sum->Open
 Create a copy of SRTM DSM map, converting cells with elevation=0 to NULL:
 
 ``` text
-
 File->Add Data->Add Data... ncrast.mdb/elev_srt
 right click elev_srt->Data->Export Data...
 Set the Location to '.\Map_algebra'
@@ -109,7 +100,6 @@ Click 'Yes' to add the GRID layer to the TOC
 Replace cells with elevation = 0 to nodata / NULL (i.e. -9999 for ArcGIS):
 
 ``` text
-
 Open the ArcToolbox (if not already open)
 Select Spatial Analyst Tools->Conditional->Set Null
 Set Input Conditional Raster to 'elev_srt2'
@@ -124,7 +114,6 @@ Click 'OK'
 Recode a 360-direction aspect map to 8 directions (D8):
 
 ``` text
-
 File->Add Data->Add Data...  .\ncrast.mdb\aspect
 select Spatial Analyst->Reclass->Reclassify
 Set Input raster to aspect
@@ -140,7 +129,6 @@ Click 'OK'
 Patching raster data (often called mosaicking):
 
 ``` text
-
 File->Add Data->Add Data...
 Select ncrast.mdb/elid_782 (hold down control key to select multiple layers)
    select ncrast.mdb/elid_783
@@ -165,7 +153,6 @@ Optional - have a look at the patched DEM in ArcScene.
 Create a subset of the map elevation for a subregion:
 
 ``` text
-
 File->Add Data->Add Data...
 Select ./ncrast.mdb/elev
 (Note: hold down control key to select multiple layers)
@@ -186,7 +173,6 @@ Compute Normalized Difference Vegetation Index (NDVI)
 (Note: make sure you have spaces around operators (=,-,/) ).
 
 ``` text
-
 File->Add Data->Add Data...
 Select ./ncrast.mdb/lsat7_40
 Select ./ncrast.mdb/lsat7_30
@@ -207,7 +193,6 @@ Assign the ndvi2 map a color ramp that has green for high values
 Compute the difference between the SRTM DSM and lidar-based NED DEM:
 
 ``` text
-
 File->Add Data->Add Data...
 Select ncrast.mdb/elev_ned
 Select ncrast.mdb/elev_srt
@@ -221,7 +206,6 @@ Click 'OK'
 Create a custom color table to distinguish the negative and positive values:
 
 ``` text
-
 right click elev_diff->Properties
 Click on Symbology tab
 Select a 'Red to Green' color ramp
@@ -233,7 +217,6 @@ Click 'OK'
 Create map of urban areas:
 
 ``` text
-
 File->Add Data->a Add Data...
 Select ncrast.mdb/landcl96
 Open the ArcToolbox (if not already open)
@@ -247,7 +230,6 @@ Click 'OK'
 Alternatively use the 'pick' operation:
 
 ``` text
-
 Open the ArcToolbox (if not already open)
 Select Spatial Analyst Tools->Conditional->Pick
 Set input position raster to landcl96
@@ -275,7 +257,6 @@ Click 'OK'
 Create a map where all land use categories \> 1 are set to null:
 
 ``` text
-
 Open the ArcToolbox (if not already open)
 Select 'Spatial Analyst->Map Algebra->Raster Calculator'
 Type in the expression: SetNull( "landcl96" > 1, "landcl96" )
@@ -286,7 +267,6 @@ Click 'OK'
 Create mask for areas with elevation between 60 and 100m and land use 1 or 2:
 
 ``` text
-
 File->Add Data->Add Data...
 Select ncrast.mdb/landcl96 (this layer may already be present in your project)
 Select ncrast.mdb/elev   (this layer may already be present in your project)

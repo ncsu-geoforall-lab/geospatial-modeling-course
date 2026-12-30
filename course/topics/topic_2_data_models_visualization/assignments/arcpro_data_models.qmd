@@ -23,7 +23,6 @@ You can search or browse the toolboxes.
 Compare resampling by nearest neighbor for discrete and continuous raster maps:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select elev_ned
@@ -49,7 +48,6 @@ Click 'Run'
 Check the resampled elevation surface using the aspect map:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the "aspect" tool.
 Set 'Input Raster' to 'ned_10m_nn'
 Set 'Output Raster' to 'C:\Users\username\Documents\ArcGIS\Projects\Assignment2a\Assignment2a.gdb\aspect_10m_nn'
@@ -60,7 +58,6 @@ Click 'Run'
 Reinterpolate DEMs (continuous raster data) using bilinear and bicubic interpolation:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the "resample" tool.
 Set 'Input Raster' to 'elev_ned'
 Set 'Output raster' to 'C:\Users\username\Documents\ArcGIS\Projects\Assignment2a\Assignment2a.gdb\ned_10m_bi'
@@ -79,7 +76,6 @@ Click 'Run'
 Check the interpolated elevation surface using aspect maps:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the "aspect" tool.
 Set 'Input Surface' to 'ned_10m_bi'
 Set 'Output raster' to 'C:\Users\username\Documents\ArcGIS\Projects\Assignment2a\Assignment2a.gdb\aspect_10m_bi'
@@ -94,7 +90,6 @@ Click 'Run'
 Resampling to lower resolution (downscaling) for continuous field data:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the "Aggregate" tool.
 Set 'Input raster' to 'elev_ned'
 Set 'Output raster' to 'C:\Users\username\Documents\ArcGIS\Projects\Assignment2a\Assignment2a.gdb\el_90m_mean'
@@ -106,7 +101,6 @@ Click 'Run'
 Resampling to lower resolution (downscaling) for discrete categories:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the "resample" tool.
 Set 'Input raster' to 'landcl96'
 Set 'Output raster' to 'C:\Users\username\Documents\ArcGIS\Projects\Assignment2a\Assignment2a.gdb\landcl_mode'
@@ -139,7 +133,6 @@ Click 'Run'
 Adjust the working region:
 
 ``` text
-
 Click 'Environments' tab (top of geoprocessing pane pane)
 Under 'Processing Extent' Set the processing extent to 'Same as layer' and select 'swwake_10m'
 Click 'Run'
@@ -149,7 +142,6 @@ Convert SW Wake subset of streets_wake layer
 to 30m raster representing speed limit:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to 'C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb'
 Select 'streets_wake'
@@ -190,7 +182,6 @@ Click 'Run'
 ## Convert Data from Raster to Vector
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to 'C:\Users\myname\Documents\ArcGIS\582data\ncsrast.gdb'
 Select 'bas_50k'

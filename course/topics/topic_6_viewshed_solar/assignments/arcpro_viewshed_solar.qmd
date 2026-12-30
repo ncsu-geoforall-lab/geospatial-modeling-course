@@ -20,7 +20,6 @@ Use your judgement to decide which maps to include in your report.
 ## Viewshed Analysis
 
 ``` text
-
 Add the raster elev_ned
 Add the point feature class fire_pt
 ```
@@ -28,7 +27,6 @@ Add the point feature class fire_pt
 Use Viewshed tool (not 'Viewshed 2' or the 'Ready to use tool') to compute the area visible from the fire_pt location.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the Visibility tool from the Spatial Analyst Toolbox or 3D Analyst toolbox (the tool is listed twice in the Geoprocessing list, but either works).
 Set input surface to 'elev_ned'
 Set observer feature to 'fire_pt'
@@ -39,7 +37,6 @@ Click 'Run'
 To see the ground elevation at the fire_pt, find the Export to Point tool in the Geoprocessing list.
 
 ``` text
-
 Input raster: evel_ned
 Input put: our x and y values for fire point
 Output rater: fire_pt_elevation
@@ -69,7 +66,6 @@ Edit tab on the ribbon->manage edits->'save'
 In the Geoprocessing pane, search for and select the 'Visibility' tool
 
 ``` text
-
     Set input surface to 'elev_ned'
     Set observer feature to 'fire_pt'
     Set output raster to 'viewshe_elev60'
@@ -103,7 +99,6 @@ Edit tab on the ribbon->manage edits->'save'
 Rerun the viewshed
 
 ``` text
-
     In the Geoprocessing pane, search for and select the 'Visibility' tool
     Set input surface to 'elev_ned'
     Set observer feature to 'fire_pt'
@@ -120,7 +115,6 @@ How much ground area is visible?]{.question}
 **Restrict the search area to an annulus 1000 m wide (from 1000m to 2000m) and restrict the search azimuth to the arc from NE (45 deg) to SE (135 deg).**
 
 ``` text
-
     In the Geoprocessing pane, search for and select the Visibility tool
     Set input surface to 'elev_ned'
     Set observer feature to 'fire_pt'
@@ -143,14 +137,12 @@ but instead of a single point, let's add a pair to the project\
 Here are the the coordinates (in NC State Plane NAD83) for a building on Centennial Campus:
 
 ``` text
-
 x=638898 and y=224528
 ```
 
 And for Jordan Hall on Central Campus:
 
 ``` text
-
 x=638887, y=225365.
 ```
 
@@ -158,7 +150,6 @@ Put these values into a text file (use e.g. Notepad but avoid MS Word). and save
 Your text file should look something like this:
 
 ``` text
-
 X,Y
 638898,224528
 638887,225365
@@ -167,7 +158,6 @@ X,Y
 Load your points to ArcGIS Pro:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'->'XY Point data'
 A new tool will open in the geoprocessing pane
 browse for your saved .txt file
@@ -200,7 +190,6 @@ Perform solar radiation analysis in Spatial Analyst:
 Compute the incident solar radiation for the summer solstice (day number=172)
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Area Solar Radiation' tool
 Set input raster = elev_ned
 Set the output raster = ned_solar172
@@ -221,7 +210,6 @@ Determine the difference in radiation energy between the two solstice extremes
 by differencing the two radiation rasters just created.\
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Set output to solar_diff
 In the calculator's expression field type:

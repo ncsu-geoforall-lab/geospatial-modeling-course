@@ -20,7 +20,6 @@ Compute a map of soil detachment rate using USLE3D equation which assumes that t
 This represents detachment limited sediment transport by overland flow.\
 
 ``` text
-
 E = RKLSCP
 ```
 
@@ -40,7 +39,6 @@ First compute slope, and flow accumulation for the elevation raster map e_lid792
 --Leave other values default if not specified--
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'e_lid792'  (NOT elid_792)
@@ -50,7 +48,6 @@ select 'e_lid792'  (NOT elid_792)
 Compute slope_1m map using the Slope function, we will use it later:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Slope' tool
 input'e_lid792
 output=slope_1m
@@ -60,7 +57,6 @@ Keep 'DEGREES' for output measurement
 Compute the flow accumulation map Flowacc:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Fill' tool
 input=e_lid792
 output=Fill_e_lid
@@ -87,7 +83,6 @@ Slope should be in radians,
 flowaccumulation is in number of cells so we multiply by resolution:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
 1.4 * (Power("Flowacc" * 1. / 22.1 , 0.4) * Power(Sin("slope_1m" * math.pi/180.0) / 0.09, 1.2))
@@ -100,7 +95,6 @@ Click 'Run'
 Now build the expression for soil detachment rate E (soil loss) s_loss. From the formula
 
 ``` text
-
 E = RKLSCP
 ```
 
@@ -113,7 +107,6 @@ P factor (prevention measures) is here taken to = 1.
 Multiplying all the factors in Raster Calculator we will compute the raster map of erosion rate
 
 ``` text
-
 Add ncrast.gdb/soils_kf
 Add ncrast.gdb/cfactb
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
@@ -135,7 +128,6 @@ We have already computed slope_1m and flowaccumulation, but we will also need di
 Compute aspect_1m map (direction of flow, direction of gradient vector) using the Aspect function:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Aspect'
 input=e_lid792
 output=aspect_1m
@@ -146,7 +138,6 @@ using the Raster Calculator.\
 For the exponents use m=n=1, resolution is 1.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
 "Flowacc" * 1. * Sin("slope_1m" * math.pi/180.0)
@@ -157,7 +148,6 @@ OR use m=1.3 and n=1.2 for study areas with extensive rills.\
 In this case, channels/streams will have large erosion rates due to high values of flowaccumulation.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
 (Power("Flowacc" * 1. , 1.3) * Power((Sin("slope_1m" * math.pi/180.0)), 1.2))
@@ -170,7 +160,6 @@ First compute components of sediment flow in x and y direction:
 Calculate qsx
 
 ``` text
-
 Be sure the 'cfactb' layer from earlier is in your map or you will receive an error-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
@@ -181,7 +170,6 @@ Output raster = qsx
 Calculate qsy
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
 "sflowtopo" * "soils_kf" * "cfactb" * 270. * Sin((- "aspect_1m" + 450.) * math.pi / 180.0)
@@ -193,7 +181,6 @@ as partial derivatives of sediment flow field, derived from slope and aspect
 - see eqs 1,2,3 from [here](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/reports/cerl99/rep99.html).
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Slope' tool
 input=qsx
 output=Slope_qsx
@@ -211,7 +198,6 @@ output=Aspect_qsy
 Compute qsx_dx and qsy_dy
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression=
 Cos((- "Aspect_qsx" + 450) * math.pi / 180.0) * Tan("Slope_qsx" * math.pi/180.0)
@@ -224,7 +210,6 @@ output=qsy_dy
 Finally compute net erosion deposition:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 expression="qsx_dx" + "qsy_dy"
 output=erdep
@@ -238,7 +223,6 @@ reveal the erosion/deposition pattern.\
 Here's an option that should yield pretty good contrast between erosion and deposition:
 
 ``` text
-
 RMC the erdep layer->Symbology
 Select 'Classify' from 'Primary symbology'
 Set Classes to 11

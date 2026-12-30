@@ -18,7 +18,6 @@ For the first interpolation, you'll leave the Weight field blank, accepting the 
 In subsequent interpolations, you'll enter the explicit weights.
 
 ``` text
-
 ArcMap File->Add Data->Add Data...
 Select ncshape.mdb/elev_lid792_randpts
 Check out a Spatial Analyst Extension license
@@ -40,7 +39,6 @@ Check out a 3D Analyst Extension license.\
 Set the default output raster cell size environment variable to 2.
 
 ``` text
-
 Geoprocessing->Environments...->Raster Analysis->Cell Size
 Set 'As Specified Below' and enter 2 in the field that follows.
 Click 'OK'
@@ -64,7 +62,6 @@ In the first surface you'll use the RBF multi-quadric method.\
 In the second, you'll choose Regularized Spline.
 
 ``` text
-
 Check out a Geostatistical Analyst Extension license
 Customize->Toolbars->Geostatistical Analysis'
 Select 'Geostatistical Analysis->Geostatistical Wizard'

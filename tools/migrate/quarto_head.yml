@@ -12,6 +12,7 @@ project:
     - "course/resources/*.docx"
     - "course/resources/*.odt"
     - "course/resources/*.tex"
+    - "course/resources/*.png"
     - "course/images/*.webm"
     - "course/topics/**/images/**/*.mp4"
     - "course/topics/**/images/**/*.mpg"

@@ -21,7 +21,6 @@ Use your judgement to decide which maps to include in your report.
 Display land use classes using custom color, add labels:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'landcl96'
@@ -42,7 +41,6 @@ In the 'symbology' pane, LMC on the color column boxes and replace the color for
 Save as layer to preserve the new color scheme and labels:
 
 ``` text
-
 RMC on the landcl96 entry in the Contents ->'Sharing'->'Save as layer file...'
 Save as landcl96.lyr in your assignment folder
 ```
@@ -87,7 +85,6 @@ In the 'Symbology' pane, change the color scheme to one of the predefined elevat
 Use a histogram equalized color table to display topographic slope:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'slope'
@@ -102,14 +99,12 @@ Change the Stretch Type to 'Histogram Equalize'
 Make a map with a legend, scale and grid:
 
 ``` text
-
 Turn off all layers except landcl96 in the Contents pane
 ```
 
 add the streams layer
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select 'streams'
@@ -130,7 +125,6 @@ by dragging a box on the layout
 Assign a fixed scale for the layout:
 
 ``` text
-
 In the map layout window, Contents pane, RMC 'Map Frame'->Properties
 Click the 'Dispay Options' tab in the 'Element/Format Map Frame' pane
 Select 'Fixed Scale' under constraint and set it to 1:50,000
@@ -139,7 +133,6 @@ Select 'Fixed Scale' under constraint and set it to 1:50,000
 Add a legend\
 
 ``` text
-
 On the 'Insert' tab in the 'Map Surrounds' group, click 'Legend'
 Click and drag on the layout to create the legend
 RMC on your new legend->Properties.  A new 'Element' pane will open
@@ -156,7 +149,6 @@ Drag the legend to a more appropriate location, and resize it to make it "fit" i
 Add a scale bar:
 
 ``` text
-
 On the 'Insert' tab, in the 'Map Surrounds' group, click the 'Scale Bar' button
 Select a scale bar (your choice)
 Click and drag on the layout to create the scale bar.
@@ -169,7 +161,6 @@ Place and resize the legend as you see fit for your map design. Make sure that t
 Add a grid:
 
 ``` text
-
 On the 'Insert' tab, in 'the Map Frames' group, click the 'Grid' button
 select a 'Measured Grid' option
 ```
@@ -177,7 +168,6 @@ select a 'Measured Grid' option
 Display roads with labels:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select 'roadsmajor'
@@ -253,7 +243,6 @@ You can view any scene as a global scene or a local scene by clicking the Global
 Start a Local Scene:
 
 ``` text
-
 With the 'elev' raster still in the map
 View tab on the ribbon->view->convert->'To Local Scene'
 A new 'Map_3d' window tab should open
@@ -262,7 +251,6 @@ A new 'Map_3d' window tab should open
 Or create a new Local Scene:
 
 ``` text
-
 Start a new projectSelect 'Local Scene' from the templates
 On the Map tab, in the Layer group, click 'Add Data'
 Add 'ncrast.gdb\elev'
@@ -272,7 +260,6 @@ Display 2-dimensional data as a 3-D surface (to render in 3-D):
 Add a ground elevation surface:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'->'Elevation source'
 Add 'ncrast.gdb\elev'
 ```
@@ -280,7 +267,6 @@ Add 'ncrast.gdb\elev'
 To change the vertical exaggeration (z-value multiplier, default is 1) for a layer:
 
 ``` text
-
 In the Contents pane, under Elevation Surfaces, click Ground
 The Elevation Surface contextual tab set appears on the ribbon
 Under Elevation Surface, click the Appearance tab
@@ -290,7 +276,6 @@ In the Drawing group, for Vertical Exaggeration, type 10
 Drape a vector feature over the 3-D (raster) surface:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Add  'ncshape.gdb\streets_wake'
 It may add the layer to the 3d layers in the contents pane.
@@ -302,7 +287,6 @@ and clip the extent of the much larger streets data to that of the surface.
 Change the color ramp for a layer:
 
 ``` text
-
 RMC 'elev'-> Symbology
 Use the 'Gallery' tab to scroll through the available ESRI-provided ramps.
 Choose one of the color ramps
@@ -311,7 +295,6 @@ Choose one of the color ramps
 Change the background color (useful for enhancing visualization).
 
 ``` text
-
 RMC 'Scene' in the 'Contents' pane->Properties ***May be Map_3d instead of scene***
 Go to the 'General' tab
 Choose the black color patch from the color palette drop-down menu
@@ -321,7 +304,6 @@ Click 'OK'.
 Adjust the direction (azimuth and altitude) and contrast of the light applied the surface:
 
 ``` text
-
 Reset the background color to white (refer to previous task)
 In the 'Contents' pane, under 'Elevation Surfaces', click 'Ground'
 The 'Elevation Surface' contextual tab set appears on the ribbon
@@ -336,7 +318,6 @@ Click 'OK'
 Adjust the lighting contrast:
 
 ``` text
-
 RMC 'Map_3d' in the 'Contents' pane->Properties
 Go to the 'Illumination' tab
 Use the contrast slider to adjust contrast value

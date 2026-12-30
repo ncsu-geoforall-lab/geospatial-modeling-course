@@ -28,7 +28,6 @@ Add the Bridges feature class (located in ncshape.mdb) to your project.
 Examine the descriptive attributes associated with the bridge features.
 
 ``` text
-
 RMC on the Bridges entry in the Table of Contents and select Open Attribute Table from
 the context menu.
 ```
@@ -39,7 +38,6 @@ the context menu.
 Create a new geodatabase to store data:
 
 ``` text
-
 Find the Catalog tab along the right side of the ArcMap map window and LMC to expand.
 Navigate in the catalog tree to C:\Users\myname\arcdata.
 Create a new folder called 'Assign1' in the arcdata folder.
@@ -51,7 +49,6 @@ Name it 'Assign1'.
 Copy data from one geodatabase to another:
 
 ``` text
-
 Open ncshape.mdb geodatabase in the [Arc]catalog tree
 LMC on ncshape.mdb to open it.
 ```
@@ -59,7 +56,6 @@ LMC on ncshape.mdb to open it.
 Copy a feature class from one geodatabase to another:
 
 ``` text
-
 Find and RMC bridges->Copy.
 Navigate to the Assign1 geodatabase; On the geodatabase icon: RMC -> Paste.
 Click 'OK' in the Data Transfer dialog.
@@ -70,7 +66,6 @@ Note: you can also remove the data layer using the same menu
 Convert a feature class to a shape file:
 
 ``` text
-
 Open ncshape.mdb in the ArcCatalog window.
 RMC bridges->Export->To Shapefile (single).
 Set Output Location to C:\Users\myname\arcdata\Assign1 (your Assign1 folder).
@@ -83,7 +78,6 @@ Click 'OK'.
 Adding Raster Data into Data Frame:
 
 ``` text
-
 File->Data->Add Data...
 Navigate to the ncrast.mdb geodatabase and add the elev raster layer
 ```
@@ -91,7 +85,6 @@ Navigate to the ncrast.mdb geodatabase and add the elev raster layer
 Turn the Bridges Layers Off:
 
 ``` text
-
 LMC the check boxes (to remove the existing checks) next to each
 of the three bridge entries in the TOC.
 ```
@@ -99,14 +92,12 @@ of the three bridge entries in the TOC.
 Zoom to the elev raster layer:
 
 ``` text
-
 RMC on elev and select Zoom to Layer
 ```
 
 Change color scheme:
 
 ``` text
-
 RMC elev->Properties and select the 'Symbology' tab
 Change the Color Ramp (Color Ramp drop down menu) to one that
 represents elevation intuitively (it makes sense to you)
@@ -115,7 +106,6 @@ represents elevation intuitively (it makes sense to you)
 Add hillshade data into the data frame:
 
 ``` text
-
 File->Data->Add Data...
 Add elev_sh from the ncrast.mdb geodatabase
 ```
@@ -123,7 +113,6 @@ Add elev_sh from the ncrast.mdb geodatabase
 Change the transparency of the hillshade:
 
 ``` text
-
 RMC elev_sh->Properties
 Click on the 'Display' Tab
 Set Transparency to 70%
@@ -133,7 +122,6 @@ Click 'OK'
 Display vector points and lines:
 
 ``` text
-
 File->Data->Add Data...
 Add streets_wake, roadsmajor, schools_wake from the ncshape.mdb geodatabase
 Hint: press and hold the control key to add multiple data layers
@@ -142,7 +130,6 @@ Hint: press and hold the control key to add multiple data layers
 Change the line style:
 
 ``` text
-
 RMC roadsmajor->Properties and select 'Symbology' tab
 Click on the button displaying the current symbol
 Change the color to red and the width to 1.6
@@ -153,7 +140,6 @@ Click 'OK'
 Change the point style:
 
 ``` text
-
 LMC directly on the symbol for schools_wake in the Table of Contents (shortcut to the
 symbol selector)
 Select 'School 1' It's about half way down in the symbol palette
@@ -164,7 +150,6 @@ Click 'OK'
 Trim the Vector Display to Match the Raster's Geographic Extent:
 
 ``` text
-
 RMC Layers at the top of the TOC
 Select Properties->Data Frame->Clip Options->Clip to shape
 LMC Specify Shape button
@@ -183,7 +168,6 @@ display in the are covered by the elev and hillshade rasters.
 Save the map for your report:
 
 ``` text
-
 LMC File->Export map  (Save the file to your Assign1 workspace as pdf or png)
 ```
 

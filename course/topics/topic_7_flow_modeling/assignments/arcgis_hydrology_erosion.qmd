@@ -12,14 +12,12 @@ Create the assignment working directory (folder) .\\Erosion\
 Start ArcMap:
 
 ``` text
-
 Start->Programs->ArcGIS->ArcMap
 ```
 
 Check out a Spatial Analyst Extension license:
 
 ``` text
-
 Under Tools->Extensions make sure there is a check next to 'Spatial Analyst'
 Select View->Toolbars->Spatial Analyst to activate the extension
 ```
@@ -27,7 +25,6 @@ Select View->Toolbars->Spatial Analyst to activate the extension
 Set your workspace and scratch workspace to C:\\path\\.Erosion
 
 ``` text
-
 Geoprocessing>Environments>Workspace
 ```
 
@@ -37,7 +34,6 @@ Compute a map of soil detachment rate using USLE3D equation which assumes that t
 This represents detachment limited sediment transport by overland flow.\
 
 ``` text
-
 E = RKLSCP
 ```
 
@@ -56,7 +52,6 @@ For units and explanation of constants see [**Erosion modeling notes**](../../..
 First compute slope, and flow accumulation for the elevation raster map e_lid792 (NOT elid_792):
 
 ``` text
-
 In ArcMap
 Add the raster feature layer: ncrast.mdb/e_lid792  (NOT elid_792)
 Open the ArcToolbox
@@ -65,7 +60,6 @@ Open the ArcToolbox
 Compute slope_1m map using the Slope function, we will use it later:
 
 ``` text
-
 Select 'Spatial Analyst Tools->Surface->Slope'
 input: e_lid792 output: slope_1m
 keep DEGREES for units
@@ -74,7 +68,6 @@ keep DEGREES for units
 Compute the flow accumulation map Flowacc:
 
 ``` text
-
 Compute Fill input=e_lid792 output=Fill_e_lid
 Compute FlowDirection input=Fill_e_lid output=FlowDir_fil
 Compute FlowAccumulation input=FlowDir_fil output=Flowacc
@@ -89,7 +82,6 @@ Note that the lsfac map represents the topographic factor LS used in the USLE3D 
 Flowacc map multiplied by resolution is the contributing area per unit width U.
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 ```
 
@@ -98,7 +90,6 @@ Slope should be in radians,
 flowaccumulation is in number of cells so we multiply by resolution:
 
 ``` text
-
 1.4 * (Power("Flowacc" * 1. / 22.1 , 0.4) * Power(Sin("slope_1m" * math.pi/180.0) / 0.09, 1.2))
 Set the output raster to lsfac
 Click 'OK'
@@ -109,7 +100,6 @@ Click 'OK'
 Now build the expression for soil detachment rate E (soil loss) s_loss. From the formula
 
 ``` text
-
 E = RKLSCP
 ```
 
@@ -122,7 +112,6 @@ P factor (prevention measures) is here taken to = 1.
 Multiplying all the factors in Raster Calculator we will compute the raster map of erosion rate
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 expression=
 270.0 * "cfactb" * "lsfac" * "soils_kf"
@@ -142,7 +131,6 @@ We have already computed slope_1m and flowaccumulation, but we will also need di
 Compute aspect_1m map (direction of flow, direction of gradient vector) using the Aspect function:
 
 ``` text
-
 'Spatial Analyst Tools->Surface->Aspect'
 input=e_lid792, output=aspect_1m
 ```
@@ -152,7 +140,6 @@ using the Raster Calculator.\
 For the exponents use m=n=1, resolution is 1.
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 expression=
 "Flowacc" * 1. * Sin("slope_1m" * math.pi/180.0)
@@ -163,7 +150,6 @@ OR use m=1.3 and n=1.2 for study areas with extensive rills.\
 In this case, channels/streams will have large erosion rates due to high values of flowaccumulation.
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 expression=
 (Power("Flowacc" * 1. , 1.3) * Power((Sin("slope_1m" * math.pi/180.0)), 1.2))
@@ -176,7 +162,6 @@ First compute components of sediment flow in x and y direction:
 Calculate qsx
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 expression=
 "sflowtopo" * "soils_kf" * "cfactb" * 270. * Cos((- "aspect_1m" + 450.) * math.pi / 180.0)
@@ -186,7 +171,6 @@ Output raster = qsx
 Calculate qsy
 
 ``` text
-
 In the ArcToolbox, Select 'Spatial Analyst->Map Algebra->Raster Calculator
 expression=
 "sflowtopo" * "soils_kf" * "cfactb" * 270. * Sin((- "aspect_1m" + 450.) * math.pi / 180.0)
@@ -198,7 +182,6 @@ as partial derivatives of sediment flow field, derived from slope and aspect
 - see eqs 1,2,3 from [here](http://fatra.cnr.ncsu.edu/~hmitaso/gmslab/reports/cerl99/rep99.html).
 
 ``` text
-
 In ArcToolbox
 'Spatial Analyst Tools->Surface->Slope'
 input=qsx, output=Slope_qsx
@@ -207,7 +190,6 @@ input=qsx, output=Slope_qsx
 In the same way compute Aspect_qsx, Slope_qsy and Aspect_qsy
 
 ``` text
-
 In ArcToolbox
 'Spatial Analyst Tools->Surface->Aspect'
 input=qsx, output=Aspect_qsx
@@ -221,7 +203,6 @@ input=qsy, output=Aspect_qsy
 Compute qsx_dx and qsy_dy
 
 ``` text
-
 'Spatial Analyst->Map Algebra->Raster Calculator:
 expression=
 Cos((- "Aspect_qsx" + 450) * math.pi / 180.0) * Tan("Slope_qsx" * math.pi/180.0)
@@ -234,7 +215,6 @@ output=qsy_dy
 Finally compute net erosion deposition:
 
 ``` text
-
 'Spatial Analyst->Map Algebra->Raster Calculator:
 expression="qsx_dx" + "qsy_dy"
 output=erdep
@@ -248,7 +228,6 @@ reveal the erosion/deposition pattern.\
 Here's an option that should yield pretty good contrast between erosion and deposition:
 
 ``` text
-
 Open Layer Properties for the erdep layer
 Under the Symbology tab‚
 Select Classified from options (Unique Values, Classified, Stretched, Discrete) in the left column

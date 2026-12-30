@@ -20,7 +20,6 @@ set the spatial extent using the options under Environments, for example:\
 to constrain analyses results to the extents defined by intersection of input features:\
 
 ``` text
-
 Analysis tab on the ribbon Geoprocessing->Environments-> 'Processing extent'
 Choose 'Intersection of Inputs' from the drop down menu.
 Click 'Run'
@@ -47,7 +46,6 @@ Click 'Run'
 Create the buffers:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 Select 'lakes'
@@ -64,7 +62,6 @@ Click 'Run'
 Select the locations that overlay developed areas:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Type in the expression: SetNull( "landcl96" > 2, "lk_dist")
 Set the Output raster to 'dev_lakes'
@@ -74,7 +71,6 @@ Click 'Run'
 ## Compute cost surface from accident based on speed limits
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 Select 'streets_wake'
@@ -90,7 +86,6 @@ Click 'Run'
 Verify the working directory then modify mask and cell size:
 
 ``` text
-
 Click on the Analysis tab on the ribbon and click Environments.
 Verify workspace is set to the assignment gdb you created at the beginning of this assignment
 Under 'Raster Analysis' set the 'Cell Size' to 'str_speed'
@@ -102,7 +97,6 @@ Assign travel time per cell in hours, compute cost surface.\
 Assign null values a speed of 5.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Type in the expression: Con(IsNull("str_speed"),5,"str_speed")
 Set the Output raster to 'str_speed2'
@@ -118,7 +112,6 @@ We create a cost raster where cost is time to cross one map unit.
 Create travel time
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Type in the expression: 0.00062137 / "str_speed2"
 Set the 'Output raster' to str_trv
@@ -127,7 +120,6 @@ Set the 'Output raster' to str_trv
 Create a fire location
 
 ``` text
-
 Browse to your project GDB in the 'Catalog' pane
 right click->new->feature class
 set name to 'fire_pt'
@@ -145,7 +137,6 @@ clear the selection in the 'selection' group of the 'edit 'window
 Create cost surface
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Cost Distance' tool
 Set 'Input raster or feature source data' to 'fire_pt'
 Set 'Input Cost raster' to 'str_trv'
@@ -160,7 +151,6 @@ Click 'Run'
 Find cost
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 Select 'firestations'
@@ -177,7 +167,6 @@ However, if the table does not get added:
 
 ``` text
 
-
 Map->layer-> Add Data ->
 Select 'station_costs' from your project GDB
 ```
@@ -185,7 +174,6 @@ Select 'station_costs' from your project GDB
 Open the station_costs table and sort on the field 'STR_COST_Band_1':
 
 ``` text
-
 RMC 'station_costs' -> Open
 RMC column named 'STR_COST_Band_1' and choose 'Sort Ascending'
 Note the range of cost values.
@@ -197,7 +185,6 @@ Note: create the firestations as a shapefile if the below
 does not work with geodatabase firestations.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Cost Path' tool
 Set 'Input raster or feature destination data' to 'firestations'
 Set 'Destination field' to 'OBJECTID'

@@ -19,7 +19,6 @@ Use your judgement to decide which maps to include in your report.
 Add landuse feature class data.
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'landcl96'
@@ -30,7 +29,6 @@ RMC landcl96->'Attribute Table' in the Contents pane
 Add a field (column) to the attribute table:
 
 ``` text
-
 LMC Field, 'Add' along the top of the attribute window
 
 Set Field Name to 'area_sq_meters' and Data Type to 'Double'
@@ -41,7 +39,6 @@ Save changes
 Calculate area (populate the area_sq_meters field):
 
 ``` text
-
 RMC the column heading and select 'Calculate Field'
 You will see the 'Calculate field' tool in the geoprocessing pane (this can also be searched like other geoprocessing tools)
 Input=landcl96
@@ -61,7 +58,6 @@ Compute %area for each category in each zipcode zone.
 Add zipcode data:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'zipcodes'
@@ -80,7 +76,6 @@ Click 'Run'
 View the Tabulate results:
 
 ``` text
-
 Look for a new 'Standalone Tables section at the bottom of the Contents pane
 RMC zip_sum->Open
 ```
@@ -92,7 +87,6 @@ RMC zip_sum->Open
 Create a copy of SRTM DSM map, converting cells with elevation=0 to NULL:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'elev_srt'
@@ -107,7 +101,6 @@ Click 'Export'
 Replace cells with elevation = 0 to nodata / NULL (i.e. -9999 for ArcGIS):
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Set Null' tool
 Set Input Conditional Raster to 'elev_srt2'
 Click the 'New Expression' button and modify to 'Where VALUE is equal to 0'
@@ -121,7 +114,6 @@ Click 'Run'
 Recode a 360-direction aspect map to 8 directions (D8):
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 select 'aspect'
@@ -141,7 +133,6 @@ Click 'Run'
 Patching raster data (often called mosaicking):
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 (hold down control key to select multiple layers)
@@ -168,7 +159,6 @@ Optional - have a look at the patched DEM in ArcScene.
 Create a subset of the map elevation for a subregion:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 Select 'ortho01'
@@ -188,7 +178,6 @@ Compute Normalized Difference Vegetation Index (NDVI)
 (Note: make sure you have spaces around operators (=,-,/) ).
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 Select 'lsat7_40'
@@ -209,7 +198,6 @@ Assign the ndvi2 map a color ramp that has green for high values
 Compute the difference between the SRTM DSM and lidar-based NED DEM:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 Select 'elev_ned'
@@ -223,7 +211,6 @@ Click 'Run'
 Create a custom color table to distinguish the negative and positive values:
 
 ``` text
-
 right click elev_diff->Symbology
 Select a 'Red to Green' color scheme
 ```
@@ -233,7 +220,6 @@ Select a 'Red to Green' color scheme
 Create map of urban areas:
 
 ``` text
-
 In the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncrast.gdb
 Select 'landcl96' (this layer may already be present in your project)
@@ -246,7 +232,6 @@ Click 'Run'
 Alternatively use the 'pick' tool:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Pick' tool
 Set input position raster to 'landcl96'
 Set the input rasters as constant values: 1 and 2.
@@ -273,7 +258,6 @@ Click 'OK'
 Create a map where all land use categories \> 1 are set to null:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Type in the expression: SetNull( "landcl96" > 1, "landcl96" )
 Set output raster to 'developed'
@@ -283,7 +267,6 @@ Click 'Run'
 Create mask for areas with elevation between 60 and 100m and land use 1 or 2:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Raster Calculator' tool
 Type in the expression:
 SetNull( (("elev" < 100) & ("elev" > 60)) & (("landcl96" == 1) | ("landcl96" == 2)), 1)

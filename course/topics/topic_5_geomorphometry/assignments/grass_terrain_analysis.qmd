@@ -352,7 +352,6 @@ Minimum which you obtain should be 123.521m.
 Bottom of 4m excavation will be then
 
 ``` text
-
 123.52 - 4 = 119.52
 ```
 

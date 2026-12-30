@@ -9,7 +9,8 @@
         text: NCSU GeoForAll Lab
 
     left:
-      - href: "{{< var course_params.moodle_link >}}"
+      # Shortcodes are not expanded here: keep in step with moodle_link in _variables.yml.
+      - href: "https://moodle-courses2527.wolfware.ncsu.edu/course/view.php?id=12590&bp=s"
         text: Moodle site
       - href: https://help.ncsu.edu/
         text: Computing Help

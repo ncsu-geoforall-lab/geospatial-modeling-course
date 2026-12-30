@@ -1,0 +1,16 @@
+# Python packages needed to execute the assignment notebooks (tests/run_notebooks.py).
+# GRASS itself and its Python packages come from the GRASS installation.
+nbclient
+nbformat
+ipykernel
+numpy
+matplotlib
+pandas
+pillow
+folium
+ipyleaflet
+pystac>=1.12
+pystac_client>=0.8
+tqdm>=4.67
+laspy[lazrs]
+pyvista

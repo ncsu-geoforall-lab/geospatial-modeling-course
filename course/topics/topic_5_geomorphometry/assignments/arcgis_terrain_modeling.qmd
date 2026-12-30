@@ -62,7 +62,6 @@ With the LAS dataset filtered for ground points only, now we can analyze the poi
 Calculate point density at 2m resolution:
 
 ``` text
-
 Open ArcToolbox
 Select 'Data Management->LAS Dataset->LAS Point Statistics as Raster'
 Set 'Input Features' to 'lidar_all'
@@ -79,7 +78,6 @@ Set 'Display NoData as' to red to highlight any areas with zero points.
 Calculate point density at 6m resolution:
 
 ``` text
-
 Open ArcToolbox
 Select 'Data Management->LAS Dataset->LAS Point Statistics as Raster'
 Set 'Input Features' to 'lidar_all'
@@ -96,7 +94,6 @@ Set 'Display NoData as' to red to highlight any areas with zero points.
 ### Compute a raster map representing range of elevation values per cell at 6m resolution
 
 ``` text
-
 Open ArcToolbox
 Select 'Data Management->LAS Dataset->LAS Point Statistics as Raster'
 Set 'Input Features' to 'lidar_all'
@@ -112,7 +109,6 @@ Click 'OK'
 [Based on the point density rasters created in the previous steps, what would be an appropriate resolution for binning the ground points? What does the range raster tell you about binning at this resolution?]{.question}
 
 ``` text
-
 Ensure that the LAS dataset is still filtered to include only class 2 (ground) points.
 Open ArcToolbox
 Select 'Conversion Tools->To Raster->LAS Dataset to Raster'
@@ -134,7 +130,6 @@ LAS to multipoint can be used to create a vector point file from a point cloud. 
 Add some background data to give context:
 
 ``` text
-
 Select Menu File -> Add Data -> Add Data...
 Select ncshape.mdb/streets_wake
 Select ncshape.mdb/lakes
@@ -144,7 +139,6 @@ Select ncshape.mdb/streams
 Display orthophoto:
 
 ``` text
-
 Select Menu 'File -> Add Data -> Add Data...'
 Select ./Modeling/ortho_0793_016_ncspm.tif
 ```
@@ -168,7 +162,6 @@ Click 'OK'
 Interpolate DSM:
 
 ``` text
-
 Check out a Geostatistical Analyst Extension license
 Turn on the Geostatistical Analyst Extension
 Menu -> Customize ->Extensions...
@@ -186,7 +179,6 @@ Click 'OK' to close report
 Find out what areas have multiple returns:
 
 ``` text
-
 Select '3D Analyst->Conversion->From File->LAS to Multipoint'
 Set 'Output Feature Class' to '.\Modeling\lidar_multi'
 Fill the rest as before but in 'Input return values', uncheck 'ANY_RETURNS' and check all values greater than 1. (2-8)

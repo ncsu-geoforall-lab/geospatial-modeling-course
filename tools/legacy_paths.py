@@ -22,8 +22,8 @@ COPIES = [
 ]
 
 for pattern, target in COPIES:
-    for source in sorted(OUT.glob(pattern)):
-        if source.is_file() and source.suffix != ".html":
+    for source in sorted(ROOT.glob(pattern)):
+        if source.is_file() and source.suffix != ".qmd":
             destination = OUT / target / source.name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination)

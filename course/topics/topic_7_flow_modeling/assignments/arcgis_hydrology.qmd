@@ -11,7 +11,6 @@ Create the assignment working directory (folder) .\\Hydro\
 Start ArcMap\
 
 ``` text
-
 Start->Programs->ArcGIS->ArcMap
 ```
 
@@ -20,7 +19,6 @@ Start->Programs->ArcGIS->ArcMap
 Fill the sinks in DEM:
 
 ``` text
-
 In ArcMap: add the raster feature layer ncrast.mdb/elev
 Open the ArcToolbox
 Select 'Spatial Analyst Tools->Hydrology->Fill'
@@ -32,7 +30,6 @@ Click 'OK'
 Compute flow direction:
 
 ``` text
-
 In ArcToolbox
 Select 'Spatial Analyst Tools->Hydrology->Flow Direction'
 Set 'Input' to 'Fill_elev1'
@@ -43,7 +40,6 @@ Click 'OK'
 Compute flow accumulation:
 
 ``` text
-
 In ArcToolbox
 Select 'Spatial Analyst Tools->Hydrology->Flow Accumulation'
 Set 'Input' to 'FlowDir_fill1'
@@ -58,7 +54,6 @@ zoom-in to see the detail.\
 Compare with streams digitized from high resolution orthophoto:
 
 ``` text
-
 In ArcMap add ncshape.mdb/streams
 ```
 
@@ -67,7 +62,6 @@ Change color to red: [how do the derived streams fit with the digitized data?]{.
 Derive drainage basins:
 
 ``` text
-
 
 In ArcToolbox
 Select 'Spatial Analyst Tools->Hydrology->Basin'
@@ -79,7 +73,6 @@ Click 'OK'
 Derive flow path length:
 
 ``` text
-
 In ArcToolbox
 Select 'Spatial Analyst Tools->Hydrology->Flow Length'
 Set 'Input' to 'FlowDir_fill1'
@@ -92,7 +85,6 @@ Click 'OK'
 Set your workspace and scratch workspace to C:\\path\\.Hydro
 
 ``` text
-
 Geoprocessing>Environments>Workspace
 Add ncrast/elev_ned
 ```
@@ -100,7 +92,6 @@ Add ncrast/elev_ned
 First check whether we have sinks, if yes, fill them in.
 
 ``` text
-
 Spatial Analyst Tools->Hydrology->Flow Direction
 input=elev_ned output=FlowDir_el30
 Spatial Analyst Tools->Hydrology->Sink
@@ -112,7 +103,6 @@ input=elev_ned output=Fill_elev30
 Compute flow direction and flow accumulation
 
 ``` text
-
 Spatial Analyst Tools->Hydrology->Flow Direction
 input=Fill_elev30 output=FlowDir_fil30
 Spatial Analyst Tools->Hydrology->Flow Accumulation
@@ -122,7 +112,6 @@ input=FlowDir_fil30 output=Flowacc_fil30
 Extract streams from flow accumulation using map algebra
 
 ``` text
-
 Spatial Analyt Tools>Map Algebra>Raster Calculator
 expression= Con( "Flowacc_fil30" > 10000, 1, 0 ) output=Streams_der30
 ```
@@ -130,7 +119,6 @@ expression= Con( "Flowacc_fil30" > 10000, 1, 0 ) output=Streams_der30
 Create stream links from the stream raster and derive watersheds draining into these stream links:
 
 ``` text
-
 Spatial Analyst Tools->Hydrology->Stream Link
 input=Streams_der30 flow dir raster=FlowDir_fil30 output=Source30
 Spatial Analyst Tools->Hydrology->Watershed

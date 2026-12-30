@@ -111,7 +111,6 @@ Click 'Run'
 [Based on the point density rasters created in the previous steps, what would be an appropriate resolution for binning the ground points? What does the range raster tell you about binning at this resolution?]{.question}
 
 ``` text
-
 Ensure that the LAS dataset is still filtered to include only class 2 (ground) points.
 In the Geoprocessing pane, search for and select the 'LAS Dataset to Raster' tool
 Set 'Input LAS Dataset' to 'lidar_all'
@@ -133,7 +132,6 @@ LAS to multipoint can be used to create a vector point file from a point cloud. 
 Add some background data to give context:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select  streets_wake
@@ -144,7 +142,6 @@ Select streams
 Display orthophoto:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data
 select ortho_0793_016_ncspm.tif
@@ -166,7 +163,6 @@ Click 'Run'
 Interpolate DSM:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Radial Basis Functions' tool
 Set 'Input features' to 'lidar_first'
 Set 'Z field' to 'Shape.Z'
@@ -178,7 +174,6 @@ Click 'Run'
 Find out what areas have multiple returns:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'LAS to Multipoint' tool
 Set 'Input' to 'tile_0793_016_spm.las'
 Set 'Output ' to 'lidar_multi'

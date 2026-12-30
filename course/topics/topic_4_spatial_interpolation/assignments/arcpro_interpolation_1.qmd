@@ -20,7 +20,6 @@ Compute DEM based on voronoi polygons and check it with hillshade.\
 Compute and display voronoi polygons with centroids (clear data frame).
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\myname\Documents\ArcGIS\582data\ncshape.gdb
 select 'elev_lid792_randpts'
@@ -41,7 +40,6 @@ Click 'Run'
 Convert to raster and display with standard elevation color.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Polygon To Raster' tool
 Set 'Input Feature' to 'elev_vor'
 Set 'Value Field' to 'value_'
@@ -53,7 +51,6 @@ Click 'Run'
 Set the Raster Analyst Cell Size to 2m in Environment Settings.
 
 ``` text
-
 On the top ribbon->'Analysis' tab->'Geoprocessing' group->'Environments'->'Raster Analysis' section
 NOTE: this will set the default cell size to 2 units (meters) for all subsequent processing.
 Set 'Cell Size' to a value of 2 by typing in the box
@@ -63,7 +60,6 @@ Click 'OK'
 Check the result using hillshade.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Hillshade' tool
 Set 'Input Raster' to 'elev_vor2m'
 Set 'Output Raster' to 'Hillsh_vor_2m'
@@ -75,7 +71,6 @@ Click 'Run'
 First create TIN:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Create TIN' tool
 Set 'Output TIN' to 'elev_lid792_TIN'
 Set Input Feature Class to 'elev_lid792_randpts'
@@ -87,7 +82,6 @@ Click 'Run'
 Interpolate TIN to raster DEM.\
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'TIN to Raster' tool
 Set 'Input Tin' to 'elev_lid792_TIN'
 Set Output Raster to tinrast_2m
@@ -99,7 +93,6 @@ Click 'Run'
 Display as hillshade:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Hillshade' tool
 Set 'Input Raster' to 'tinrast_2m'
 Set 'Output Raster' to 'Hlshtinrast2m'
@@ -113,7 +106,6 @@ Alternatively, convert your map to a Local Scene and visualize as described in t
 Interpolate DEM using IDW:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'IDW' tool
 Set 'Input point features' to 'elev_lid792_randpts'
 Set 'Z value field' to 'value_'
@@ -125,7 +117,6 @@ Click 'Run'
 Check the interpolated elevation surface using hillshade:
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Hillshade' tool
 Set 'Input raster' to 'elev_idw_2m'
 Set 'Output Raster' to 'Hillsh_idw_2m'
@@ -138,7 +129,6 @@ A terrain dataset is a multiresolution, TIN-based surface built from lidar/sonar
 Create a new feature dataset called 'terrain' in the your assignment 3 geodatabase.
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Create Feature Dataset' tool
 Set 'Output geodatabase' to the project geodatabase
 Set 'feature dataset name' to 'terrain'
@@ -154,7 +144,6 @@ Important (ArcGIS Pro): All feature classes used in a terrain must be stored ins
 <!--Set 'output location' to 'terrain'-->
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Export Features' tool (Data Management - Features). You may also use Copy Features.
 Set 'input features' to 'elev_lid792_randpts'
 Set 'Output Feature Class' to elev_lid792_rand_fc."
@@ -166,7 +155,6 @@ Click 'Run'
 Run the Create Terrain tool
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Create Terrain' tool
 Set 'Input feature dataset' to 'terrain'
 Set 'Output Terrain' to 'elev_lid792_TER'
@@ -178,7 +166,6 @@ Click 'Run'
 Build Terrain Pyramids
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Add terrain pyramid level' tool
 Set 'Input terrain' to 'elev_lid792_TER'
 For 'Pyramid levels definition' type each of the following on a new line:
@@ -196,7 +183,6 @@ Between 1:10,000 and 1:25,000, a tolerance of 5 is used. For any scale smaller, 
 Add the feature class to the terrain
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Add Feature class to terrain' tool
 Set 'input terrain' to 'elev_lid792_TER'
 Set 'input features' to ''elev_lid792_rand_fc'
@@ -207,7 +193,6 @@ Click "Run"
 Build terrain
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Build terrain' tool
 Set 'input terrain' to 'elev_lid792_TER'
 Click "Run"
@@ -216,7 +201,6 @@ Click "Run"
 Compute a raster DEM from Terrain,
 
 ``` text
-
 In the Geoprocessing pane, search for and select the 'Terrain to Raster' tool
 Set 'Input Terrain' to 'elev_lid792_TER'
 Set Output Raster 'terrast_2m'

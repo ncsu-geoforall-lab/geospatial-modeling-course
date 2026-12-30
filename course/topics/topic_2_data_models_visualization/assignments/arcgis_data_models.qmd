@@ -20,7 +20,6 @@ Find all used tools in *Toolbox Window* or use *Search* window.
 Compare resampling by nearest neighbor for discrete and continuous raster maps:
 
 ``` text
-
 File > Add Data > Add Data...
 select ncrast.mdb/elev_ned
 select ncrast.mdb/landcl96
@@ -43,7 +42,6 @@ Click 'OK'
 Check the resampled elevation surface using the aspect map:
 
 ``` text
-
 Check out a Spatial Analysis Extension license: Customize Menu->Extensions
 
 Select 'Spatial Analyst Tools->Surface->Aspect'
@@ -55,7 +53,6 @@ Click 'OK'
 Reinterpolate DEMs (continuous raster data) using bilinear and bicubic interpolation:
 
 ``` text
-
 Select 'Data Management Tools->Raster->Raster Processing->Resample'
 Set 'Input Raster' to 'elev_ned'
 Set 'Output raster' to 'C:\Users\myname\arcdata\assign2\ned_10m_bi'
@@ -74,7 +71,6 @@ Click 'OK'
 Check the interpolated elevation surface using aspect maps:
 
 ``` text
-
 'Spatial Analyst Tools->Surface->Aspect'
 Set 'Input Surface' to 'ned_10m_bi'
 Set 'Output raster' to 'C:\Users\myname\arcdata\assign2\aspect_10m_bi'
@@ -89,7 +85,6 @@ Click 'OK'
 Resampling to lower resolution (downscaling) for continuous field data:
 
 ``` text
-
 Select 'Spatial Analyst Tools->Generalization->Aggregate'
 Set 'Input raster' to 'elev_ned'
 Set 'Output raster' to 'C:\Users\myname\arcdata\assign2\el_90m_mean'
@@ -101,7 +96,6 @@ Click 'OK'
 Resampling to lower resolution (downscaling) for discrete categories:
 
 ``` text
-
 Select 'Data Management' Tools-> Raster -> Raster Processing -> Resample'
 Set 'Input raster' to 'landcl96'
 Set 'Output raster' to 'C:\Users\myname\arcdata\assign2\landcl_mode'
@@ -115,7 +109,6 @@ Click 'OK'
 Convert SW Wake subarea of geology layer to 30m raster.
 
 ``` text
-
 Select 'File->Add Data->Add Data...'
 Select ./ncshape.mdb/geology
 Select ./ncshape.mdb/swwake_10m
@@ -131,7 +124,6 @@ Leave the remaining fields as their defaults
 Adjust the working region:
 
 ``` text
-
 Click 'Environments...' button (bottom of dialog)
 Under 'Processing Extent' Set the 'Extent' to 'Same as layer .\ncshape.mdb\swwake_10m'
 Click 'OK'
@@ -142,7 +134,6 @@ Convert SW Wake subset of streets_wake layer
 to 30m raster representing speed limit:
 
 ``` text
-
 Select 'File->Add Data->Add Data...'
 Select ./ncshape.mdb/streets_wake
 
@@ -157,7 +148,6 @@ Leave the remaining fields as their defaults
 Adjust the working region:
 
 ``` text
-
 Click 'Environmnents...' button (bottom of dialog)
 Under 'Processing Extent' Set the 'Extent' to 'Same as layer .\ncshape.mdb\swwake_10m'
 Click 'OK'
@@ -168,7 +158,6 @@ Click 'OK'
 Convert point data to raster:
 
 ``` text
-
 Select 'Conversion Tools->To Raster->Point To Raster'
 Set Input Features to .\ncshape.mdb\Schools_Wake
 Set Value Field to 'CORECAPACI'
@@ -180,7 +169,6 @@ Click 'OK'
 ## Convert Data from Raster to Vector
 
 ``` text
-
 File->Add Data->Add Data...
 Select ./ncrast.mdb/bas_50k
 # if raster bas_50k is floating point, convert the values to integer (check RMC on bas_50k-->Properties)
@@ -202,7 +190,6 @@ Click 'OK'
 Export vector data to shape file:
 
 ``` text
-
 From the Catalog Tab in ArcMap:
 Navigate to and open: ncshape.mdb
 RMC roadsmajor->Data->Export->To Shapefile (single)
@@ -214,7 +201,6 @@ Click 'OK'
 Export raster data to grid ascii:
 
 ``` text
-
 Select 'Conversion Tools->From Raster->Raster to ASCII'
 Set Input Raster to ncrast.mdb\landcl96
 Set output ASCII to: 'C:\Users\myname\arcdata\assign2\landcl96.asc

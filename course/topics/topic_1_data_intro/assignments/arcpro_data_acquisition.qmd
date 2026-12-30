@@ -44,7 +44,6 @@ Click the dataset to add it to the map.
 Examine the descriptive attributes associated with the bridge features.
 
 ``` text
-
 RMC on the Bridges entry in the Table of Contents and select 'Attribute Table' from
 the context menu.
 ```
@@ -55,7 +54,6 @@ the context menu.
 Create a new geodatabase to store data:
 
 ``` text
-
 Find the Catalog tab on the right side of the ArcGIS Pro map window.
 RMC on “folders” and 'add a new folder' connection to your data folder C:\Users\username\Documents\ArcGIS\582data
 Navigate to and expand your assignment1 project folder connection.
@@ -64,7 +62,6 @@ Navigate to and expand your assignment1 project folder connection.
 Copy data from one geodatabase to another:
 
 ``` text
-
 Open ncshape.gdb geodatabase in the catalog tree.
 LMC on ncshape.gdb to open it.
 ```
@@ -72,7 +69,6 @@ LMC on ncshape.gdb to open it.
 Copy a feature class from one geodatabase to another:
 
 ``` text
-
 Find and RMC bridges->Copy.
 Navigate to the Assignment1 geodatabase; On the geodatabase icon: RMC -> Paste.
 ```
@@ -80,7 +76,6 @@ Navigate to the Assignment1 geodatabase; On the geodatabase icon: RMC -> Paste.
 Convert a feature class to a shapefile:
 
 ``` text
-
 Open ncshape.gdb in the Catalog pane.
 RMC bridges->Export Feature Class To Shapefile.
 Set Output Location to C:\Users\username\Documents\ArcGIS\Projects\Assignment1 (your Assignment 1 folder).
@@ -93,7 +88,6 @@ Click 'Run'.
 Adding Raster Data into Data Frame:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Browse to C:\Users\username\Documents\ArcGIS\582data\ncrast.gdb and select the elev raster layer, 'OK.'
 ```
@@ -103,7 +97,6 @@ You can also browse to a dataset in the catalog pane and drag a feature or raste
 Turn the Bridges Layers Off:
 
 ``` text
-
 LMC the check boxes (to remove the existing checks) next to each
 of the three bridge entries in the TOC.
 ```
@@ -111,14 +104,12 @@ of the three bridge entries in the TOC.
 Zoom to the elev raster layer:
 
 ``` text
-
 RMC on elev and select 'Zoom to Layer'
 ```
 
 Change color scheme:
 
 ``` text
-
 RMC elev-> and select 'Symbology'
 Change the Color Ramp (Color Scheme drop down menu) to one that
 represents elevation intuitively (it makes sense to you)
@@ -127,7 +118,6 @@ represents elevation intuitively (it makes sense to you)
 Add hillshade data into the data frame:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Select elev_sh from the ncrast.gdb geodatabase and click 'OK'
 ```
@@ -135,7 +125,6 @@ Select elev_sh from the ncrast.gdb geodatabase and click 'OK'
 Change the transparency of the hillshade:
 
 ``` text
-
 Select the elev_sh layer in the contents window
 Select the 'Appearance' tab from the top ribbon
 Set Transparency to 70% in the 'Effects' group of the ribbon
@@ -144,7 +133,6 @@ Set Transparency to 70% in the 'Effects' group of the ribbon
 Display vector points and lines:
 
 ``` text
-
 On the Map tab, in the Layer group, click 'Add Data'
 Add streets_wake, roadsmajor, schools_wake from the ncshape.gdb geodatabase
 Hint: press and hold the control key to add multiple data layers
@@ -153,7 +141,6 @@ Hint: press and hold the control key to add multiple data layers
 Change the line style:
 
 ``` text
-
 RMC roadsmajor and select 'Symbology'
 Click next to 'symbol' on the line represnting the road symbol
 Select the 'Properties' tab in the symbology pane
@@ -164,7 +151,6 @@ Click 'Apply'
 Change the point style:
 
 ``` text
-
 LMC directly on the symbol for schools_wake in the Contents pane (shortcut to the
 symbol selector)
 On the 'Gallery' tab in the symbology pane, search or select 'School'
@@ -175,7 +161,6 @@ Click 'Apply'
 Trim the Vector Display to Match the Raster's Geographic Extent:
 
 ``` text
-
 RMC 'Map' at the top Contents pane
 Select 'Properties'->'Clip Layers'->'Clip to custom extent'
 Expand 'extent of a layer' and select elev or elev_sh raster layer.
@@ -189,7 +174,6 @@ display in the are covered by the elev and hillshade rasters.
 Save the map for your report:
 
 ``` text
-
 Select the 'Share' tab from the top ribbon->Export Group->Map  (Save the file to your Assign1 workspace as pdf or png)
 Click 'Export'
 ```

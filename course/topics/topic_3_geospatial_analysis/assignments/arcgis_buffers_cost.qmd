@@ -22,7 +22,6 @@ set the spatial extent using the options under Environments, for example:\
 to constrain analyses results to the extents defined by intersection of input features:\
 
 ``` text
-
 Start ArcMap.
 From the menu Geoprocessing -> Environments... -> Processing extent.
 Choose Intersection of Inputs from the drop down menu.
@@ -38,7 +37,6 @@ To work on a subset, clip your data to a given spatial extent.\
 Constrain the drawing of project layers to a user specified extent.
 
 ``` text
-
 Start -> Programs -> ArcMap
 Add ./ncrast.mdb/elev
 Add ./ncshape.mdb/streets_wake
@@ -61,7 +59,6 @@ Click 'OK'
 Create the buffers:
 
 ``` text
-
 File -> Add Data -> Add Data...
 Select ./ncrast.mdb/lakes
 Select ./ncrast.mdb/landcl96
@@ -78,7 +75,6 @@ Click 'OK'
 Select the locations that overlay developed areas:
 
 ``` text
-
 Select 'Spatial Analyst Tools->Map Algebra->Raster Calculator'
 Type in the expression: SetNull( "landcl96" > 2, "lk_dist")
 Set the Output raster to './Buffers_cost/dev_lakes
@@ -88,7 +84,6 @@ Click 'OK'
 ## Compute cost surface from accident based on speed limits
 
 ``` text
-
 File -> Add Data -> Add Data...
 Select ncshape.mdb/streets_wake
 Open the ArcToolbox (if not already open)
@@ -107,7 +102,6 @@ select ./ncshape.mdb/fire_pt
 Set the working directory:
 
 ``` text
-
 Select Geoprocessing -> Environments...
 Under 'Workspace' set the 'Current Workspace' to '.\Buffers_cost'
 Under 'Raster Analysis' set the 'Cell Size' to 'Same as layer str_speed'
@@ -119,7 +113,6 @@ Assign travel time per cell in hours, compute cost surface.\
 Assign null values a speed of 5.
 
 ``` text
-
 Open the ArcToolbox (if not already open)
 Select 'Spatial Analyst Tools->Map Algebra->Raster Calculator'
 Type in the expression: Con(IsNull("str_speed"),5,"str_speed")
@@ -134,7 +127,6 @@ We create a cost raster where cost is time to cross one map unit.
 [Where does the 0.00062137 constant come from?]{.question}
 
 ``` text
-
 Select 'Spatial Analyst Tools->Map Algebra->Raster Calculator'
 Type in the expression: 0.00062137 / "str_speed2"
 Set the 'Output raster' to str_trv
@@ -152,7 +144,6 @@ Click 'OK'
 ## Find cost from selected firestations
 
 ``` text
-
 File -> Add Data -> Add Data...
 Select ./ncshape.mdb/firestations
 Open the ArcToolbox (if not already open)
@@ -169,7 +160,6 @@ However, if the table does not get added:
 
 ``` text
 
-
 File -> Add Data ->
 Select '.\Buffers_cost\station_costs'
 ```
@@ -177,7 +167,6 @@ Select '.\Buffers_cost\station_costs'
 Open the station_costs table and sort on the field 'STR_COST':
 
 ``` text
-
 right click 'station_costs' -> Open
 right click column named 'STR_COST' and choose 'Sort Ascending'
 Note the range of cost values.
@@ -198,7 +187,6 @@ Note: create the firestations as a shapefile if the below
 does not work with geodatabase firestations.
 
 ``` text
-
 Open the ArcToolbox (if not already open)
 Select 'Spatial Analyst Tools->Distance->Cost Path'
 Set 'Input raster or feature destination data' to 'firestations'
