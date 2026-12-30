@@ -93,7 +93,31 @@ def emit(number, command):
     return f"run {number} <<'GENERATED_EOF'\n{command}\nGENERATED_EOF"
 
 
+def classify(page, results, known):
+    """Rewrite FAIL to XFAIL in results.tsv for commands listed as known failures."""
+    rules = []
+    with open(known, encoding="utf-8") as source:
+        for line in source:
+            if line.strip() and not line.startswith("#"):
+                name, pattern, reason = line.rstrip("\n").split("\t")
+                if name == page:
+                    rules.append((re.compile(pattern), reason))
+    with open(results, encoding="utf-8") as source:
+        rows = source.read().splitlines()
+    for index, row in enumerate(rows):
+        fields = row.split("\t")
+        if fields[0] == "FAIL":
+            reason = next((why for rule, why in rules if rule.search(fields[2])), None)
+            if reason:
+                rows[index] = "\t".join(["XFAIL", *fields[1:], f"({reason})"])
+    with open(results, "w", encoding="utf-8") as target:
+        target.write("\n".join(rows) + "\n")
+
+
 def main():
+    if sys.argv[1] == "--classify":
+        classify(*sys.argv[2:5])
+        return
     with open(sys.argv[1], encoding="utf-8") as source:
         lines = source.readlines()
     out = [HEADER]

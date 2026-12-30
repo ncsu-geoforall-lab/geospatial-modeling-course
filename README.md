@@ -1,7 +1,7 @@
 NCSU GIS/MEA582: Geospatial Modeling and Analysis
 =================================================
 
-[![Publish the website](https://github.com/ncsu-geoforall-lab/geospatial-modeling-course/workflows/Publish%20the%20website/badge.svg)](https://github.com/ncsu-geoforall-lab/geospatial-modeling-course/actions?query=workflow%3A%22Publish+the+website%22)
+[![Quarto Publish](https://github.com/ncsu-geoforall-lab/geospatial-modeling-course/actions/workflows/publish.yml/badge.svg)](https://github.com/ncsu-geoforall-lab/geospatial-modeling-course/actions/workflows/publish.yml)
 
 Authors
 -------
@@ -82,41 +82,25 @@ into the files and mark them. Consult the further steps with other contributors.
 Build and publish
 -----------------
 
-Web page is published using GitHub pages. The pages are build from the source
-code and placed into a separate directory. The publishing step
-is done using a script which makes GitHub pages publishing
-even easier than it already is.
+The website is a [Quarto](https://quarto.org/) project. Install Quarto
+(1.10 or newer) and the Python requirements, then preview or render:
 
+    uv venv && uv pip install -r requirements.txt   # once
+    source .venv/bin/activate
+    quarto preview        # development server with live reload
+    quarto render         # full render into docs/
 
-### Building the pages
+`docs/` is ignored by Git and is never committed. A ready-made environment
+with GRASS and Quarto is in `.devcontainer/` (see its README).
 
-In your clone of the repository where you are in master branch,
-use `build.sh` script to build the pages.
+Once changes are pushed to the main branch, the website is rendered and
+deployed to the `gh-pages` branch automatically by GitHub Actions
+(`.github/workflows/publish.yml`). Pull requests are rendered and their
+internal links checked by `.github/workflows/pr-check.yml`.
 
-    ./build.sh
-
-The directory where pages are build is inside the directory with
-the source code and is named `build`.
-You can look at the pages using e.g.
-
-    firefox build/index.html
-
-If you don't see the changes you have made, delete the file in the build
-directory and build again (the mechanism to recognize changes is not smart).
-
-To build lectures go to the lecture directory and run the `build.sh`
-for lectures script there, i.e.:
-
-    cd lectures
-    ./build.sh
-
-It is important to always be in the directory where the `build.sh`
-script is for each part.
-
-### Publishing the pages
-
-Once the changed and committed and pushed to the main branch, the
-website will be deployed automatically using GitHub Actions.
+File naming and page frontmatter drive the schedule, the sidebar and the
+topics index. See [CONTRIBUTING.md](CONTRIBUTING.md) before adding or moving
+pages.
 
 
 New semester checklist
@@ -125,103 +109,82 @@ New semester checklist
 A list of what should be changed, updated or checked for new semester
 in the web pages.
 
-* change dates in the schedule (in this repository)
+* update `_variables.yml`: term, Class Search syllabus link, Moodle link
+  (the Moodle link is repeated in the page footer in `_quarto.yml`)
 * upload the official syllabus using the
   [syllabus tool](https://sis.emas.ncsu.edu/faculty/online-syllabi/) in MyPack
-  Portal and update the Class Search snapshot link in `index.html`
-  (the URL is term-specific)
-* update links to the Moodle site
-* create a new page for project titles and link it
+  Portal (the Class Search snapshot URL is term-specific)
+* change dates in the schedule: `date` and `assignment-due-date` in
+  `course/topics/*/part_*.qmd` and `course/topics/*/assignments/assignment_*.qmd`,
+  and the rows in `course/content/special_dates.yml`
+* create a new page for project titles in `course/project_titles/` and link it
 * search for all other occurrences of string `term-changes` and update
 * update to current GRASS release
 * email students with link to the website and to Moodle
 
 The `term-changes` should be added to all places which needs to be
-changed each semester (term). To HTML it should be added as a class.
+changed each semester (term). In Markdown it is added as a class, for
+example `[Moodle](...){.term-changes}`.
 All occurrences can be found using:
 
 ```
-grep -IrnE term-changes --exclude=README.md --exclude-dir={build,.git}
+grep -IrnE term-changes --exclude=README.md --exclude-dir={docs,.git,.quarto}
 ```
 
 ### New calendar year changes
 
-Change the copyright years in this readme and in `foot.html`.
+Change the copyright years in this readme, in the page footer in
+`_quarto.yml` and in the `footer:` of the lecture decks
+(`course/topics/*/lectures/*.qmd`).
 Confirm with:
 
 ```
-grep -Irn "[^0-9]old_year_here[^0-9]"
+grep -Irn "[^0-9]old_year_here[^0-9]" --exclude-dir={docs,.git,.quarto}
 ```
 
 ### Updating for new GRASS releases
 
-Update commands URLs for documentation:
+GRASS tools are written as `[r.mapcalc]{.module}` and linked to the manual
+by `filters/grass-module.lua`. The manual base URL is `grass-manual-url` in
+`_quarto.yml`; the version shown to students is `software.grass.version` in
+`_variables.yml`. The test workflow and the devcontainer pin a GRASS Docker
+image (`.github/workflows/test-assignments.yml`, `.devcontainer/Dockerfile`).
 
-```
-grep -IrnE grassXY --exclude=README.md --exclude-dir={build,.git}
-./replace_string.sh grassXY grassXZ
-```
-
-Now run the *grep* command again, to get what the script does not
-handle.
-
-Find also other locations where a specific GRASS version is
+Find other locations where a specific GRASS version is
 mentioned (replace `X` and `Y` with version number):
 
 ```
-grep -IrnE "[^0-9]X\.Y[^0-9]" --exclude=README.md --exclude-dir={build,.git}
+grep -IrnE "[^0-9]X\.Y[^0-9]" --exclude=README.md --exclude-dir={docs,.git,.quarto}
 ```
 
 Testing GRASS assignments
 -----------------------------
 
-Prepare new directory and mapset:
+Command examples in the GRASS assignment pages are fenced `bash` code
+blocks. They are machine-readable: `tests/qmd2tests.py` turns a page into a
+script, and `tests/run_track1.sh` runs every page in a fresh mapset of the
+`nc_spm_08_grass7` sample dataset (expected in `~/grassdata`, or set
+`GRASSDATA`):
 
 ```
-mkdir test
-cd test
-ln -s ../grass/data data
-grass -c -e ~/grassdata/nc_spm_08_grass7/test/
+tests/run_track1.sh                # all pages
+tests/run_track1.sh map_algebra    # one page
 ```
 
-For each assignment:
+Exported maps, `results.tsv` (PASS/FAIL per command) and `commands.log` are
+written to `tests/output/track1/<page>/`. Commands that cannot work in an
+automated run are listed with the reason in `tests/known_failures.tsv`.
+
+The notebooks are executed with:
 
 ```
-../doc2tests.py < ../grass/buffers_cost.html > test.sh
-chmod u+x test.sh
-grass ~/grassdata/nc_spm_08_grass7/test/ --exec ./test.sh
+pip install -r tests/requirements.txt
+python tests/run_notebooks.py              # all tutorials and assignments
+python tests/run_notebooks.py 3A_Tutorial  # one notebook
 ```
 
-Now, inspect the output and files in the directory.
-
-Then delete the created maps and images.
-
-```
-grass ~/grassdata/nc_spm_08_grass7/test/ --exec g.remove type=raster,vector pattern="*" -f
-rm *.png
-```
-
-After all tests, remove the directory and the mapset:
-
-```
-cd ..
-rm -r test
-rm -r ~/grassdata/nc_spm_08_grass7/test/
-```
-
-Automatic indexes
------------------
-
-Topics index and GRASS assignments index are generated automatically.
-The process is split into two phases. First, links to pages are extracted
-from a given page. This introduces the desired order of the linked pages
-(alternative would be, e.g. alphabetical order based on file names
-and directory listing). In the second phase, individual files are search
-for the main heading and optionally subheadings. These headings
-are used to create the text in the index page.
-See `extract-links.py`, `generate-index.py` and `build.sh` for details.
-
-Subtopics are extracted from the topics pages when they have `class="subtopic"`.
+Both run weekly and on pull requests that touch assignments
+(`.github/workflows/test-assignments.yml`).
 
 
 License

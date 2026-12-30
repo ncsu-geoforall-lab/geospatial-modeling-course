@@ -1,0 +1,10 @@
+# Commands of the GRASS assignment pages that are expected to fail in the
+# automated test. Columns: page, regular expression matched against the
+# command, reason. tests/run_track1.sh reports these as XFAIL and does not
+# count them as failures. Remove a line when its cause is fixed.
+import	points\.txt	example uses the student's own text file
+import	(r|v)\.in\.lidar|tile_0793_016	r.in.lidar and v.in.lidar are not part of GRASS 8.6 builds (r.in.pdal and v.in.pdal are)
+terrain_modeling	.	whole page depends on r.in.lidar and v.in.lidar, which are not part of GRASS 8.6 builds
+data_visualization	g\.mapsets mapset=assignment1	needs the mapset from the student's previous assignment
+interpolation_1	python3	examples use maps the student is asked to compute with their own code
+terrain_analysis	NagsHead_series|NH_	optional part; runs only when NagsHead_series could be downloaded

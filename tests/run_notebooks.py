@@ -41,7 +41,7 @@ GRASSDATA = Path(os.environ.get("GRASSDATA", Path.home() / "grassdata"))
 DATA_URL = "https://grass.osgeo.org/sampledata/north_carolina/{}.tar.gz"
 CELL_TIMEOUT = int(os.environ.get("CELL_TIMEOUT", "1800"))
 
-INSTALL = re.compile(r"^\s*[!%]?\s*(sudo\s+)?(apt|apt-get|add-apt-repository|lsb_release|pip)\b|condacolab", re.M)
+INSTALL = re.compile(r"^\s*[!%]?\s*(sudo\s+)?(apt|apt-get|add-apt-repository|lsb_release|pip|mamba|conda)\b|condacolab", re.M)
 DOWNLOAD = re.compile(r"g\.download\.project\s+url=\S*/(\w+)\.tar\.gz")
 SHELL_ERROR = re.compile(r"^(ERROR: .*|.*command not found.*|.*No such file or directory.*)$", re.M)
 SKIPPED = "# skipped by tests/run_notebooks.py: {}\n"
