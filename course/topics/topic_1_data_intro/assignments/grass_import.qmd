@@ -99,34 +99,34 @@ about a LAS file using *lasinfo* tool:
 lasinfo tile_0793_016_spm.las
 ```
 
-[r.in.lidar]{.module} module can be used to scan the spatial extent
+[r.in.pdal]{.module} module can be used to scan the spatial extent
 of the dataset:
 
 ``` bash
-r.in.lidar input=tile_0793_016_spm.las -s
+r.in.pdal input=tile_0793_016_spm.las -g
 ```
 
 ### Binning
 
 Before creating the actual raster with elevation, we need to decide the extent
 and the resolution we will use for the binning. We can use
-[r.in.lidar]{.module} module for that by setting the resolution
+[r.in.pdal]{.module} module for that by setting the resolution
 directly and using a -e flag to use dataset extent instead of taking it from
 the computational region.
 We are interested in the density of points, so we use `method=n`:
 
 ``` bash
-r.in.lidar input=tile_0793_016_spm.las output=tile_0793_016_n method=n -e resolution=2
+r.in.pdal input=tile_0793_016_spm.las output=tile_0793_016_n method=n -e resolution=2
 ```
 
 After determining the optimal resolution for binning and the desired area,
 we can use [g.region]{.module} to set the computational region.
-[r.in.lidar]{.module} without the additional parameters above
+[r.in.pdal]{.module} without the additional parameters above
 will create a raster map from points using binning with resolution and extent
 taken from the computational region:
 
 ``` bash
-r.in.lidar input=tile_0793_016_spm.las output=tile_0793_016
+r.in.pdal input=tile_0793_016_spm.las output=tile_0793_016
 ```
 
 ### Interpolation
@@ -136,12 +136,12 @@ smooth enough for further analysis, we can import the point cloud as vector
 points and interpolate a raster.
 
 Supposing that we already determined the desired extent and resolution
-(using [r.in.lidar]{.module} as described above) we can use
-[v.in.lidar]{.module} lidar for import (and using class filter
+(using [r.in.pdal]{.module} as described above) we can use
+[v.in.pdal]{.module} lidar for import (and using class filter
 to get only ground points):
 
 ``` bash
-v.in.lidar input=tile_0793_016_spm.las output=tile_0793_016 class=2 -r -t -b
+v.in.pdal input=tile_0793_016_spm.las output=tile_0793_016 class_filter=2 -r
 ```
 
 This import only the points of class 2 (ground)
@@ -181,17 +181,17 @@ pdal translate --input=input_v14.las --writers.las.minor_version=2 --output=outp
 
 ### Importing data with broken projection information
 
-Modules [r.in.lidar]{.module} and [v.in.lidar]{.module}
+Modules [r.in.pdal]{.module} and [v.in.pdal]{.module}
 check whether the CRS of the imported data matches the project's CRS.
 Sometimes the CRS of imported data is not specified correctly
 or is missing and therefore import fails.
 If you know that the actual CRS matches the project's CRS,
-it is appropriate to use [r.in.lidar]{.module}'s
-or [v.in.lidar]{.module}'s -o flag to overwrite the projection
+it is appropriate to use [r.in.pdal]{.module}'s
+or [v.in.pdal]{.module}'s -o flag to overwrite the projection
 check and import the data as they are.
 
 ``` bash
-r.in.lidar input=tile_0793_016_spm.las -s -o
+r.in.pdal input=tile_0793_016_spm.las -g -o
 ```
 
 ## Transferring GRASS data between two computers
